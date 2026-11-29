@@ -131,5 +131,24 @@ def test_dev_set_covers_every_scene_and_both_dodge_sides():
     assert {s.dodge_side for s in scenarios if s.scene == "S2"} == {"left", "right"}
 
 
-def test_dev_set_includes_a_timestamp_wrap():
-    assert any(s.t_offset_us > 0 for s in load_dir(DEV_DIR))
+def test_dev_set_includes_a_timestamp_wrap_inside_a_run():
+    us_per_s = 1_000_000
+    assert any(
+        s.t_offset_us + s.duration_s * us_per_s >= 2**32 for s in load_dir(DEV_DIR)
+    )
+
+
+def test_start_jitter_cannot_push_a_near_miss_into_the_unused_band():
+    jittery = {"speed_mps": 2.0, "altitude_m": 1.5, "start_jitter_m": 0.25}
+    data = copy.deepcopy(S2_BASE)
+    data["scene"] = "S3"
+    del data["expect"]
+    data["drone"] = jittery
+    data["obstacle"][0]["y_m"] = -1.6
+    errors = check(parse(data, "test"))
+    assert any("unused band" in e for e in errors)
+
+
+def test_start_jitter_cannot_push_a_collision_out_of_its_class():
+    errors = check(scenario(drone={"speed_mps": 2.0, "altitude_m": 1.5, "start_jitter_m": 0.65}))
+    assert any("unused band" in e for e in errors)

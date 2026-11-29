@@ -126,9 +126,7 @@ def _choice(table: dict, key: str, allowed: tuple[str, ...], where: str) -> str:
     return value
 
 
-def _number(table: dict, key: str, where: str, default: float | None = None) -> float:
-    if default is not None and key not in table:
-        return default
+def _number(table: dict, key: str, where: str) -> float:
     value = float(_get(table, key, (int, float), where))
     if not math.isfinite(value):
         raise ConfigError(f"{where}: '{key}' is not finite")
@@ -202,6 +200,11 @@ def min_duration_s(s: Scenario) -> float:
     return ramp_s + max(far_m - ramp_m, 0.0) / s.speed_mps + END_MARGIN_S
 
 
+def _clearance_span(s: Scenario, o: Obstacle) -> tuple[float, float]:
+    """Lowest and highest clearance once the start jitter is applied."""
+    return o.clearance_m() - s.start_jitter_m, o.clearance_m() + s.start_jitter_m
+
+
 def _check_ranges(s: Scenario) -> list[str]:
     errors = []
     if not SPEED_MIN_MPS <= s.speed_mps <= SPEED_MAX_MPS:
@@ -225,8 +228,9 @@ def _check_ranges(s: Scenario) -> list[str]:
             errors.append(f"obstacle x {o.x_m} m outside {OBSTACLE_X_MIN_M} to {OBSTACLE_X_MAX_M}")
         if o.shape == "pole" and not POLE_DIAMETER_MIN_M <= o.diameter_m <= POLE_DIAMETER_MAX_M:
             errors.append(f"pole diameter {o.diameter_m} m out of range")
-        if COLLISION_CLEARANCE_M <= o.clearance_m() < NEAR_MISS_MIN_M:
-            errors.append(f"obstacle clearance {o.clearance_m():.2f} m is in the unused band")
+        low, high = _clearance_span(s, o)
+        if low < NEAR_MISS_MIN_M and high >= COLLISION_CLEARANCE_M:
+            errors.append(f"obstacle clearance {low:.2f} to {high:.2f} m reaches the unused band")
     if s.fault is not None and not 0 < s.fault.at_s < s.duration_s:
         errors.append("fault time must fall inside the run")
     return errors
@@ -257,14 +261,13 @@ def _check_scene(s: Scenario) -> list[str]:
             if s.dodge_side != clearer:
                 errors.append(f"S2 dodge_side should be {clearer}")
     if s.scene == "S3":
-        if not s.obstacles or any(
-            not NEAR_MISS_MIN_M <= o.clearance_m() <= NEAR_MISS_MAX_M for o in s.obstacles
-        ):
+        spans = [_clearance_span(s, o) for o in s.obstacles]
+        if not spans or any(not (NEAR_MISS_MIN_M <= lo and hi <= NEAR_MISS_MAX_M) for lo, hi in spans):
             errors.append("S3 obstacles must be near misses")
     if s.scene == "S4":
         if s.yaw.profile == "none":
             errors.append("S4 must yaw")
-        if any(o.clearance_m() < NEAR_MISS_MAX_M for o in s.obstacles):
+        if any(_clearance_span(s, o)[0] < NEAR_MISS_MAX_M for o in s.obstacles):
             errors.append(f"S4 obstacles must clear the path by {NEAR_MISS_MAX_M} m")
     if s.scene == "S5" and (s.yaw.profile != "sine" or not s.on_collision_course()):
         errors.append("S5 yaws (sine) while on a collision course")
@@ -318,11 +321,14 @@ def main(argv: list[str]) -> int:
     except (ConfigError, OSError, tomllib.TOMLDecodeError) as exc:
         print(f"FAIL {exc}", file=sys.stderr)
         return 1
-    runs = 0
     for s in scenarios:
-        runs += len(s.seeds)
         print(f"{s.id:32s} {s.scene}  {s.expected():15s} seeds={len(s.seeds)}  {s.duration_s:5.1f} s")
-    print(f"OK {len(scenarios)} configs, {runs} runs")
+    for scene in SCENES:
+        chosen = [s for s in scenarios if s.scene == scene]
+        runs = sum(len(s.seeds) for s in chosen)
+        minutes = sum(s.duration_s * len(s.seeds) for s in chosen) / 60
+        print(f"{scene}: {len(chosen)} configs, {runs} runs, {minutes:.2f} min")
+    print(f"OK {len(scenarios)} configs, {sum(len(s.seeds) for s in scenarios)} runs")
     return 0
 
 
