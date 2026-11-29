@@ -105,7 +105,7 @@ def stream_with(event_t_us, heartbeat_t_us):
     ev = np.zeros(len(event_t_us), STREAM_EVENT_DTYPE)
     ev["t_us"] = event_t_us
     empty = np.empty(0, np.uint32)
-    return SensorStream(ev, np.asarray(heartbeat_t_us, np.uint32), empty, empty, np.empty((0, 3), np.int16), 0, np.zeros(3))
+    return SensorStream(ev, np.asarray(heartbeat_t_us, np.uint32), empty, empty, np.empty((0, 3), np.int16), 0)
 
 
 def test_event_on_a_heartbeat_belongs_to_that_batch():
@@ -208,3 +208,8 @@ def test_contact_with_the_far_wall():
     assert contact_time_ns(rec, s, 0.356) is not None
     rec, s = straight_flight(WALL_DISTANCE_M - 1.0)
     assert contact_time_ns(rec, s, 0.356) is None
+
+
+def test_batches_count_a_wrap_with_no_event_before_it():
+    hb = [2**32 - 2000, 0, 2000]
+    assert batch_counts(stream_with([5, 1999, 2000], hb)).tolist() == [0, 0, 3]

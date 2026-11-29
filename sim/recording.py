@@ -100,7 +100,6 @@ class SensorStream:
     gyro_t_us: np.ndarray
     gyro_q4_12: np.ndarray
     seed: int
-    gyro_bias_radps: np.ndarray
 
 
 def decode_event_array(data: bytes) -> tuple[int, np.ndarray]:
@@ -123,13 +122,16 @@ def decode_event_array(data: bytes) -> tuple[int, np.ndarray]:
     if count == 0:
         return stamp_ns, out
     raw = np.frombuffer(body, np.uint8)
+    x = np.empty(count, np.uint32)
+    y = np.empty(count, np.uint32)
+    pol = np.empty(count, np.uint8)
     first = 0
     if pos % 8 == 0:
         # An element starting on an 8-byte boundary needs no padding before t_ns.
-        out["x"][0] = np.frombuffer(raw[pos : pos + 4], "<u4")[0]
-        out["y"][0] = np.frombuffer(raw[pos + 4 : pos + 8], "<u4")[0]
+        x[0] = np.frombuffer(raw[pos : pos + 4], "<u4")[0]
+        y[0] = np.frombuffer(raw[pos + 4 : pos + 8], "<u4")[0]
         out["t_ns"][0] = np.frombuffer(raw[pos + 8 : pos + 16], "<i8")[0]
-        out["pol"][0] = raw[pos + 16]
+        pol[0] = raw[pos + 16]
         pos += 20
         first = 1
     rest = count - first
@@ -138,30 +140,46 @@ def decode_event_array(data: bytes) -> tuple[int, np.ndarray]:
         need = pos + rest * stride
         block = raw[pos:need] if need <= raw.size else np.concatenate([raw[pos:], np.zeros(need - raw.size, np.uint8)])
         block = block.reshape(rest, stride)
-        out["x"][first:] = block[:, 0:4].copy().view("<u4")[:, 0]
-        out["y"][first:] = block[:, 4:8].copy().view("<u4")[:, 0]
+        x[first:] = block[:, 0:4].copy().view("<u4")[:, 0]
+        y[first:] = block[:, 4:8].copy().view("<u4")[:, 0]
         out["t_ns"][first:] = block[:, 12:20].copy().view("<i8")[:, 0]
-        out["pol"][first:] = block[:, 20]
-    if out["x"].max() >= CAMERA_SIZE_PX or out["y"].max() >= CAMERA_SIZE_PX or out["pol"].max() > 1:
+        pol[first:] = block[:, 20]
+    if x.max() >= CAMERA_SIZE_PX or y.max() >= CAMERA_SIZE_PX or pol.max() > 1:
         raise RecordingError("event outside the 128 x 128 sensor or bad polarity")
+    out["x"], out["y"], out["pol"] = x, y, pol
     return stamp_ns, out
 
 
 def find_gaps(stamps_ns: np.ndarray, period_ns: int, window_ns: tuple[int, int]) -> Gaps:
-    """Count samples missing from a stream that should arrive every period_ns."""
+    """Count samples missing from a stream that should arrive every period_ns.
+
+    Stamps are in arrival order; reordering and duplicates are counted apart
+    and do not inflate the missing count.
+    """
     start, end = window_ns
     inside = stamps_ns[(stamps_ns >= start) & (stamps_ns <= end)]
     expected = (end - start) // period_ns + 1
     if inside.size == 0:
         return Gaps(expected, 0, expected, 0, end - start)
-    steps = np.diff(inside)
-    bad_order = int(np.count_nonzero(steps <= 0))
-    forward = steps[steps > 0]
-    missing_inside = int(np.sum(np.round(forward / period_ns).astype(np.int64) - 1)) if forward.size else 0
-    head = int(round((inside[0] - start) / period_ns))
-    tail = int(round((end - inside[-1]) / period_ns))
-    largest = int(forward.max()) if forward.size else 0
+    bad_order = int(np.count_nonzero(np.diff(inside) <= 0))
+    unique = np.unique(inside)
+    steps = np.diff(unique)
+    missing_inside = int(np.sum(np.round(steps / period_ns).astype(np.int64) - 1)) if steps.size else 0
+    head = int(round((unique[0] - start) / period_ns))
+    tail = int(round((end - unique[-1]) / period_ns))
+    largest = int(steps.max()) if steps.size else 0
     return Gaps(expected, int(inside.size), missing_inside + head + tail, bad_order, largest)
+
+
+def lost_runs(lost_t_ns: np.ndarray, period_ns: int) -> list[tuple[int, int]]:
+    """Group lost sample times into runs of consecutive periods: (first time, length)."""
+    runs: list[tuple[int, int]] = []
+    for t in np.sort(lost_t_ns):
+        if runs and t == runs[-1][0] + runs[-1][1] * period_ns:
+            runs[-1] = (runs[-1][0], runs[-1][1] + 1)
+        else:
+            runs.append((int(t), 1))
+    return runs
 
 
 def _stamp_ns(header) -> int:
@@ -299,7 +317,7 @@ def sensor_stream(rec: Recording, s: Scenario, *, end_ns: int | None = None) -> 
     events["x"], events["y"], events["pol"] = merged["x"], merged["y"], merged["pol"]
 
     g_in = (rec.gyro_t_ns >= start) & (rec.gyro_t_ns <= end)
-    noisy_body, bias = gyro_model(rec.gyro_body_flu_radps, seed)
+    noisy_body, _ = gyro_model(rec.gyro_body_flu_radps, seed)
     period_ns = PERIOD_NS[EVENT_TOPIC]
     # Gazebo renders on multiples of the camera period counted from sim time zero.
     hb = np.arange((start // period_ns + 1) * period_ns, end + 1, period_ns, dtype=np.int64)
@@ -311,7 +329,6 @@ def sensor_stream(rec: Recording, s: Scenario, *, end_ns: int | None = None) -> 
         gyro_t_us=to_t_us(rec.gyro_t_ns[g_in], start, s.t_offset_us),
         gyro_q4_12=to_q4_12(body_flu_to_optical(noisy_body[g_in])),
         seed=seed,
-        gyro_bias_radps=bias,
     )
 
 
@@ -364,8 +381,13 @@ def unwrap_t_us(t_us: np.ndarray) -> np.ndarray:
 
 def batch_counts(stream: SensorStream) -> np.ndarray:
     """Events in each camera batch: those after the previous heartbeat, up to this one."""
-    hb = unwrap_t_us(stream.heartbeat_t_us)
-    t = unwrap_t_us(stream.events["t_us"])
+    if stream.heartbeat_t_us.size == 0:
+        return np.zeros(0, np.int64)
+    # Measure both clocks from one reference, the clock value at the run start,
+    # so a wrap is handled even when no event falls before it.
+    ref = int(stream.heartbeat_t_us[0]) - NS_PER_S // CAMERA_RATE_HZ // NS_PER_US
+    hb = (stream.heartbeat_t_us.astype(np.int64) - ref) % T_US_RANGE
+    t = (stream.events["t_us"].astype(np.int64) - ref) % T_US_RANGE
     index = np.searchsorted(hb, t, side="left")
     return np.bincount(index[index < hb.size], minlength=hb.size)
 
