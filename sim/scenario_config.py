@@ -43,6 +43,9 @@ YAW_RATE_MAX_RPS = 0.9
 YAW_ACCEL_MAX_RPS2 = 1.2
 T_US_RANGE = 2**32
 END_MARGIN_S = 2.0
+WALL_DISTANCE_M = 60.0
+# Alarm range at 4 m/s is about 5.2 m, so a run must end farther than this from a wall.
+WALL_MARGIN_M = 6.0
 
 
 class ConfigError(ValueError):
@@ -211,6 +214,14 @@ def min_duration_s(s: Scenario) -> float:
     return ramp_s + max(far_m - ramp_m, 0.0) / s.speed_mps + END_MARGIN_S
 
 
+def reach_m(s: Scenario) -> float:
+    """Farthest the drone gets from the origin, ignoring start jitter."""
+    if s.yaw.profile == "constant" and s.speed_mps > 0:
+        return 2 * s.speed_mps / abs(s.yaw.rate_rps)
+    ramp_s = min(s.speed_mps / ACCEL_LIMIT_MPS2, s.duration_s)
+    return s.speed_mps * ramp_s / 2 + s.speed_mps * (s.duration_s - ramp_s)
+
+
 def _clearance_span(s: Scenario, o: Obstacle) -> tuple[float, float]:
     """Lowest and highest clearance once the start jitter is applied."""
     return o.clearance_m() - s.start_jitter_m, o.clearance_m() + s.start_jitter_m
@@ -247,6 +258,8 @@ def _check_ranges(s: Scenario) -> list[str]:
         low, high = _clearance_span(s, o)
         if low < NEAR_MISS_MIN_M and high >= COLLISION_CLEARANCE_M:
             errors.append(f"obstacle clearance {low:.2f} to {high:.2f} m reaches the unused band")
+    if reach_m(s) + s.start_jitter_m > WALL_DISTANCE_M - WALL_MARGIN_M:
+        errors.append(f"run reaches {reach_m(s):.1f} m, within {WALL_MARGIN_M} m of the walls")
     if s.fault is not None and not 0 < s.fault.at_s < s.duration_s:
         errors.append("fault time must fall inside the run")
     return errors

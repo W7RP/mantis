@@ -41,7 +41,7 @@ All values in SI units. World frame is ENU: the drone starts at the origin facin
 | Pole | cylinder, 0.2 to 0.4 m across, 3 m tall |
 | Box | 1.0 m wide, 0.5 m deep, 3 m tall |
 | Obstacle textures | high-contrast vertical stripes; low-contrast stripes for S6 |
-| Background | textured ground; textured walls 30 m from the origin; a cluttered variant for S6 |
+| Background | textured ground; textured walls 60 m from the origin; a cluttered variant for S6 |
 
 One pixel covers about 8.2 mrad, so a 0.3 m pole is about 7 pixels wide at 5 m. At 4 m/s with a 2 m/s² limit the drone needs 4 m to stop, so with the R1 margin it must alarm about 5.2 m out.
 

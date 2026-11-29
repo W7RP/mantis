@@ -195,3 +195,13 @@ def test_cal_may_not_have_an_obstacle():
 
 def test_every_calib_config_is_valid():
     assert {s.scene for s in load_dir(DEV_DIR.parent / "calib")} == {"CAL"}
+
+
+def test_rejects_a_run_that_ends_near_a_wall():
+    data = copy.deepcopy(S4_SINE)
+    data["drone"]["speed_mps"] = 4.0
+    data["duration_s"] = 12.0
+    assert check(parse(data, "test")) == []
+    data["duration_s"] = 15.0
+    errors = check(parse(data, "test"))
+    assert any("of the walls" in e for e in errors)

@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-from sim.scenario_config import ALTITUDE_M, BOX_WIDTH_M, Obstacle, Scenario
+from sim.scenario_config import ALTITUDE_M, BOX_WIDTH_M, WALL_DISTANCE_M, Obstacle, Scenario
 
 WORLD_NAME = "mantis"
 MODEL_NAME = "x3"
@@ -40,7 +40,6 @@ EVENT_REFRACTORY_MS = 0.0
 
 OBSTACLE_HEIGHT_M = 3.0
 BOX_DEPTH_M = 0.5
-WALL_DISTANCE_M = 30.0
 WALL_HEIGHT_M = 6.0
 WALL_THICKNESS_M = 0.2
 GROUND_SIZE_M = 2 * WALL_DISTANCE_M + 4.0
