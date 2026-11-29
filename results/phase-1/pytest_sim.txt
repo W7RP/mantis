@@ -1,0 +1,33 @@
+command: pytest -v
+commit: 4bff5ce
+date: 2026-11-29T22:12Z
+tools: Verilator 5.036 2025-04-27 rev v5.036; Python 3.12.3; cocotb 2.1.0; pytest 8.3.5
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0 -- /home/jdarr/projects/mantis/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/jdarr/projects/mantis
+configfile: pytest.ini
+testpaths: sim/tests
+plugins: colcon-core-0.21.3
+collecting ... collected 16 items
+
+sim/tests/test_scenario_config.py::test_base_s2_config_is_valid PASSED   [  6%]
+sim/tests/test_scenario_config.py::test_box_clearance_uses_its_half_width PASSED [ 12%]
+sim/tests/test_scenario_config.py::test_pole_clearance_uses_its_radius PASSED [ 18%]
+sim/tests/test_scenario_config.py::test_dodge_side_must_be_the_clearer_side PASSED [ 25%]
+sim/tests/test_scenario_config.py::test_rejects_clearance_in_the_unused_band PASSED [ 31%]
+sim/tests/test_scenario_config.py::test_near_miss_is_not_a_collision_course PASSED [ 37%]
+sim/tests/test_scenario_config.py::test_rejects_run_too_short_to_reach_the_obstacle PASSED [ 43%]
+sim/tests/test_scenario_config.py::test_rejects_speed_outside_the_spec_range PASSED [ 50%]
+sim/tests/test_scenario_config.py::test_fault_outside_s7_is_rejected PASSED [ 56%]
+sim/tests/test_scenario_config.py::test_boolean_is_not_accepted_as_a_number PASSED [ 62%]
+sim/tests/test_scenario_config.py::test_unknown_scene_is_rejected PASSED [ 68%]
+sim/tests/test_scenario_config.py::test_id_must_match_file_name PASSED   [ 75%]
+sim/tests/test_scenario_config.py::test_every_dev_config_is_valid PASSED [ 81%]
+sim/tests/test_scenario_config.py::test_dev_set_has_enough_runs_to_judge_r1_r2_r7 PASSED [ 87%]
+sim/tests/test_scenario_config.py::test_dev_set_covers_every_scene_and_both_dodge_sides PASSED [ 93%]
+sim/tests/test_scenario_config.py::test_dev_set_includes_a_timestamp_wrap PASSED [100%]
+
+============================== 16 passed in 0.03s ==============================
+exit: 0

@@ -1,0 +1,30 @@
+command: python -m sim.scenario_config sim/scenarios/held-out
+commit: 4bff5ce
+date: 2026-11-29T22:12Z
+tools: Verilator 5.036 2025-04-27 rev v5.036; Python 3.12.3; cocotb 2.1.0; pytest 8.3.5
+
+s1_pole20_v40                    S1  alarm_in_time   seeds=5    9.0 s
+s1_pole25_v25                    S1  alarm_in_time   seeds=5   10.0 s
+s1_pole30_v15                    S1  alarm_in_time   seeds=5   12.5 s
+s1_pole35_v35                    S1  alarm_in_time   seeds=5    9.0 s
+s2_box_left_v25                  S2  dodge_right     seeds=5   10.0 s
+s2_box_right_v25                 S2  dodge_left      seeds=5   10.0 s
+s2_pole30_right_v35              S2  dodge_left      seeds=5    9.0 s
+s2_pole35_left_v35               S2  dodge_right     seeds=5    9.0 s
+s3_box_left_v35                  S3  no_action       seeds=5    9.0 s
+s3_pole25_left_v25               S3  no_action       seeds=5   10.0 s
+s3_pole35_right_v15              S3  no_action       seeds=5   12.5 s
+s4_constant_v15                  S4  no_action       seeds=5   15.0 s
+s4_sine_pole_aside_v35           S4  no_action       seeds=5   15.0 s
+s4_sine_v25                      S4  no_action       seeds=5   15.0 s
+s5_sine_box_v15                  S5  alarm_in_time   seeds=5   12.5 s
+s5_sine_pole25_v25               S5  alarm_in_time   seeds=5   10.0 s
+s5_sine_pole30_v40               S5  alarm_in_time   seeds=5    9.0 s
+s5_sine_pole35_v35               S5  alarm_in_time   seeds=5    9.0 s
+s6_cluttered_none_v15            S6  no_action       seeds=5   15.0 s
+s6_cluttered_pole_v35            S6  alarm_in_time   seeds=5    9.0 s
+s6_lowcontrast_box_v25           S6  alarm_in_time   seeds=5   10.0 s
+s7_both_stop_v25                 S7  brake           seeds=5    8.0 s
+s7_camera_stop_v35               S7  brake           seeds=5    8.0 s
+OK 23 configs, 115 runs
+exit: 0
