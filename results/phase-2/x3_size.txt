@@ -1,0 +1,14 @@
+command: python3 -m sim.x3_size
+commit: d9b962e62edaa7b9e2dda709416045d2d6f97678
+date: 2026-11-29T23:20:47Z
+tools: Python 3.12.3, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+X3/base_link_inertia_collision     centre (+0.000, +0.000) m
+X3/rotor_0_collision               centre (+0.130, -0.220) m
+X3/rotor_1_collision               centre (-0.130, +0.200) m
+X3/rotor_2_collision               centre (+0.130, +0.220) m
+X3/rotor_3_collision               centre (-0.130, -0.200) m
+half-width across the flight direction: 0.320 m
+footprint radius about base_link (any heading): 0.356 m
+collision allowance 0.5 m: fits, margin +0.144 m
+--- exit status 0

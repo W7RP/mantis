@@ -1,0 +1,11 @@
+command: python3 -m sim.check_gyro_signs sim/recordings/cal_yaw_sine_9001 sim/recordings/s1_pole30_v20_1101
+commit: d9b962e62edaa7b9e2dda709416045d2d6f97678
+date: 2026-11-29T23:20:47Z
+tools: Python 3.12.3, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+focal length 110.85 px; pairs with predicted shift under 0.2 px are skipped
+yaw   (cal_yaw_sine_9001): dx vs -f*wy*dt  slope +0.974  r +0.998  pairs 3544
+pitch (s1_pole30_v20_1101, first 0.6 s): dy vs +f*wx*dt  slope +1.088  r +0.992  pairs 242
+mapping determinant +1: a proper rotation, so wz follows once wx and wy are right
+PASS
+--- exit status 0

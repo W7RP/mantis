@@ -1,0 +1,17 @@
+command: python3 -m sim.x3_yaw_limits
+commit: d9b962e62edaa7b9e2dda709416045d2d6f97678
+date: 2026-11-29T23:24:55Z
+tools: Python 3.12.3, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+steady yaw rate (second half of each test)
+  command 0.40 rad/s: achieved  0.37 rad/s, z 1.50 to 1.51 m
+  command 0.60 rad/s: achieved  0.56 rad/s, z 1.50 to 1.51 m
+  command 0.90 rad/s: achieved  0.84 rad/s, z 1.46 to 1.51 m
+  command 1.20 rad/s: achieved  1.12 rad/s, z 1.29 to 1.54 m
+yaw sines, feed-forward plus heading gain 1.0/s (after the first 2 s)
+  0.35 rad at 0.25 Hz (needs 0.55 rad/s, 0.86 rad/s^2): swing 0.38 rad, z 1.50 to 1.52 m
+  0.30 rad at 0.30 Hz (needs 0.57 rad/s, 1.07 rad/s^2): swing 0.29 rad, z 1.50 to 1.52 m
+  0.35 rad at 0.50 Hz (needs 1.10 rad/s, 3.45 rad/s^2): swing 0.24 rad, z 0.04 to 1.50 m
+  0.30 rad at 0.80 Hz (needs 1.51 rad/s, 7.58 rad/s^2): swing 0.17 rad, z 0.00 to 1.51 m
+  0.20 rad at 1.00 Hz (needs 1.26 rad/s, 7.90 rad/s^2): swing 0.04 rad, z 0.74 to 1.56 m
+--- exit status 0

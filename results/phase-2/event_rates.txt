@@ -1,0 +1,47 @@
+command: python3 -m sim.event_rates sim/recordings/cal_yaw_constant_9011/ sim/recordings/cal_yaw_sine_9001/ sim/recordings/s1_pole20_v30_1111/ sim/recordings/s1_pole30_v20_1101/ sim/recordings/s1_pole30_v30_wrap_1131/ sim/recordings/s1_pole40_v40_1121/ sim/recordings/s2_box_left_v20_1201/ sim/recordings/s2_box_right_v30_1211/ sim/recordings/s2_pole40_left_v30_1221/ sim/recordings/s3_box_right_v20_1311/ sim/recordings/s3_pole20_right_v40_1321/ sim/recordings/s3_pole30_left_v30_1301/ sim/recordings/s4_constant_v20_1411/ sim/recordings/s4_sine_pole_aside_v30_1421/ sim/recordings/s4_sine_v20_1401/ sim/recordings/s5_sine_box_v20_1531/ sim/recordings/s5_sine_pole20_v40_1521/ sim/recordings/s5_sine_pole30_v20_1501/ sim/recordings/s5_sine_pole40_v30_1511/ sim/recordings/s6_cluttered_none_v20_1621/ sim/recordings/s6_cluttered_pole_v30_1611/ sim/recordings/s6_lowcontrast_pole_v20_1601/ sim/recordings/s7_camera_stop_v20_1701/ sim/recordings/s7_gyro_stop_v30_1711/
+commit: d9b962e62edaa7b9e2dda709416045d2d6f97678
+date: 2026-11-29T23:21:12Z
+tools: Python 3.12.3, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+rates in million events per second, per 2 ms batch
+recording                            scene batches     mean      p99     peak  lost
+cal_yaw_constant_9011                CAL      4000    0.228    0.302    0.328     0
+cal_yaw_sine_9001                    CAL      4000    0.089    0.182    0.221     0
+s1_pole20_v30_1111                   S1       3289    0.202    1.267    3.928     0
+s1_pole30_v20_1101                   S1       4031    0.156    1.330    3.367     0
+s1_pole30_v30_wrap_1131              S1       3097    0.226    1.608    5.215     0
+s1_pole40_v40_1121                   S1       2963    0.308    2.207    5.215     0
+s2_box_left_v20_1201                 S2       3996    0.198    1.309    2.931     0
+s2_box_right_v30_1211                S2       3259    0.273    1.303    2.428     0
+s2_pole40_left_v30_1221              S2       3099    0.262    1.435    2.858     0
+s3_box_right_v20_1311                S3       5250    0.158    0.917    1.327     0
+s3_pole20_right_v40_1321             S3       4250    0.239    1.019    1.342     0
+s3_pole30_left_v30_1301              S3       4500    0.162    0.947    1.335     0
+s4_constant_v20_1411                 S4       7500    0.135    0.850    1.070     0
+s4_sine_pole_aside_v30_1421          S4       7500    0.237    0.855    1.052     0
+s4_sine_v20_1401                     S4       7500    0.171    0.842    1.026     0
+s5_sine_box_v20_1531                 S5       3997    0.540    2.688    3.704     0
+s5_sine_pole20_v40_1521              S5       2978    0.374    1.896    4.955     0
+s5_sine_pole30_v20_1501              S5       4022    0.301    1.000    1.379     0
+s5_sine_pole40_v30_1511              S5       3270    0.351    1.048    2.031     0
+s6_cluttered_none_v20_1621           S6       7500    0.092    0.846    1.351     0
+s6_cluttered_pole_v30_1611           S6       3277    0.235    1.586    5.303     0
+s6_lowcontrast_pole_v20_1601         S6       4021    0.121    0.941    1.381     0
+s7_camera_stop_v20_1701              S7       4000    0.110    0.938    1.391     0
+s7_gyro_stop_v30_1711                S7       4000    0.152    0.946    1.458     0
+
+all CAL                                       8000    0.159    0.296    0.328
+all S1                                       13380    0.217    1.509    5.215
+all S2                                       10354    0.241    1.380    2.931
+all S3                                       14000    0.184    0.966    1.342
+all S4                                       22500    0.181    0.846    1.070
+all S5                                       14267    0.395    1.794    4.955
+all S6                                       14798    0.131    1.010    5.303
+all S7                                        8000    0.131    0.939    1.458
+all recordings                              105299    0.208    1.158    5.303
+
+highest per-recording p99: 2.688 M events/s (s5_sine_box_v20_1531)
+highest peak: 5.303 M events/s
+a 32-bit counter saturates after 20614 s at the pooled mean rate
+a 32-bit counter saturates after 1598 s at the highest p99 rate
+--- exit status 0

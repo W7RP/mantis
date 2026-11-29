@@ -1,0 +1,38 @@
+command: python3 -m sim.scenario_config sim/scenarios/held-out
+commit: d9b962e62edaa7b9e2dda709416045d2d6f97678
+date: 2026-11-29T23:20:47Z
+tools: Python 3.12.3, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+s1_pole20_v40                    S1  alarm_in_time   seeds=5    9.0 s
+s1_pole25_v25                    S1  alarm_in_time   seeds=5   10.0 s
+s1_pole30_v15                    S1  alarm_in_time   seeds=5   12.5 s
+s1_pole35_v35                    S1  alarm_in_time   seeds=5    9.0 s
+s2_box_left_v25                  S2  dodge_right     seeds=5   10.0 s
+s2_box_right_v25                 S2  dodge_left      seeds=5   10.0 s
+s2_pole30_right_v35              S2  dodge_left      seeds=5    9.0 s
+s2_pole35_left_v35               S2  dodge_right     seeds=5    9.0 s
+s3_box_left_v35                  S3  no_action       seeds=5    9.0 s
+s3_pole25_left_v25               S3  no_action       seeds=5   10.0 s
+s3_pole35_right_v15              S3  no_action       seeds=5   12.5 s
+s4_constant_v15                  S4  no_action       seeds=5   15.0 s
+s4_sine_pole_aside_v35           S4  no_action       seeds=5   15.0 s
+s4_sine_v25                      S4  no_action       seeds=5   15.0 s
+s5_sine_box_v15                  S5  alarm_in_time   seeds=5   12.5 s
+s5_sine_pole25_v25               S5  alarm_in_time   seeds=5   10.0 s
+s5_sine_pole30_v40               S5  alarm_in_time   seeds=5    9.0 s
+s5_sine_pole35_v35               S5  alarm_in_time   seeds=5    9.0 s
+s6_cluttered_none_v15            S6  no_action       seeds=5   15.0 s
+s6_cluttered_pole_v35            S6  alarm_in_time   seeds=5    9.0 s
+s6_lowcontrast_box_v25           S6  alarm_in_time   seeds=5   10.0 s
+s7_both_stop_v25                 S7  brake           seeds=5    8.0 s
+s7_camera_stop_v35               S7  brake           seeds=5    8.0 s
+S1: 4 configs, 20 runs, 3.38 min
+S2: 4 configs, 20 runs, 3.17 min
+S3: 3 configs, 15 runs, 2.62 min
+S4: 3 configs, 15 runs, 3.75 min
+S5: 4 configs, 20 runs, 3.38 min
+S6: 3 configs, 15 runs, 2.83 min
+S7: 2 configs, 10 runs, 1.33 min
+CAL: 0 configs, 0 runs, 0.00 min
+OK 23 configs, 115 runs
+--- exit status 0
