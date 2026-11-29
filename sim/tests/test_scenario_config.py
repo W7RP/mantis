@@ -166,6 +166,14 @@ S4_SINE = {
 }
 
 
+def test_rejects_a_sine_yaw_faster_than_the_x3_can_fly():
+    data = copy.deepcopy(S4_SINE)
+    assert check(parse(data, "test")) == []
+    data["yaw"]["freq_hz"] = 0.5
+    errors = check(parse(data, "test"))
+    assert any("yaw acceleration" in e for e in errors)
+
+
 def cal(**changes):
     data = copy.deepcopy(S4_SINE)
     data.update(scene="CAL", duration_s=8.0)

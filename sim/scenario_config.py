@@ -37,7 +37,10 @@ NEAR_MISS_MAX_M = 1.5
 S1_MAX_OFFSET_M = 0.1
 S2_MIN_OFFSET_M = 0.2
 SINE_AMPLITUDE_MAX_RAD = 0.4
-YAW_RATE_MAX_RPS = 3.0
+# What the X3 under Gazebo's velocity controller can fly while holding altitude
+# (decision 18): steady yaw to about 0.9 rad/s, sines to 0.3 Hz.
+YAW_RATE_MAX_RPS = 0.9
+YAW_ACCEL_MAX_RPS2 = 1.2
 T_US_RANGE = 2**32
 END_MARGIN_S = 2.0
 
@@ -69,6 +72,11 @@ class Yaw:
     amplitude_rad: float
     freq_hz: float
     rate_rps: float
+
+    def peak_accel_rps2(self) -> float:
+        if self.profile == "sine":
+            return self.amplitude_rad * (2 * math.pi * self.freq_hz) ** 2
+        return 0.0
 
     def peak_rate_rps(self) -> float:
         if self.profile == "sine":
@@ -229,6 +237,8 @@ def _check_ranges(s: Scenario) -> list[str]:
         errors.append(f"sine amplitude must be in (0, {SINE_AMPLITUDE_MAX_RAD}] rad")
     if s.yaw.peak_rate_rps() > YAW_RATE_MAX_RPS:
         errors.append(f"peak yaw rate above {YAW_RATE_MAX_RPS} rad/s")
+    if s.yaw.peak_accel_rps2() > YAW_ACCEL_MAX_RPS2:
+        errors.append(f"peak yaw acceleration above {YAW_ACCEL_MAX_RPS2} rad/s^2")
     for o in s.obstacles:
         if not OBSTACLE_X_MIN_M <= o.x_m <= OBSTACLE_X_MAX_M:
             errors.append(f"obstacle x {o.x_m} m outside {OBSTACLE_X_MIN_M} to {OBSTACLE_X_MAX_M}")

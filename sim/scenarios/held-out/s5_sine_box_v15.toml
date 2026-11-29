@@ -1,4 +1,4 @@
-# Yaw sine 0.35 rad at 0.4 Hz toward a box, 1.5 m/s
+# Yaw sine 0.35 rad at 0.2 Hz toward a box, 1.5 m/s
 id = "s5_sine_box_v15"
 scene = "S5"
 seeds = [2531, 2532, 2533, 2534, 2535]
@@ -12,7 +12,7 @@ start_jitter_m = 0.05
 [yaw]
 profile = "sine"
 amplitude_rad = 0.35
-freq_hz = 0.4
+freq_hz = 0.2
 
 [sensor]
 noise_rate_hz_per_px = 0.5
