@@ -1,40 +1,40 @@
 # MANTIS
 
-Event-driven collision detection and avoidance, written in SystemVerilog, targeting Artix-7, tested in closed loop with a simulated drone.
+An FPGA design that spots obstacles from an event camera and makes a simulated drone brake or dodge. Written in SystemVerilog for an Artix-7 (xc7a35t) and tested in closed loop with Gazebo.
 
-**Status:** scaffold only. See `STATUS.md`.
-**Scope of claims:** simulated and synthesised. Never run on FPGA or flight hardware.
+Status: Phase 0 (toolchain) done, design not started. See `STATUS.md`.
 
-## How to work through it
+Everything here runs in simulation or synthesis only. It has never run on an FPGA or a real drone.
 
-1. Unzip, then run `scripts/check_pc.ps1` in PowerShell and keep the output. If Windows blocks the script, read it and paste its contents into PowerShell.
-3. For each phase, paste:
-
-
-4. Check the gate yourself (each one lists what to look at) before starting the next phase.
-5. Read `docs/explain/phase-N.md` and answer its questions. This is what prepares you for interviews.
-
-## Where things run
+## Tools
 
 | Tool | Runs in |
 |---|---|
-| Vivado | Windows |
-| Gazebo Harmonic, ROS 2 Jazzy, Verilator, cocotb | WSL2, Ubuntu 24.04 |
+| Vivado 2024.2 | Windows |
+| Verilator 5.036, cocotb 2.1, ROS 2 Jazzy, Gazebo Harmonic | WSL2, Ubuntu 24.04 |
 
-Use Git to move code between them: develop in a clone inside the WSL home folder (builds under `/mnt/c` are slow), and keep a second clone on Windows for Vivado.
+Work in a clone inside WSL (builds under `/mnt/c` are slow) and keep a second clone on Windows for Vivado. Move code between them through GitHub.
+
+## Quick start
+
+In WSL:
+
+    bash scripts/setup_sim.sh
+    source .venv/bin/activate
+    make -C tb/smoke
+
+On Windows, from the repo root:
+
+    vivado -mode batch -source fpga/synth.tcl -tclargs smoke_counter rtl/smoke/smoke_counter.sv
 
 ## Layout
 
-    STATUS.md      current phase and log
-    docs/          SPEC, ARCHITECTURE, VERIFICATION, PHASES, DECISIONS, CONVENTIONS, explain/
-    model/         Python reference model (the algorithm is settled here first)
-    rtl/           SystemVerilog
-    tb/            cocotb tests
-    sim/           Gazebo worlds, ROS 2 bridge, recordings
-    fpga/          Vivado scripts and constraints
-    vhdl/          one standalone block in VHDL (Phase 8)
-    scripts/       setup and checks
-    results/       evidence for every reported number, by phase
-
-
-
+    docs/      spec, architecture, verification plan, phases, decisions
+    model/     Python reference model
+    rtl/       SystemVerilog
+    tb/        cocotb tests
+    sim/       Gazebo worlds and the ROS 2 bridge
+    fpga/      Vivado scripts and constraints
+    vhdl/      one block rewritten in VHDL
+    scripts/   setup and checks
+    results/   evidence for every reported number, by phase
