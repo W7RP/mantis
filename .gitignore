@@ -1,0 +1,13 @@
+.venv/
+build/
+install/
+log/
+sim_build/
+__pycache__/
+results.xml
+*.vcd
+*.fst
+*.jou
+*.log
+.Xil/
+sim/recordings/
