@@ -51,6 +51,13 @@ How code, history and documents are kept in this repo.
 - Pin every tool and package version (`requirements.txt`, `setup_sim.sh`, the plugin commit). Record the versions in use in `STATUS.md` when they change.
 
 ### SystemVerilog (`rtl/`)
+- One 100 MHz clock with a synchronous active-high reset.
+- `always_ff` with non-blocking assignments; `always_comb` with blocking assignments.
+- Streams use valid/ready. A transfer happens only when both are high.
+- No `initial` blocks, delays or `real` types in synthesisable code.
+- Fixed point is documented as Qm.n at every signal that uses it.
+- `verilator --lint-only -Wall` passes. Any waiver has a comment saying why.
+- Shared types live in `rtl/common/mantis_pkg.sv`.
 - Files start with `` `default_nettype none `` and end with `` `default_nettype wire ``.
 - Names: `snake_case` for modules, signals and instances; `UPPER_SNAKE` for parameters and localparams; typedefs end in `_t`, enums in `_e`. Register outputs end in `_q` and their next values in `_d`. Instances are `u_<module>`.
 - Ports are ANSI-style, in this order: `clk`, `rst`, then one group per interface, inputs before outputs within a group. Inputs are `input wire logic` and outputs `output logic`: under `` `default_nettype none `` a bare `input logic` has no net type, which Vivado 2024.2 rejects (Synth 8-6735).
