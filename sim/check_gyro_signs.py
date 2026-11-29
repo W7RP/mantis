@@ -24,6 +24,8 @@ from sim.world_builder import CAMERA_HFOV_RAD, CAMERA_SIZE_PX
 
 FOCAL_PX = (CAMERA_SIZE_PX / 2) / math.tan(CAMERA_HFOV_RAD / 2)
 MIN_SHIFT_PX = 0.2
+# Frames compared are this many camera periods apart, so shifts are large enough to measure.
+FRAME_STEP = 10
 PITCH_WINDOW_S = 0.6
 
 
@@ -33,13 +35,13 @@ def _mean_rate(rec: Recording, t0: int, t1: int) -> np.ndarray:
 
 
 def shifts(rec: Recording, t_start_ns: int, t_end_ns: int) -> tuple[np.ndarray, np.ndarray]:
-    """Measured (dx, dy) and predicted (dx, dy) in pixels for each frame pair."""
+    """Measured (dx, dy) and predicted (dx, dy) in pixels for frame pairs FRAME_STEP apart."""
     import cv2
 
     window = cv2.createHanningWindow((CAMERA_SIZE_PX, CAMERA_SIZE_PX), cv2.CV_32F)
     sel = np.flatnonzero((rec.frame_t_ns >= t_start_ns) & (rec.frame_t_ns <= t_end_ns))
     measured, predicted = [], []
-    for i, j in zip(sel[:-1], sel[1:]):
+    for i, j in zip(sel[:-FRAME_STEP], sel[FRAME_STEP:]):
         (dx, dy), _ = cv2.phaseCorrelate(rec.frames[i].astype(np.float32), rec.frames[j].astype(np.float32), window)
         w = _mean_rate(rec, int(rec.frame_t_ns[i]), int(rec.frame_t_ns[j]))
         dt = (rec.frame_t_ns[j] - rec.frame_t_ns[i]) / NS_PER_S
