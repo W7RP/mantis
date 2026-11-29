@@ -13,7 +13,8 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
-SCENES = ("S1", "S2", "S3", "S4", "S5", "S6", "S7")
+# CAL is a hover with rotation only, used to check the camera and gyro (sim/scenarios/calib/).
+SCENES = ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "CAL")
 SHAPES = ("pole", "box")
 TEXTURES = ("stripes", "low_contrast")
 BACKGROUNDS = ("walls", "cluttered")
@@ -194,6 +195,8 @@ def parse(data: dict, where: str) -> Scenario:
 
 def min_duration_s(s: Scenario) -> float:
     """Time to reach cruise speed, pass the farthest obstacle, plus a margin."""
+    if s.speed_mps == 0:
+        return END_MARGIN_S
     ramp_s = s.speed_mps / ACCEL_LIMIT_MPS2
     ramp_m = s.speed_mps * ramp_s / 2
     far_m = max((o.x_m for o in s.obstacles), default=0.0)
@@ -207,7 +210,10 @@ def _clearance_span(s: Scenario, o: Obstacle) -> tuple[float, float]:
 
 def _check_ranges(s: Scenario) -> list[str]:
     errors = []
-    if not SPEED_MIN_MPS <= s.speed_mps <= SPEED_MAX_MPS:
+    if s.scene == "CAL":
+        if s.speed_mps != 0:
+            errors.append("a CAL run hovers, so its speed must be 0")
+    elif not SPEED_MIN_MPS <= s.speed_mps <= SPEED_MAX_MPS:
         errors.append(f"speed {s.speed_mps} m/s outside {SPEED_MIN_MPS} to {SPEED_MAX_MPS}")
     if not math.isclose(s.altitude_m, ALTITUDE_M):
         errors.append(f"altitude {s.altitude_m} m, expected {ALTITUDE_M}")
@@ -279,6 +285,8 @@ def _check_scene(s: Scenario) -> list[str]:
         s.background == "cluttered" or any(o.texture == "low_contrast" for o in s.obstacles)
     ):
         errors.append("cluttered backgrounds and low-contrast textures belong in S6")
+    if s.scene == "CAL" and (s.obstacles or s.yaw.profile == "none" or s.fault or s.dodge_side):
+        errors.append("CAL rotates in place with no obstacle, fault or expected dodge")
     if s.scene == "S7" and s.obstacles:
         errors.append("S7 has no obstacle, so BRAKE can only come from the fault")
     return errors

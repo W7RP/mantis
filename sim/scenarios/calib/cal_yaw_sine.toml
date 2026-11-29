@@ -1,0 +1,21 @@
+# Hover at 1.5 m and yaw 0.35 rad at 0.25 Hz (peak 0.55 rad/s): rotation only
+id = "cal_yaw_sine"
+scene = "CAL"
+seeds = [9001]
+duration_s = 8.0
+
+[drone]
+speed_mps = 0.0
+altitude_m = 1.5
+start_jitter_m = 0.0
+
+[yaw]
+profile = "sine"
+amplitude_rad = 0.35
+freq_hz = 0.25
+
+[sensor]
+noise_rate_hz_per_px = 0.1
+
+[world]
+background = "walls"
