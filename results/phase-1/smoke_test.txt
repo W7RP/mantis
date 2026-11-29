@@ -1,6 +1,6 @@
 command: make -C tb/smoke
-commit: 4bff5ce
-date: 2026-11-29T22:12Z
+commit: b1332aa
+date: 2026-11-29T22:17Z
 tools: Verilator 5.036 2025-04-27 rev v5.036; Python 3.12.3; cocotb 2.1.0; pytest 8.3.5
 
 make: Entering directory '/home/jdarr/projects/mantis/tb/smoke'
@@ -9,7 +9,7 @@ mkdir -p sim_build
 /usr/local/bin/verilator -cc --exe -Mdir sim_build --top-module smoke_counter --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/libs -L/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator"  /home/jdarr/projects/mantis/tb/smoke/../../rtl/smoke/smoke_counter.sv /home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
 - V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
 - Verilator: Built from 0.022 MB sources in 2 modules, into 0.029 MB in 8 C++ files needing 0.000 MB
-- Verilator: Walltime 0.003 s (elab=0.000, cvt=0.001, bld=0.000); cpu 0.003 s on 1 threads; alloced 9.117 MB
+- Verilator: Walltime 0.003 s (elab=0.000, cvt=0.001, bld=0.000); cpu 0.003 s on 1 threads; alloced 9.121 MB
 make -C sim_build  -f Vtop.mk
 make[1]: Entering directory '/home/jdarr/projects/mantis/tb/smoke/sim_build'
 ccache g++  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -Os  -c -o verilator.o /home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
@@ -30,7 +30,7 @@ COCOTB_TEST_MODULES=test_smoke COCOTB_TESTCASE=  COCOTB_TOPLEVEL=smoke_counter T
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /home/jdarr/projects/mantis/.venv/bin/python3
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1795990354
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1795990626
      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb
      0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.036 2025-04-27
      0.00ns INFO     cocotb.regression                  Running tests
@@ -39,9 +39,9 @@ COCOTB_TEST_MODULES=test_smoke COCOTB_TESTCASE=  COCOTB_TOPLEVEL=smoke_counter T
     95.00ns INFO     cocotb.regression                  *********************************************************************************************
                                                         ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         *********************************************************************************************
-                                                        ** test_smoke.counts_only_when_enabled   PASS          95.00           0.00     384844.42  **
+                                                        ** test_smoke.counts_only_when_enabled   PASS          95.00           0.00     396633.21  **
                                                         *********************************************************************************************
-                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                        95.00           0.00     229615.02  **
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                        95.00           0.00     228484.57  **
                                                         *********************************************************************************************
 - :0: Verilog $finish
 make: Leaving directory '/home/jdarr/projects/mantis/tb/smoke'
