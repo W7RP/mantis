@@ -1,0 +1,17 @@
+Publish an EventArray for every camera frame, including frames with no events.
+
+Upstream skips empty frames, so a missing batch on the best-effort topic
+cannot be told apart from a frame with nothing in it. With one message per
+frame, a gap in header stamps means a lost message. This is the only change
+to the upstream source (gz_event_camera_plugin 2652ef3, Apache-2.0).
+
+--- a/ec_jazzy/src/EventCameraPlugin.cc
++++ b/ec_jazzy/src/EventCameraPlugin.cc
+@@ -357,7 +357,6 @@
+   this->lastLog = _logIntensity;
+   this->currentStampNs = _stampNs;
+
+-  if (eventMsg.events_size() > 0)
+   {
+     // ESIM sorts events by timestamp because downstream event-processing
+     // algorithms generally expect monotonically increasing event time.
