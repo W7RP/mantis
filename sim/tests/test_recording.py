@@ -7,6 +7,8 @@ import pytest
 from sim.flight_driver import State, command
 from sim.frames import body_flu_to_optical, to_q4_12
 from sim.recording import (
+    Recording,
+    contact_time_ns,
     STREAM_EVENT_DTYPE,
     SensorStream,
     background_events,
@@ -17,6 +19,7 @@ from sim.recording import (
     to_t_us,
 )
 from sim.scenario_config import parse
+from sim.world_builder import WALL_DISTANCE_M
 
 MS = 1_000_000
 
@@ -173,3 +176,35 @@ def test_settling_holds_the_start_point_and_altitude():
     state = State(0, 0.2, -0.1, 1.4, 0.0)
     c = command(sine_scenario(), state, (0.0, 0.0), run_t_s=None)
     assert c.vx_body_mps < 0 and c.vy_body_mps > 0 and c.vz_mps > 0 and c.yaw_rate_rps == 0
+
+
+def straight_flight(x_end_m, obstacle=None):
+    t = np.arange(0, 1001) * MS
+    x = np.linspace(0.0, x_end_m, t.size)
+    pos = np.column_stack([x, np.zeros_like(x), np.full_like(x, 1.5)])
+    empty = np.empty(0, np.int64)
+    rec = Recording({"run_start_ns": 0, "run_end_ns": int(t[-1])}, empty, empty, np.empty(0), empty,
+                    np.empty((0, 3)), t, pos, np.zeros((t.size, 4)), empty, None, {})
+    data = {
+        "id": "t", "scene": "S1" if obstacle else "S4", "seeds": [1], "duration_s": 15.0,
+        "drone": {"speed_mps": 2.0, "altitude_m": 1.5, "start_jitter_m": 0.0},
+        "yaw": {"profile": "none"} if obstacle else {"profile": "sine", "amplitude_rad": 0.3, "freq_hz": 0.25},
+        "sensor": {"noise_rate_hz_per_px": 0.1}, "world": {"background": "walls"},
+    }
+    if obstacle:
+        data["obstacle"] = [obstacle]
+    return rec, parse(data, "test")
+
+
+def test_contact_when_the_footprint_reaches_a_pole_surface():
+    rec, s = straight_flight(20.0, {"shape": "pole", "x_m": 15.0, "y_m": 0.0, "diameter_m": 0.3, "texture": "stripes"})
+    t = contact_time_ns(rec, s, 0.356)
+    x = 20.0 * t / (1000 * MS)
+    assert x == pytest.approx(15.0 - 0.15 - 0.356, abs=0.03)
+
+
+def test_contact_with_the_far_wall():
+    rec, s = straight_flight(WALL_DISTANCE_M)
+    assert contact_time_ns(rec, s, 0.356) is not None
+    rec, s = straight_flight(WALL_DISTANCE_M - 1.0)
+    assert contact_time_ns(rec, s, 0.356) is None

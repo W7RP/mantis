@@ -29,6 +29,8 @@ from sim.world_builder import (
     IMU_TOPIC,
     TRUTH_RATE_HZ,
     TRUTH_TOPIC,
+    WALL_DISTANCE_M,
+    WALL_THICKNESS_M,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -335,7 +337,7 @@ def digest(obj: Recording | SensorStream) -> str:
 
 
 def contact_time_ns(rec: Recording, s: Scenario, footprint_radius_m: float) -> int | None:
-    """First ground-truth time the X3's footprint touches an obstacle, if ever."""
+    """First ground-truth time the X3's footprint touches an obstacle or a wall, if ever."""
     xy = rec.truth_pos_enu_m[:, :2]
     hit = np.zeros(len(xy), bool)
     for o in s.obstacles:
@@ -347,6 +349,8 @@ def contact_time_ns(rec: Recording, s: Scenario, footprint_radius_m: float) -> i
             oy = np.maximum(np.abs(dy) - BOX_WIDTH_M / 2, 0.0)
             dist = np.hypot(ox, oy)
         hit |= dist < footprint_radius_m
+    wall_face_m = WALL_DISTANCE_M - WALL_THICKNESS_M / 2
+    hit |= np.abs(xy).max(axis=1) > wall_face_m - footprint_radius_m
     start, _ = rec.run_window_ns
     hit &= rec.truth_t_ns >= start
     return int(rec.truth_t_ns[np.argmax(hit)]) if hit.any() else None
