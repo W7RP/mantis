@@ -7,7 +7,13 @@ set part xc7a35ticsg324-1L
 set out  build/vivado/$top
 file mkdir $out
 
-foreach f [lrange $argv 1 end] { read_verilog -sv $f }
+foreach f [lrange $argv 1 end] {
+  if {[string match -nocase *.vhd $f] || [string match -nocase *.vhdl $f]} {
+    read_vhdl -vhdl2008 $f
+  } else {
+    read_verilog -sv $f
+  }
+}
 read_xdc -mode out_of_context fpga/clock.xdc
 
 synth_design -top $top -part $part -mode out_of_context
@@ -17,4 +23,6 @@ route_design
 
 report_utilization    -file $out/utilization.rpt
 report_timing_summary -file $out/timing.rpt
+report_drc            -file $out/drc.rpt
+report_methodology    -file $out/methodology.rpt
 puts "Reports written to $out"
