@@ -2,9 +2,9 @@
 `default_nettype none
 
 module smoke_counter (
-  input  logic       clk,
-  input  logic       rst,
-  input  logic       en,
+  input  wire logic  clk,
+  input  wire logic  rst,
+  input  wire logic  en,
   output logic [7:0] count
 );
   always_ff @(posedge clk) begin
