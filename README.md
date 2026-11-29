@@ -2,7 +2,7 @@
 
 An FPGA design that spots obstacles from an event camera and makes a simulated drone brake or dodge. Written in SystemVerilog for an Artix-7 (xc7a35t) and tested in closed loop with Gazebo.
 
-Status: Phase 1 (specification) under review; no RTL yet. See `STATUS.md`. Goals and non-goals in one minute: the top of `docs/SPEC.md`.
+Status: Phase 2 (event recordings) under review; no RTL yet. See `STATUS.md`. Goals and non-goals in one minute: the top of `docs/SPEC.md`.
 
 Everything here runs in simulation or synthesis only. It has never run on an FPGA or a real drone.
 

@@ -59,7 +59,7 @@ The three inputs are sensor ports with no `ready`. A real camera or gyro cannot 
 
 **Command** (`cmd_t`, 35 bits): `action` (`action_e`) in bits 34:32 and `t_us` of the newest event that the decision used in 31:0. R5 latency is timed on decisions that change the action, since only those pulse `cmd_valid`. After reset the action is BRAKE until both a heartbeat and a gyro sample have arrived.
 
-**Counters** (`counters_t`): `accepted`, `filtered`, `dropped` (32 bits each) and `alarms` (16 bits). All saturate at their maximum instead of wrapping. At one event per cycle, 32 bits saturate after about 43 s, so the width is checked against the R3 rate once Phase 2 measures it.
+**Counters** (`counters_t`): `accepted`, `filtered`, `dropped` (32 bits each) and `alarms` (16 bits). All saturate at their maximum instead of wrapping. At one event per cycle, 32 bits saturate after about 43 s; at the R3 rate of 2.7 million events per second they last about 1,600 s, far longer than any run (results/phase-2/event_rates.txt).
 
 **Fault** (`fault_t`): `cam_timeout` and `gyro_timeout`. Each is set when its source has been silent for `SRC_TIMEOUT_CYCLES` (999,000 cycles, 9.99 ms), and forces BRAKE. That leaves 1,000 cycles of the 10 ms R9 bound for the path from the timer to `cmd_valid`. The timeout counts clock cycles, not `t_us`, because the heartbeat has no timestamp and the clock is the only time the design owns. A fault clears only on reset.
 
