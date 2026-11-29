@@ -12,8 +12,12 @@ sudo apt-get install -y ghdl make g++ git python3-venv \
 want=5.036
 if ! verilator --version 2>/dev/null | grep -q "Verilator $want"; then
   src="$(mktemp -d)"
+  trap 'rm -rf "$src"' EXIT
+  # Cap parallel jobs: a full-width Verilator build can exhaust the WSL2 memory limit
+  jobs="$(nproc)"
+  if [ "$jobs" -gt 4 ]; then jobs=4; fi
   git clone --depth 1 --branch "v$want" https://github.com/verilator/verilator.git "$src"
-  (cd "$src" && autoconf && ./configure && make -j"$(nproc)" && sudo make install)
+  (cd "$src" && autoconf && ./configure && make -j"$jobs" && sudo make install)
   hash -r
 fi
 
