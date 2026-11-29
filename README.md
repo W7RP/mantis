@@ -24,6 +24,16 @@ In WSL:
     make -C tb/smoke
     pytest
 
+Event recordings (Phase 2), in WSL:
+
+    git submodule update --init
+    bash scripts/build_event_plugin.sh
+    source scripts/sim_env.sh
+    python -m sim.record sim/scenarios/dev/s1_pole30_v20.toml --seed 1101
+    python -m sim.event_viewer sim/recordings/s1_pole30_v20_1101 --out build/s1.mp4
+
+`scripts/record_all.sh` records every dev and calibration run. Gazebo renders on the GPU through WSL's D3D12 driver; set `MANTIS_GPU=0` to use the CPU.
+
 On Windows, from the repo root:
 
     vivado -mode batch -source fpga/synth.tcl -tclargs smoke_counter rtl/smoke/smoke_counter.sv
