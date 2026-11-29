@@ -1,0 +1,26 @@
+# 0.3 m pole head-on against a cluttered background, 3 m/s
+id = "s6_cluttered_pole_v30"
+scene = "S6"
+seeds = [1611, 1612, 1613, 1614, 1615]
+duration_s = 9.5
+
+[drone]
+speed_mps = 3.0
+altitude_m = 1.5
+start_jitter_m = 0.05
+
+[yaw]
+profile = "none"
+
+[sensor]
+noise_rate_hz_per_px = 0.1
+
+[world]
+background = "cluttered"
+
+[[obstacle]]
+shape = "pole"
+x_m = 16.0
+y_m = 0.0
+diameter_m = 0.3
+texture = "stripes"

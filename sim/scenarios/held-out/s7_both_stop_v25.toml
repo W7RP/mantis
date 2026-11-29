@@ -1,0 +1,23 @@
+# Camera and gyro stop at 5 s while cruising at 2.5 m/s
+id = "s7_both_stop_v25"
+scene = "S7"
+seeds = [2701, 2702, 2703, 2704, 2705]
+duration_s = 8.0
+
+[drone]
+speed_mps = 2.5
+altitude_m = 1.5
+start_jitter_m = 0.05
+
+[yaw]
+profile = "none"
+
+[sensor]
+noise_rate_hz_per_px = 0.1
+
+[world]
+background = "walls"
+
+[fault]
+source = "both"
+at_s = 5.0

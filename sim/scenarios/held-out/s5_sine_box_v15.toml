@@ -1,0 +1,27 @@
+# Yaw sine 0.35 rad at 0.4 Hz toward a box, 1.5 m/s
+id = "s5_sine_box_v15"
+scene = "S5"
+seeds = [2531, 2532, 2533, 2534, 2535]
+duration_s = 12.5
+
+[drone]
+speed_mps = 1.5
+altitude_m = 1.5
+start_jitter_m = 0.05
+
+[yaw]
+profile = "sine"
+amplitude_rad = 0.35
+freq_hz = 0.4
+
+[sensor]
+noise_rate_hz_per_px = 0.5
+
+[world]
+background = "walls"
+
+[[obstacle]]
+shape = "box"
+x_m = 13.0
+y_m = 0.0
+texture = "stripes"

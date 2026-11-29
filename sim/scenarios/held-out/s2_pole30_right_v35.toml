@@ -1,0 +1,29 @@
+# 0.3 m pole offset 0.25 m right at 3.5 m/s; dodge left
+id = "s2_pole30_right_v35"
+scene = "S2"
+seeds = [2231, 2232, 2233, 2234, 2235]
+duration_s = 9.0
+
+[drone]
+speed_mps = 3.5
+altitude_m = 1.5
+start_jitter_m = 0.05
+
+[yaw]
+profile = "none"
+
+[sensor]
+noise_rate_hz_per_px = 0.1
+
+[world]
+background = "walls"
+
+[expect]
+dodge_side = "left"
+
+[[obstacle]]
+shape = "pole"
+x_m = 17.0
+y_m = -0.25
+diameter_m = 0.3
+texture = "stripes"

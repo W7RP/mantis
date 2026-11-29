@@ -1,0 +1,26 @@
+# Low-contrast 0.3 m pole head-on at 2 m/s
+id = "s6_lowcontrast_pole_v20"
+scene = "S6"
+seeds = [1601, 1602, 1603, 1604, 1605]
+duration_s = 10.5
+
+[drone]
+speed_mps = 2.0
+altitude_m = 1.5
+start_jitter_m = 0.05
+
+[yaw]
+profile = "none"
+
+[sensor]
+noise_rate_hz_per_px = 0.1
+
+[world]
+background = "walls"
+
+[[obstacle]]
+shape = "pole"
+x_m = 14.0
+y_m = 0.0
+diameter_m = 0.3
+texture = "low_contrast"

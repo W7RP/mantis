@@ -1,0 +1,19 @@
+# Cluttered background, nothing ahead, 2 m/s
+id = "s6_cluttered_none_v20"
+scene = "S6"
+seeds = [1621, 1622, 1623, 1624, 1625]
+duration_s = 15.0
+
+[drone]
+speed_mps = 2.0
+altitude_m = 1.5
+start_jitter_m = 0.05
+
+[yaw]
+profile = "none"
+
+[sensor]
+noise_rate_hz_per_px = 0.1
+
+[world]
+background = "cluttered"

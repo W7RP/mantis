@@ -1,0 +1,21 @@
+# Yaw sine 0.35 rad at 0.5 Hz, nothing ahead, 2 m/s
+id = "s4_sine_v20"
+scene = "S4"
+seeds = [1401, 1402, 1403, 1404, 1405]
+duration_s = 15.0
+
+[drone]
+speed_mps = 2.0
+altitude_m = 1.5
+start_jitter_m = 0.05
+
+[yaw]
+profile = "sine"
+amplitude_rad = 0.35
+freq_hz = 0.5
+
+[sensor]
+noise_rate_hz_per_px = 0.1
+
+[world]
+background = "walls"

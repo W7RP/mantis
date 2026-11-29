@@ -1,0 +1,26 @@
+# 0.35 m pole passing 1.225 m right at 1.5 m/s
+id = "s3_pole35_right_v15"
+scene = "S3"
+seeds = [2321, 2322, 2323, 2324, 2325]
+duration_s = 12.5
+
+[drone]
+speed_mps = 1.5
+altitude_m = 1.5
+start_jitter_m = 0.05
+
+[yaw]
+profile = "none"
+
+[sensor]
+noise_rate_hz_per_px = 0.5
+
+[world]
+background = "walls"
+
+[[obstacle]]
+shape = "pole"
+x_m = 13.0
+y_m = -1.4
+diameter_m = 0.35
+texture = "stripes"
