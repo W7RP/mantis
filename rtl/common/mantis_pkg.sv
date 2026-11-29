@@ -8,8 +8,9 @@ package mantis_pkg;
 
   // Waived: control_fsm uses this from Phase 4; until then linting the package alone has no user.
   /* verilator lint_off UNUSEDPARAM */
-  // 10 ms at 100 MHz (R9). Counted in cycles because the heartbeat has no timestamp.
-  localparam int unsigned SRC_TIMEOUT_CYCLES = 1_000_000;
+  // 9.99 ms at 100 MHz: leaves 1,000 cycles of the 10 ms R9 bound for the path to the command.
+  // Counted in cycles because the heartbeat has no timestamp.
+  localparam int unsigned SRC_TIMEOUT_CYCLES = 999_000;
   /* verilator lint_on UNUSEDPARAM */
 
   localparam int unsigned EVENT_CNT_W = 32;

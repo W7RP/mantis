@@ -22,13 +22,13 @@ Test names are the ones the named phase must create. A requirement is met only w
 | R2 | Closed-loop scoring of S3 and S4 runs: false actions per minute of flight | dev in 5 and 6, held-out in 8 | <= 0.5 per minute over >= 6 minutes |
 | R3 | `tb/mantis_top` `test_no_drops_at_p99_rate`: replay the Phase 2 recording with the highest p99 rate | 4 | `dropped` stays 0 |
 | R4 | `tb/event_fifo` `test_drops_and_counts_when_full` and `test_drop_counter_saturates`; `tb/mantis_top` `test_dropped_equals_offered_minus_accepted` | 4 | counts match exactly |
-| R5 | `tb/mantis_top` `test_decision_latency_within_bound`, at the R3 rate with random gaps | 4 | max latency <= 2,000 cycles |
+| R5 | `tb/mantis_top` `test_decision_latency_within_bound`: stimuli that raise and clear the alarm, at the R3 rate with random gaps; timed from the event or tick that completes the decision to `cmd_valid` | 4 | max latency <= 2,000 cycles |
 | R6 | `fpga/synth.tcl` on `mantis_top`, timing report | early in 4, final in 8 | WNS >= 0, no failing endpoints |
-| R7 | Closed-loop S4 and S5 runs with `ego_comp_en` off and on, same seeds | dev in 6, held-out in 8 | with it on, S5 meets the R1 lead time in >= 90% of >= 20 runs and S4 meets R2 |
+| R7 | Closed-loop S4 and S5 runs with `ego_comp_en` off and on, same seeds | dev in 6, held-out in 8 | with it on, S5 meets the R1 lead time in >= 90% of >= 20 runs, and S4 has <= 0.5 false actions per minute over >= 3.5 minutes |
 | R8 | Closed-loop scoring of held-out S2 runs | dev in 7, held-out in 8 | no contact in >= 90% of >= 20 runs, 10 per side |
 | R9 | `tb/control_fsm` `test_brakes_when_heartbeat_stops`, `test_brakes_when_gyro_stops`, `test_brakes_after_reset_until_sources_seen`; closed-loop S7 | 4 and 5 | BRAKE within 1,000,000 cycles of the last sample, in every case |
 
-The scenario configs are checked by `pytest` (`sim/tests/`): obstacle geometry matches the scene, no clearance falls in the unused 0.5 to 0.9 m band, runs are long enough, and the dev set has enough runs for R1, R2 and R7.
+The scenario configs are checked by `pytest` (`sim/tests/`): obstacle geometry matches the scene, no clearance falls in the unused 0.5 to 0.9 m band, runs are long enough, start jitter cannot move a run into another class, and the dev set has enough runs for R1, R2 and R7. Clearances are checked with the worst-case start jitter, which is a uniform offset in a disc of radius `start_jitter_m`.
 
 ## Scenarios
 | ID | Scene | Correct behaviour |

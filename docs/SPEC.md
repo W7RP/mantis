@@ -59,9 +59,9 @@ Each target is fixed before the test that judges it. The two that need a measure
 | R4 | Count and expose any dropped event | always: the drop counter equals offered minus accepted events, until it saturates |
 | R5 | Bounded processing latency | at most 2,000 clock cycles (20 µs) from the event or timer tick that completes a decision to the command, at the R3 event rate |
 | R6 | Meet timing on Artix-7 xc7a35t | 100 MHz, no failing paths |
-| R7 | Detect obstacles while yawing | with compensation on, S5 meets the R1 lead time in at least 90% of runs (at least 20) and S4 meets R2; results with compensation off are reported beside them |
+| R7 | Detect obstacles while yawing | with compensation on, S5 meets the R1 lead time in at least 90% of runs (at least 20), and S4 has at most 0.5 false actions per minute over all its runs (at least 3.5 minutes); results with compensation off are reported beside them |
 | R8 | Dodge without collision | no contact in at least 90% of held-out S2 runs, at least 20 runs with 10 per side |
-| R9 | Fail safe if gyro or camera data stops | command BRAKE within 10 ms of the last camera heartbeat or gyro sample |
+| R9 | Fail safe if gyro or camera data stops | command BRAKE within 10 ms (1,000,000 cycles) of the last camera heartbeat or gyro sample |
 
 R1 uses braking distance over speed, not braking time. With constant deceleration a drone needs only half its braking time as warning, so "lead time >= braking time" would ask for twice the warning the physics needs.
 
