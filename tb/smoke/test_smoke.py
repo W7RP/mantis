@@ -15,9 +15,9 @@ async def counts_only_when_enabled(dut):
     dut.en.value = 1
     for _ in range(5):
         await FallingEdge(dut.clk)
-    assert int(dut.count.value) == 5
+    assert int(dut.count_q.value) == 5
 
     dut.en.value = 0
     for _ in range(3):
         await FallingEdge(dut.clk)
-    assert int(dut.count.value) == 5
+    assert int(dut.count_q.value) == 5

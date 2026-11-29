@@ -1,0 +1,20 @@
+command: powershell -NoProfile -ExecutionPolicy Bypass -File scripts\check_pc.ps1
+  scripts\check_pc.ps1 from the Windows clone; identical to 2c89b26
+commit: 2c89b26
+date: 2026-11-29 16:52 -05:00
+tools: Windows PowerShell 5.1.19041.6456
+note: NUL bytes from wsl.exe UTF-16 output stripped for readability
+
+OS:        Microsoft Windows 10 Pro build 19045
+RAM (GB):  31.7
+GPU:       NVIDIA GeForce RTX 4070 SUPER
+Drive C: 55 GB free
+Drive D: 114 GB free
+Drive Z: 140 GB free
+--- WSL
+  NAME            STATE           VERSION
+* Ubuntu          Stopped         2
+  Ubuntu-22.04    Stopped         2
+  Ubuntu-24.04    Running         2
+--- Vivado installs
+C:\Xilinx\Vivado\2024.2\bin\vivado.bat

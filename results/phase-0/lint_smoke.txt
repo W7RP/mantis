@@ -1,0 +1,15 @@
+command: verilator --lint-only -Wall rtl/smoke/smoke_counter.sv (current file), then the same on the 9906bee version (bare 'input logic')
+commit: 2c89b26
+date: 2026-11-29 16:51 -0500
+tools: Verilator 5.036 2025-04-27 rev v5.036
+
+--- current
+- V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
+- Verilator: Built from 0.022 MB sources in 2 modules, into 0.009 MB in 4 C++ files needing 0.000 MB
+- Verilator: Walltime 0.002 s (elab=0.000, cvt=0.001, bld=0.000); cpu 0.002 s on 1 threads; alloced 9.078 MB
+exit: 0
+--- 9906bee
+- V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
+- Verilator: Built from 0.022 MB sources in 2 modules, into 0.009 MB in 4 C++ files needing 0.000 MB
+- Verilator: Walltime 0.002 s (elab=0.000, cvt=0.001, bld=0.000); cpu 0.002 s on 1 threads; alloced 9.078 MB
+exit: 0
