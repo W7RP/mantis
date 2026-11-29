@@ -53,7 +53,7 @@ How code, history and documents are kept in this repo.
 ### SystemVerilog (`rtl/`)
 - Files start with `` `default_nettype none `` and end with `` `default_nettype wire ``.
 - Names: `snake_case` for modules, signals and instances; `UPPER_SNAKE` for parameters and localparams; typedefs end in `_t`, enums in `_e`. Register outputs end in `_q` and their next values in `_d`. Instances are `u_<module>`.
-- Ports are ANSI-style `logic`, in this order: `clk`, `rst`, then one group per interface, inputs before outputs within a group.
+- Ports are ANSI-style, in this order: `clk`, `rst`, then one group per interface, inputs before outputs within a group. Inputs are `input wire logic` and outputs `output logic`: under `` `default_nettype none `` a bare `input logic` has no net type, which Vivado 2024.2 rejects (Synth 8-6735).
 - Stream ports are named `<name>_valid`, `<name>_ready`, `<name>_data`. Data is held stable while valid is high and ready is low.
 - State machines use an enum state, a single `always_ff` for `state_q`, and an `always_comb` for `state_d` and outputs. Use `unique case` with a `default`.
 - Every `always_comb` assigns defaults at the top so nothing latches.
