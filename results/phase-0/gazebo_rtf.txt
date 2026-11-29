@@ -1,0 +1,77 @@
+command: gz sim -r shapes.sdf (GUI via WSLg), then after 40 s: gz topic -e -t /world/shapes/stats -n 5
+commit: 6b7d552
+date: 2026-11-29 16:40 -0500
+tools: Gazebo 8.15.0; ros-jazzy-ros-gz 1.0.25-1noble.20261105.155008; Ubuntu 24.04.5 LTS on WSL2
+renderer: OpenGL renderer string: llvmpipe (LLVM 20.1.2, 256 bits)
+
+sim_time {
+  sec: 38
+  nsec: 15000000
+}
+real_time {
+  sec: 39
+  nsec: 651900027
+}
+iterations: 38015
+real_time_factor: 0.99956119263643262
+step_size {
+  nsec: 1000000
+}
+
+sim_time {
+  sec: 38
+  nsec: 116000000
+}
+real_time {
+  sec: 39
+  nsec: 752899701
+}
+iterations: 38116
+real_time_factor: 1.000522272626311
+step_size {
+  nsec: 1000000
+}
+
+sim_time {
+  sec: 38
+  nsec: 217000000
+}
+real_time {
+  sec: 39
+  nsec: 853900047
+}
+iterations: 38217
+real_time_factor: 0.99840953361295459
+step_size {
+  nsec: 1000000
+}
+
+sim_time {
+  sec: 38
+  nsec: 318000000
+}
+real_time {
+  sec: 39
+  nsec: 954899817
+}
+iterations: 38318
+real_time_factor: 0.99840953361295459
+step_size {
+  nsec: 1000000
+}
+
+sim_time {
+  sec: 38
+  nsec: 419000000
+}
+real_time {
+  sec: 40
+  nsec: 55899395
+}
+iterations: 38419
+real_time_factor: 1.0003301089359489
+step_size {
+  nsec: 1000000
+}
+
+exit: 0
