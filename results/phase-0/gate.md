@@ -1,23 +1,23 @@
 # Phase 0 gate
 
-Branch `phase-0-setup`. Ready for review; not approved. All evidence below was produced at commit `619573b` unless it says otherwise.
+Branch `phase-0-setup`. Ready for review; not approved. All evidence below was produced at commit `2c89b26`.
 
 ## Gate items
 
 - [x] `make -C tb/smoke` passes in WSL. 1 test, 1 pass, Verilator 5.036, cocotb 2.1.0. Evidence: [smoke_test.txt](smoke_test.txt)
-- [x] A Gazebo example world opens, and its real-time factor is noted. `shapes.sdf` on Gazebo Harmonic (gz-sim 8.15.0), real-time factor 0.998 to 1.001 over five stats messages taken 40 s after start. Evidence: [gazebo_rtf.txt](gazebo_rtf.txt) (taken at `6b7d552`; nothing Gazebo uses changed since)
-- [x] `fpga/synth.tcl` runs on the smoke module in Vivado. Vivado 2024.2, xc7a35ticsg324-1L, out of context: 1 LUT, 8 registers, WNS +7.966 ns at 100 MHz, 0 DRC errors. Evidence: [synth_smoke_counter.txt](synth_smoke_counter.txt); the reports [timing.rpt](timing.rpt), [utilization.rpt](utilization.rpt), [drc.rpt](drc.rpt) and [methodology.rpt](methodology.rpt) come from the same run at `619573b`
+- [x] A Gazebo example world opens, and its real-time factor is noted. `shapes.sdf` on Gazebo Harmonic (gz-sim 8.15.0), real-time factor 0.999 to 1.001 in four of five stats messages taken 40 s after start, with one sample at 1.258. Evidence: [gazebo_rtf.txt](gazebo_rtf.txt)
+- [x] `fpga/synth.tcl` runs on the smoke module in Vivado. Vivado 2024.2, xc7a35ticsg324-1L, out of context: 1 LUT, 8 registers, WNS +7.966 ns at 100 MHz, 0 DRC errors. Evidence: [synth_smoke_counter.txt](synth_smoke_counter.txt); the reports [timing.rpt](timing.rpt), [utilization.rpt](utilization.rpt), [drc.rpt](drc.rpt) and [methodology.rpt](methodology.rpt) come from the same run
 
-Also: `verilator --lint-only -Wall` is clean on the smoke module: [lint_smoke.txt](lint_smoke.txt). PC specs: [check_pc.txt](check_pc.txt) (taken at `339e7c5`), summarised in `STATUS.md`.
+Also: `verilator --lint-only -Wall` is clean on the smoke module: [lint_smoke.txt](lint_smoke.txt). PC specs: [check_pc.txt](check_pc.txt), summarised in `STATUS.md`.
 
 ## What failed on the way
 
 - First synthesis run failed: Vivado 2024.2 had only Zynq-7000 devices installed. Jonathan added Artix-7. That log was not kept.
-- Second run failed with Synth 8-6735: under `` `default_nettype none ``, a bare `input logic` port has no net type (IEEE 1800-2017 23.2.2.3). Verilator lint and the cocotb test both accepted it. Reproduced and saved at `339e7c5`: [synth_smoke_counter_fail.txt](synth_smoke_counter_fail.txt), with the Verilator side in [lint_smoke.txt](lint_smoke.txt). Fixed in `88e0cff` by declaring inputs `input wire logic`.
+- Second run failed with Synth 8-6735: under `` `default_nettype none ``, a bare `input logic` port has no net type (IEEE 1800-2017 23.2.2.3). Verilator lint and the cocotb test both accepted it. Reproduced on the `main` version of the file (`9906bee`): [synth_smoke_counter_fail.txt](synth_smoke_counter_fail.txt), with the Verilator side in [lint_smoke.txt](lint_smoke.txt). Fixed in `1eeaed2` by declaring inputs `input wire logic`.
 
 ## Changes to conventions and tests
 
-- `docs/CONVENTIONS.md`: input ports are `input wire logic`, outputs `output logic`. Recorded as decision 7 in `docs/DECISIONS.md` (reason corrected in `619573b` before merge).
+- `docs/CONVENTIONS.md`: input ports are `input wire logic`, outputs `output logic`. Recorded as decision 7 in `docs/DECISIONS.md` (reason corrected in `596c096` before merge).
 - `smoke_counter` output renamed `count` to `count_q` to follow the register naming rule, with `tb/smoke/test_smoke.py` updated to match. The test's checks are unchanged.
 - No interface or pass criterion changed.
 
@@ -37,5 +37,9 @@ Also: `verilator --lint-only -Wall` is clean on the smoke module: [lint_smoke.tx
 
 - Gazebo renders with `llvmpipe` (software OpenGL) in WSLg, not the RTX 4070 SUPER. Fine for this world; could slow event-camera rendering in Phase 2.
 - The Gazebo GUI was launched under WSLg and the server ran at real time, but I did not take a screenshot of the window.
-- The synthesis source came from the WSL clone over `\\wsl.localhost` because `phase-0-setup` is not pushed yet, so the Windows clone is still at `339e7c5`. Once the branch is pushed, rerunning from the Windows clone should give the same result.
+- The synthesis source came from the WSL clone over `\\wsl.localhost` because `phase-0-setup` is not pushed yet, so the Windows clone is still on the old `main`. Once the branch is pushed, rerunning from the Windows clone should give the same result.
 - Python is the Ubuntu package 3.12.3 (`python3 --version` in the venv), but cocotb's start-up line prints 3.12.12. Not investigated; the test passes.
+
+## History rewrite
+
+At Jonathan's request, `main` and this branch were rewritten to drop commit trailers and local tool configuration files from every commit. This breaks the no-force-push rule for this one time. Every hash before `2c89b26` changed (old `main` `339e7c5` is now `9906bee`). Those files stay on disk, excluded through `.git/info/exclude`.

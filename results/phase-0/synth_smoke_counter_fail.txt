@@ -1,7 +1,8 @@
-command: vivado -mode batch -nojournal -log build\vivado_fail_339e7c5.log -source fpga/synth.tcl -tclargs smoke_counter rtl/smoke/smoke_counter.sv
-  run from the Windows clone Z:\Projects\mantis at 339e7c5 (bare 'input logic' ports); expected to fail
-commit: 339e7c5
-date: 2026-11-29 16:44 -05:00
+command: vivado -mode batch -nojournal -log build\vivado_fail.log -source fpga/synth.tcl -tclargs smoke_counter build/smoke_counter_main.sv
+  build/smoke_counter_main.sv = rtl/smoke/smoke_counter.sv as on main (9906bee, bare 'input logic' ports), extracted with git show; expected to fail
+  fpga/synth.tcl and fpga/clock.xdc from the Windows clone Z:\Projects\mantis; identical to 2c89b26 (the Windows clone is waiting on the push)
+commit: 9906bee
+date: 2026-11-29 16:53 -05:00
 tools: Vivado v2024.2 (64-bit) SW Build 5239630, part xc7a35ticsg324-1L
 
 --- full Vivado log follows ---
@@ -10,11 +11,11 @@ tools: Vivado v2024.2 (64-bit) SW Build 5239630, part xc7a35ticsg324-1L
 # SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
 # IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
 # SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
-# Start of session at: Sun Nov 29 16:43:36 2026
-# Process ID         : 34892
+# Start of session at: Sun Nov 29 16:53:35 2026
+# Process ID         : 34136
 # Current directory  : Z:/Projects/mantis
-# Command line       : vivado.exe -mode batch -nojournal -log build\vivado_fail_339e7c5.log -source fpga/synth.tcl -tclargs smoke_counter rtl/smoke/smoke_counter.sv
-# Log file           : Z:/Projects/mantis/build/vivado_fail_339e7c5.log
+# Command line       : vivado.exe -mode batch -nojournal -log build\vivado_fail.log -source fpga/synth.tcl -tclargs smoke_counter build/smoke_counter_main.sv
+# Log file           : Z:/Projects/mantis/build/vivado_fail.log
 # Journal file       : 
 # Running On         : Plimpskimp
 # Platform           : Windows Server 2016 or Windows 10
@@ -26,7 +27,7 @@ tools: Vivado v2024.2 (64-bit) SW Build 5239630, part xc7a35ticsg324-1L
 # Host memory        : 34028 MB
 # Swap memory        : 9948 MB
 # Total Virtual      : 43977 MB
-# Available Virtual  : 12990 MB
+# Available Virtual  : 10991 MB
 #-----------------------------------------------------------
 source fpga/synth.tcl
 # if {[llength $argv] < 2} { error "usage: -tclargs <top> <file> ?<file> ...?" }
@@ -50,22 +51,22 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t
 INFO: [Device 21-403] Loading part xc7a35ticsg324-1L
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 37308
+INFO: [Synth 8-7075] Helper process launched with PID 34964
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 956.715 ; gain = 465.895
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 957.074 ; gain = 466.406
 ---------------------------------------------------------------------------------
-ERROR: [Synth 8-6735] net type must be explicitly specified for 'clk' when default_nettype is none [Z:/Projects/mantis/rtl/smoke/smoke_counter.sv:5]
-ERROR: [Synth 8-6735] net type must be explicitly specified for 'rst' when default_nettype is none [Z:/Projects/mantis/rtl/smoke/smoke_counter.sv:6]
-ERROR: [Synth 8-6735] net type must be explicitly specified for 'en' when default_nettype is none [Z:/Projects/mantis/rtl/smoke/smoke_counter.sv:7]
-INFO: [Synth 8-10285] module 'smoke_counter' is ignored due to previous errors [Z:/Projects/mantis/rtl/smoke/smoke_counter.sv:14]
-INFO: [Synth 8-9084] Verilog file 'Z:/Projects/mantis/rtl/smoke/smoke_counter.sv' ignored due to errors
-ERROR: [Synth 8-12188] Failed to read verilog 'Z:/Projects/mantis/rtl/smoke/smoke_counter.sv'
+ERROR: [Synth 8-6735] net type must be explicitly specified for 'clk' when default_nettype is none [Z:/Projects/mantis/build/smoke_counter_main.sv:5]
+ERROR: [Synth 8-6735] net type must be explicitly specified for 'rst' when default_nettype is none [Z:/Projects/mantis/build/smoke_counter_main.sv:6]
+ERROR: [Synth 8-6735] net type must be explicitly specified for 'en' when default_nettype is none [Z:/Projects/mantis/build/smoke_counter_main.sv:7]
+INFO: [Synth 8-10285] module 'smoke_counter' is ignored due to previous errors [Z:/Projects/mantis/build/smoke_counter_main.sv:14]
+INFO: [Synth 8-9084] Verilog file 'Z:/Projects/mantis/build/smoke_counter_main.sv' ignored due to errors
+ERROR: [Synth 8-12188] Failed to read verilog 'Z:/Projects/mantis/build/smoke_counter_main.sv'
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1055.820 ; gain = 565.000
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 1056.680 ; gain = 566.012
 ---------------------------------------------------------------------------------
 RTL Elaboration failed
 INFO: [Common 17-83] Releasing license: Synthesis
 8 Infos, 0 Warnings, 0 Critical Warnings and 5 Errors encountered.
 synth_design failed
 ERROR: [Common 17-69] Command failed: Synthesis failed - please see the console or run log file for details
-INFO: [Common 17-206] Exiting Vivado at Sun Nov 29 16:43:44 2026...
+INFO: [Common 17-206] Exiting Vivado at Sun Nov 29 16:53:43 2026...

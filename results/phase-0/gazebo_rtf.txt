@@ -1,75 +1,75 @@
 command: gz sim -r shapes.sdf (GUI via WSLg), then after 40 s: gz topic -e -t /world/shapes/stats -n 5
-commit: 6b7d552
-date: 2026-11-29 16:40 -0500
+commit: 2c89b26
+date: 2026-11-29 16:51 -0500
 tools: Gazebo 8.15.0; ros-jazzy-ros-gz 1.0.25-1noble.20261105.155008; Ubuntu 24.04.5 LTS on WSL2
 renderer: OpenGL renderer string: llvmpipe (LLVM 20.1.2, 256 bits)
 
 sim_time {
   sec: 38
-  nsec: 15000000
+  nsec: 6000000
 }
 real_time {
   sec: 39
-  nsec: 651900027
+  nsec: 618427419
 }
-iterations: 38015
-real_time_factor: 0.99956119263643262
+iterations: 38006
+real_time_factor: 1.0001460213191127
 step_size {
   nsec: 1000000
 }
 
 sim_time {
   sec: 38
-  nsec: 116000000
+  nsec: 106000000
 }
 real_time {
   sec: 39
-  nsec: 752899701
+  nsec: 718428202
 }
-iterations: 38116
-real_time_factor: 1.000522272626311
+iterations: 38106
+real_time_factor: 1.2578110063494299
 step_size {
   nsec: 1000000
 }
 
 sim_time {
   sec: 38
-  nsec: 217000000
+  nsec: 206000000
 }
 real_time {
   sec: 39
-  nsec: 853900047
+  nsec: 818428697
 }
-iterations: 38217
-real_time_factor: 0.99840953361295459
+iterations: 38206
+real_time_factor: 1.0008196713108035
 step_size {
   nsec: 1000000
 }
 
 sim_time {
   sec: 38
-  nsec: 318000000
+  nsec: 307000000
 }
 real_time {
   sec: 39
-  nsec: 954899817
+  nsec: 919429142
 }
-iterations: 38318
-real_time_factor: 0.99840953361295459
+iterations: 38307
+real_time_factor: 0.99889522188459567
 step_size {
   nsec: 1000000
 }
 
 sim_time {
   sec: 38
-  nsec: 419000000
+  nsec: 408000000
 }
 real_time {
   sec: 40
-  nsec: 55899395
+  nsec: 20428818
 }
-iterations: 38419
-real_time_factor: 1.0003301089359489
+iterations: 38408
+real_time_factor: 1.0004341884377821
 step_size {
   nsec: 1000000
 }
