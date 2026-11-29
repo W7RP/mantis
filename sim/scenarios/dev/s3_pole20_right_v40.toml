@@ -1,0 +1,26 @@
+# 0.2 m pole passing 1.0 m right of the path at 4 m/s
+id = "s3_pole20_right_v40"
+scene = "S3"
+seeds = [1321, 1322, 1323, 1324, 1325]
+duration_s = 8.5
+
+[drone]
+speed_mps = 4.0
+altitude_m = 1.5
+start_jitter_m = 0.05
+
+[yaw]
+profile = "none"
+
+[sensor]
+noise_rate_hz_per_px = 0.1
+
+[world]
+background = "walls"
+
+[[obstacle]]
+shape = "pole"
+x_m = 18.0
+y_m = -1.1
+diameter_m = 0.2
+texture = "stripes"

@@ -1,0 +1,25 @@
+# Low-contrast box head-on at 2.5 m/s
+id = "s6_lowcontrast_box_v25"
+scene = "S6"
+seeds = [2601, 2602, 2603, 2604, 2605]
+duration_s = 10.0
+
+[drone]
+speed_mps = 2.5
+altitude_m = 1.5
+start_jitter_m = 0.05
+
+[yaw]
+profile = "none"
+
+[sensor]
+noise_rate_hz_per_px = 0.1
+
+[world]
+background = "walls"
+
+[[obstacle]]
+shape = "box"
+x_m = 15.0
+y_m = 0.0
+texture = "low_contrast"

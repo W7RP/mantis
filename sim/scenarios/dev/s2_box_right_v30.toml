@@ -1,0 +1,28 @@
+# Box offset 0.4 m right at 3 m/s; dodge left
+id = "s2_box_right_v30"
+scene = "S2"
+seeds = [1211, 1212, 1213, 1214, 1215]
+duration_s = 9.5
+
+[drone]
+speed_mps = 3.0
+altitude_m = 1.5
+start_jitter_m = 0.05
+
+[yaw]
+profile = "none"
+
+[sensor]
+noise_rate_hz_per_px = 0.1
+
+[world]
+background = "walls"
+
+[expect]
+dodge_side = "left"
+
+[[obstacle]]
+shape = "box"
+x_m = 16.0
+y_m = -0.4
+texture = "stripes"

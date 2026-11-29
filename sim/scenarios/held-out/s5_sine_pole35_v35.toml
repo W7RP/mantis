@@ -1,0 +1,28 @@
+# Yaw sine 0.25 rad at 0.7 Hz toward a 0.35 m pole, 3.5 m/s
+id = "s5_sine_pole35_v35"
+scene = "S5"
+seeds = [2511, 2512, 2513, 2514, 2515]
+duration_s = 9.0
+
+[drone]
+speed_mps = 3.5
+altitude_m = 1.5
+start_jitter_m = 0.05
+
+[yaw]
+profile = "sine"
+amplitude_rad = 0.25
+freq_hz = 0.7
+
+[sensor]
+noise_rate_hz_per_px = 0.1
+
+[world]
+background = "walls"
+
+[[obstacle]]
+shape = "pole"
+x_m = 17.0
+y_m = 0.0
+diameter_m = 0.35
+texture = "stripes"

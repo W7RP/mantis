@@ -1,11 +1,11 @@
 # Status
 
-**Current phase:** 0 (gate ready for review)
+**Current phase:** 1 (gate ready for review)
 
 | Phase | Name | State | Gate approved |
 |---|---|---|---|
-| 0 | Setup | gate ready for review | |
-| 1 | Specify | not started | |
+| 0 | Setup | merged, tagged `phase-0` | |
+| 1 | Specify | gate ready for review | |
 | 2 | Get events | not started | |
 | 3 | Python model | not started | |
 | 4 | RTL core | not started | |
@@ -30,5 +30,6 @@ From `results/phase-0/check_pc.txt` (2026-11-29).
 ## Log
 (date, what changed, evidence, open problems)
 
+2026-11-29 | 1 | targets set for R1, R2, R5, R7, R8, R9; scene defined; top-level interfaces fixed; 45 scenario configs with a checker | results/phase-1/gate.md | R1 braking distance and R3 rate wait for Phases 5 and 2; X3 size and gyro signs unchecked until Phase 2
 2026-11-29 | 0 | tools installed; smoke test, Gazebo and Vivado synthesis pass; inputs now `input wire logic` | results/phase-0/gate.md | Gazebo uses software rendering (llvmpipe) in WSLg
 2026-11-29 | 0 | phase-0-setup branch, PC specs recorded, WSL clone created | results/phase-0/check_pc.txt | Artix-7 devices missing in Vivado; setup_sim.sh and ros-gz need sudo

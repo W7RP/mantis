@@ -1,0 +1,26 @@
+# Head-on 0.2 m pole at 4 m/s
+id = "s1_pole20_v40"
+scene = "S1"
+seeds = [2131, 2132, 2133, 2134, 2135]
+duration_s = 9.0
+
+[drone]
+speed_mps = 4.0
+altitude_m = 1.5
+start_jitter_m = 0.05
+
+[yaw]
+profile = "none"
+
+[sensor]
+noise_rate_hz_per_px = 0.1
+
+[world]
+background = "walls"
+
+[[obstacle]]
+shape = "pole"
+x_m = 19.0
+y_m = 0.0
+diameter_m = 0.2
+texture = "stripes"

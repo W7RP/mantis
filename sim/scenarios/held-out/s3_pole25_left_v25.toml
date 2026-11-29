@@ -1,0 +1,26 @@
+# 0.25 m pole passing 1.075 m left at 2.5 m/s
+id = "s3_pole25_left_v25"
+scene = "S3"
+seeds = [2301, 2302, 2303, 2304, 2305]
+duration_s = 10.0
+
+[drone]
+speed_mps = 2.5
+altitude_m = 1.5
+start_jitter_m = 0.05
+
+[yaw]
+profile = "none"
+
+[sensor]
+noise_rate_hz_per_px = 0.1
+
+[world]
+background = "walls"
+
+[[obstacle]]
+shape = "pole"
+x_m = 15.0
+y_m = 1.2
+diameter_m = 0.25
+texture = "stripes"

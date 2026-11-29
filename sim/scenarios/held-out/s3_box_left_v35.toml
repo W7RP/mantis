@@ -1,0 +1,25 @@
+# Box passing 1.0 m left at 3.5 m/s
+id = "s3_box_left_v35"
+scene = "S3"
+seeds = [2311, 2312, 2313, 2314, 2315]
+duration_s = 9.0
+
+[drone]
+speed_mps = 3.5
+altitude_m = 1.5
+start_jitter_m = 0.05
+
+[yaw]
+profile = "none"
+
+[sensor]
+noise_rate_hz_per_px = 0.1
+
+[world]
+background = "walls"
+
+[[obstacle]]
+shape = "box"
+x_m = 17.0
+y_m = 1.5
+texture = "stripes"

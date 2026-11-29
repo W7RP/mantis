@@ -1,0 +1,23 @@
+# Camera stops at 3 s while cruising at 3.5 m/s
+id = "s7_camera_stop_v35"
+scene = "S7"
+seeds = [2711, 2712, 2713, 2714, 2715]
+duration_s = 8.0
+
+[drone]
+speed_mps = 3.5
+altitude_m = 1.5
+start_jitter_m = 0.05
+
+[yaw]
+profile = "none"
+
+[sensor]
+noise_rate_hz_per_px = 0.1
+
+[world]
+background = "walls"
+
+[fault]
+source = "camera"
+at_s = 3.0

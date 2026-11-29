@@ -1,0 +1,23 @@
+# Gyro stops at 4 s while cruising at 3 m/s
+id = "s7_gyro_stop_v30"
+scene = "S7"
+seeds = [1711, 1712, 1713, 1714, 1715]
+duration_s = 8.0
+
+[drone]
+speed_mps = 3.0
+altitude_m = 1.5
+start_jitter_m = 0.05
+
+[yaw]
+profile = "none"
+
+[sensor]
+noise_rate_hz_per_px = 0.1
+
+[world]
+background = "walls"
+
+[fault]
+source = "gyro"
+at_s = 4.0

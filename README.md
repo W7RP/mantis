@@ -2,7 +2,7 @@
 
 An FPGA design that spots obstacles from an event camera and makes a simulated drone brake or dodge. Written in SystemVerilog for an Artix-7 (xc7a35t) and tested in closed loop with Gazebo.
 
-Status: Phase 0 (toolchain) done, design not started. See `STATUS.md`.
+Status: Phase 1 (specification) under review; no RTL yet. See `STATUS.md`. Goals and non-goals in one minute: the top of `docs/SPEC.md`.
 
 Everything here runs in simulation or synthesis only. It has never run on an FPGA or a real drone.
 
@@ -22,6 +22,7 @@ In WSL:
     bash scripts/setup_sim.sh
     source .venv/bin/activate
     make -C tb/smoke
+    pytest
 
 On Windows, from the repo root:
 
