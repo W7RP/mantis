@@ -15,6 +15,7 @@ How code, history and documents are kept in this repo.
 ### Branches
 - `main` always passes every test and lint. Nothing is committed directly to `main`.
 - One branch per phase: `phase-N-short-name` (e.g. `phase-4-rtl-core`). Short-lived topic branches off it are fine: `phase-4/event-fifo`.
+- Work between phases (tooling, docs, conventions) goes on a short `chore/short-name` branch that the user merges into `main` with `--no-ff`.
 - A phase branch is merged into `main` only after the user has approved its gate. Merge with `--no-ff` so each phase stays visible in history, then tag the merge `phase-N`.
 - Phase branches may be pushed to `origin` as a backup and for the Windows clone.
 - Never force-push, never rewrite history that has been pushed, and never delete a tag.

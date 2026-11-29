@@ -1,3 +1,4 @@
 cocotb==2.1.0
-pytest
-numpy
+pytest==8.3.5
+# Keep NumPy 1.26.x to stay ABI-compatible with ROS 2 Jazzy system packages on Ubuntu 24.04
+numpy==1.26.4

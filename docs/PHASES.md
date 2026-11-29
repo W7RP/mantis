@@ -8,7 +8,7 @@ Each phase has a gate. Do not start the next one until you have checked it.
 - Install WSL2 with Ubuntu 24.04 (`wsl --install -d Ubuntu-24.04`).
 - In WSL run `bash scripts/setup_sim.sh` for Verilator and cocotb.
 - Install ROS 2 Jazzy from the official guide (https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html), then `ros-jazzy-ros-gz`.
-- `git init`, first commit.
+- Create the `phase-0-setup` branch (repo is already initialized; never commit directly to `main`).
 
 **Gate**
 - [ ] `make -C tb/smoke` passes in WSL

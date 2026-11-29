@@ -9,5 +9,7 @@ results.xml
 *.fst
 *.jou
 *.log
+!results/**/*.log
+*.str
 .Xil/
 sim/recordings/

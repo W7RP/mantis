@@ -1,4 +1,6 @@
 // Toolchain check only. Delete after Phase 0.
+`default_nettype none
+
 module smoke_counter (
   input  logic       clk,
   input  logic       rst,
@@ -10,3 +12,5 @@ module smoke_counter (
     else if (en) count <= count + 8'd1;
   end
 endmodule
+
+`default_nettype wire
