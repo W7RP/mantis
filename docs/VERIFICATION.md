@@ -13,25 +13,46 @@ Module tests include: reset mid-stream, full FIFO, timestamp wrap, pixels on all
 
 The fixed-point reference model must match the RTL exactly. The floating-point model may differ within a stated tolerance.
 
+## Requirement to test
+Test names are the ones the named phase must create. A requirement is met only when its test passes on the set named here.
+
+| Req | Test that judges it | Phase | Pass line |
+|---|---|---|---|
+| R1 | Closed-loop scoring of S1 runs: lead time of each run against d_brake(v)/v + 0.3 s | dev in 5, held-out in 8 | >= 95% of runs, >= 20 runs |
+| R2 | Closed-loop scoring of S3 and S4 runs: false actions per minute of flight | dev in 5 and 6, held-out in 8 | <= 0.5 per minute over >= 6 minutes |
+| R3 | `tb/mantis_top` `test_no_drops_at_p99_rate`: replay the Phase 2 recording with the highest p99 rate | 4 | `dropped` stays 0 |
+| R4 | `tb/event_fifo` `test_drops_and_counts_when_full` and `test_drop_counter_saturates`; `tb/mantis_top` `test_dropped_equals_offered_minus_accepted` | 4 | counts match exactly |
+| R5 | `tb/mantis_top` `test_decision_latency_within_bound`, at the R3 rate with random gaps | 4 | max latency <= 2,000 cycles |
+| R6 | `fpga/synth.tcl` on `mantis_top`, timing report | early in 4, final in 8 | WNS >= 0, no failing endpoints |
+| R7 | Closed-loop S4 and S5 runs with `ego_comp_en` off and on, same seeds | dev in 6, held-out in 8 | with it on, S5 meets the R1 lead time in >= 90% of >= 20 runs and S4 meets R2 |
+| R8 | Closed-loop scoring of held-out S2 runs | dev in 7, held-out in 8 | no contact in >= 90% of >= 20 runs, 10 per side |
+| R9 | `tb/control_fsm` `test_brakes_when_heartbeat_stops`, `test_brakes_when_gyro_stops`, `test_brakes_after_reset_until_sources_seen`; closed-loop S7 | 4 and 5 | BRAKE within 1,000,000 cycles of the last sample, in every case |
+
+The scenario configs are checked by `pytest` (`sim/tests/`): obstacle geometry matches the scene, no clearance falls in the unused 0.5 to 0.9 m band, runs are long enough, and the dev set has enough runs for R1, R2 and R7.
+
 ## Scenarios
 | ID | Scene | Correct behaviour |
 |---|---|---|
 | S1 | Head-on pole | alarm in time |
 | S2 | Obstacle offset left or right | alarm, dodge to the clearer side |
 | S3 | Near miss | no action |
-| S4 | Turning, no obstacle | no action |
+| S4 | Turning, no obstacle on the path | no action |
 | S5 | Turning toward an obstacle | alarm in time |
 | S6 | Low contrast or busy background | report results, including failures |
 | S7 | Source stops sending | BRAKE |
 
-Make two sets with different speeds, textures, positions and seeds: **dev** for tuning, **held-out** for final results only. Scenarios are config files, so every run can be repeated.
+Two sets with different speeds, sizes, positions, yaw profiles and seeds: **dev** (`sim/scenarios/dev/`) for tuning, **held-out** (`sim/scenarios/held-out/`) for final results only. Each config is one TOML file; its seeds list gives the repeated runs. `python -m sim.scenario_config DIR` checks a set and prints each config's expected behaviour.
+
+"Turning" means either a sine yaw while the path stays straight, so the collision course stays well defined, or a constant-rate turn on a curved path with no obstacles. One dev S1 config starts its timestamps 3 s before the 32-bit wrap.
+
+S6 has no pass line. Its results are reported as they come.
 
 ## Metrics
 - **Lead time:** from first alarm to the impact time had the drone kept its path (from ground truth, scoring only)
 - **Miss:** collision course with no alarm in time
 - **False alarm:** action when not on a collision course
 - **Dodge success:** passes the obstacle with no contact
-- **Latency:** cycles from the last contributing event to the command; also report window length, which adds delay
+- **Latency:** cycles from the event or timer tick that completes a decision to the command; also report window length, which adds delay
 - **Throughput:** events per second without drops
 - **Cost:** LUTs, flip-flops, block RAMs, DSPs, worst negative slack
 
