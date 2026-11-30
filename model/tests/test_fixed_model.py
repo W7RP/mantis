@@ -43,6 +43,17 @@ def test_fixed_model_follows_the_float_model_on_a_clean_approach():
     assert abs(first(float_alarm) - first(fixed_alarm)) <= 2
 
 
+def test_config_refuses_a_window_the_rtl_would_clamp():
+    import pytest
+
+    base = FixedConfig.from_float(QUIET, TtcParams(Roi(8, 128), 250_000, 0.1, 1.5, 10, 10))
+    from dataclasses import replace
+
+    for bad in (0, 33):
+        with pytest.raises(ValueError):
+            replace(base, window_ticks=bad)
+
+
 def test_event_stamped_at_a_heartbeat_counts_in_the_tick_it_closes():
     c = FixedConfig.from_float(QUIET, TtcParams(Roi(8, 128), 250_000, 0.1, 1.5, 10, 10))
     _, trace = run_fixed(make_inputs([1000, 2000, 2001], [40, 41, 42], [40, 40, 40], duration_us=6000), c)

@@ -63,6 +63,14 @@ class FixedConfig:
     window_ticks: int
     count_threshold: int
 
+    # The RTL holds up to 32 ticks and clamps cfg_t.window_ticks into 1..32
+    # (decision 35); the model refuses values it would not reproduce.
+    WINDOW_TICKS_MAX = 32
+
+    def __post_init__(self) -> None:
+        if not 1 <= self.window_ticks <= self.WINDOW_TICKS_MAX:
+            raise ValueError(f"window_ticks {self.window_ticks} outside 1..{self.WINDOW_TICKS_MAX}")
+
     @classmethod
     def from_float(cls, fe: FrontEnd, p: TtcParams) -> FixedConfig:
         half = p.roi.half_width_px
