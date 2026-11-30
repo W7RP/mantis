@@ -3,8 +3,17 @@
 This is the reference the Phase 4 RTL must match exactly. It mirrors the RTL
 structure: the noise filter keeps its own map of every event, and the
 detector keeps a second map of the events that passed the filter. Formats are
-in model.fixed. Events are taken in arrival order, and each belongs to the
-tick of the first heartbeat after it, as the RTL counts them.
+in model.fixed. Events are taken in arrival order.
+
+Tick rule (decision 32): an event or gyro sample with time t belongs to tick k
+when hb_t[k-1] < t <= hb_t[k], so one stamped exactly at a heartbeat counts in
+the tick that heartbeat closes. Samples after the last heartbeat belong to no
+tick. The RTL has no heartbeat time and counts by arrival instead: a sample
+belongs to the tick of the first heartbeat pulse in or after its cycle. The
+two agree because the source sends a batch's samples before its heartbeat.
+
+Map entries read as valid only while younger than STALE_UNITS; model.sweeper
+shows how the RTL sweeper makes that exact.
 """
 
 from __future__ import annotations
@@ -102,9 +111,15 @@ class FixedTrace:
     """Intermediate values kept for tests and for the RTL comparison."""
 
     keep: np.ndarray
+    # Per kept event; tick == number of ticks for an event after the last heartbeat.
+    tick: np.ndarray
     tau: np.ndarray
     looming: np.ndarray
+    # Per tick.
     count: np.ndarray
+    left: np.ndarray
+    right: np.ndarray
+    gate: np.ndarray
 
 
 def run(inp: Inputs, c: FixedConfig) -> tuple[Decisions, FixedTrace]:
@@ -139,4 +154,7 @@ def run(inp: Inputs, c: FixedConfig) -> tuple[Decisions, FixedTrace]:
     right_n = window_sum(per_tick(looming & upper & (x >= 64)), c.window_ticks)
     gate = gate_ticks(inp, hb_rel, c)
     decisions = Decisions(alarm=(count >= c.count_threshold) & ~gate, side=_side(left_n, right_n))
-    return decisions, FixedTrace(keep=keep, tau=tau, looming=looming, count=count)
+    trace = FixedTrace(
+        keep=keep, tick=tick, tau=tau, looming=looming, count=count, left=left_n, right=right_n, gate=gate
+    )
+    return decisions, trace
