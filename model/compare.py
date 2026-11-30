@@ -36,6 +36,10 @@ def main() -> int:
     detectors: dict[str, Summary] = {
         "baseline (total rate)": summarise(runs, lambda r: baseline(r.features, BASELINE)),
         "A: rate growth": summarise(runs, lambda r: rate_growth(r.features, RATE_GROWTH)),
+        # Shows how much of A comes from the growth test rather than its rate floor.
+        "A without growth test": summarise(
+            runs, lambda r: rate_growth(r.features, dataclasses.replace(RATE_GROWTH, ratio=0.0))
+        ),
         "B: time-surface TTC": summarise(runs, lambda r: ttc_surface(r.features, TTC)),
         "B without rotation gate": summarise(runs, lambda r: ttc_surface(_no_gate(r), TTC)),
         "B fixed point": summarise(runs, lambda r: fixed[r.inputs.name][0]),

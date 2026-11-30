@@ -31,7 +31,8 @@ BASELINE_GRID = [
 RATE_GROWTH_GRID = [
     RateGrowthParams(Roi(hw, 68), ft, st, ratio, floor)
     for hw, ft, st, ratio, floor in itertools.product(
-        (4, 8, 16, 24), (10, 25), (100, 250), (1.25, 1.5, 2.0, 3.0), (5e3, 1e4, 2e4, 5e4, 1e5)
+        (2, 4, 6, 8, 16, 24), (10, 25, 50), (100, 250), (1.1, 1.25, 1.5, 2.0, 3.0),
+        (1e3, 2e3, 5e3, 1e4, 2e4, 5e4, 1e5),
     )
 ]
 TTC_GRID = [
