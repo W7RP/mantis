@@ -1,6 +1,6 @@
 command: python3 -m sim.check_gyro_signs sim/recordings/cal_yaw_sine_9001 sim/recordings/s1_pole30_v20_1101
-commit: d9b962e62edaa7b9e2dda709416045d2d6f97678
-date: 2026-11-29T23:20:47Z
+commit: 87d8a294882e1e48e6a2cddfce785a55e92f2c6e
+date: 2026-11-30T01:57:22Z
 tools: Python 3.12.3, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
 ---
 focal length 110.85 px; pairs with predicted shift under 0.2 px are skipped

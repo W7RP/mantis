@@ -1,6 +1,6 @@
 command: python3 -m pytest -v
-commit: d9b962e62edaa7b9e2dda709416045d2d6f97678
-date: 2026-11-29T23:20:46Z
+commit: 87d8a294882e1e48e6a2cddfce785a55e92f2c6e
+date: 2026-11-30T01:57:21Z
 tools: Python 3.12.3, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
 ---
 ============================= test session starts ==============================
@@ -10,52 +10,55 @@ rootdir: /home/jdarr/projects/mantis
 configfile: pytest.ini
 testpaths: sim/tests
 plugins: ament-xmllint-0.17.5, ament-flake8-0.17.5, ament-lint-0.17.5, ament-copyright-0.17.5, launch-testing-3.4.12, ament-pep257-0.17.5, launch-testing-ros-0.26.13, colcon-core-0.21.3
-collecting ... collected 44 items
+collecting ... collected 47 items
 
 sim/tests/test_recording.py::test_decodes_events_whatever_the_alignment[event_camera] PASSED [  2%]
 sim/tests/test_recording.py::test_decodes_events_whatever_the_alignment[cam] PASSED [  4%]
 sim/tests/test_recording.py::test_decodes_events_whatever_the_alignment[abcd] PASSED [  6%]
-sim/tests/test_recording.py::test_decodes_an_empty_batch PASSED          [  9%]
-sim/tests/test_recording.py::test_rejects_pixel_outside_the_sensor PASSED [ 11%]
-sim/tests/test_recording.py::test_decoder_matches_rclpy PASSED           [ 13%]
-sim/tests/test_recording.py::test_no_gaps_in_a_complete_stream PASSED    [ 15%]
-sim/tests/test_recording.py::test_counts_lost_messages_inside_and_at_the_ends PASSED [ 18%]
-sim/tests/test_recording.py::test_counts_duplicates_and_reordering PASSED [ 20%]
-sim/tests/test_recording.py::test_t_us_starts_at_offset_and_wraps PASSED [ 22%]
-sim/tests/test_recording.py::test_event_on_a_heartbeat_belongs_to_that_batch PASSED [ 25%]
-sim/tests/test_recording.py::test_batches_count_across_the_32_bit_wrap PASSED [ 27%]
-sim/tests/test_recording.py::test_background_noise_is_seeded_and_near_its_rate PASSED [ 29%]
-sim/tests/test_recording.py::test_gyro_model_is_seeded_with_a_constant_bias PASSED [ 31%]
-sim/tests/test_recording.py::test_yaw_left_is_negative_optical_wy PASSED [ 34%]
-sim/tests/test_recording.py::test_nose_down_pitch_is_negative_optical_wx PASSED [ 36%]
-sim/tests/test_recording.py::test_q4_12_rounds_and_saturates PASSED      [ 38%]
-sim/tests/test_recording.py::test_straight_path_while_turned_left_commands_rightward_body_velocity PASSED [ 40%]
-sim/tests/test_recording.py::test_settling_holds_the_start_point_and_altitude PASSED [ 43%]
-sim/tests/test_recording.py::test_contact_when_the_footprint_reaches_a_pole_surface PASSED [ 45%]
-sim/tests/test_recording.py::test_contact_with_the_far_wall PASSED       [ 47%]
-sim/tests/test_scenario_config.py::test_base_s2_config_is_valid PASSED   [ 50%]
-sim/tests/test_scenario_config.py::test_box_clearance_uses_its_half_width PASSED [ 52%]
-sim/tests/test_scenario_config.py::test_pole_clearance_uses_its_radius PASSED [ 54%]
-sim/tests/test_scenario_config.py::test_dodge_side_must_be_the_clearer_side PASSED [ 56%]
-sim/tests/test_scenario_config.py::test_rejects_clearance_in_the_unused_band PASSED [ 59%]
-sim/tests/test_scenario_config.py::test_near_miss_is_not_a_collision_course PASSED [ 61%]
-sim/tests/test_scenario_config.py::test_rejects_run_too_short_to_reach_the_obstacle PASSED [ 63%]
-sim/tests/test_scenario_config.py::test_rejects_speed_outside_the_spec_range PASSED [ 65%]
-sim/tests/test_scenario_config.py::test_fault_outside_s7_is_rejected PASSED [ 68%]
-sim/tests/test_scenario_config.py::test_boolean_is_not_accepted_as_a_number PASSED [ 70%]
-sim/tests/test_scenario_config.py::test_unknown_scene_is_rejected PASSED [ 72%]
-sim/tests/test_scenario_config.py::test_id_must_match_file_name PASSED   [ 75%]
-sim/tests/test_scenario_config.py::test_every_dev_config_is_valid PASSED [ 77%]
-sim/tests/test_scenario_config.py::test_dev_set_has_enough_runs_to_judge_r1_r2_r7 PASSED [ 79%]
-sim/tests/test_scenario_config.py::test_dev_set_covers_every_scene_and_both_dodge_sides PASSED [ 81%]
-sim/tests/test_scenario_config.py::test_dev_set_includes_a_timestamp_wrap_inside_a_run PASSED [ 84%]
-sim/tests/test_scenario_config.py::test_start_jitter_cannot_push_a_near_miss_into_the_unused_band PASSED [ 86%]
-sim/tests/test_scenario_config.py::test_start_jitter_cannot_push_a_collision_out_of_its_class PASSED [ 88%]
-sim/tests/test_scenario_config.py::test_rejects_a_sine_yaw_faster_than_the_x3_can_fly PASSED [ 90%]
+sim/tests/test_recording.py::test_decodes_an_empty_batch PASSED          [  8%]
+sim/tests/test_recording.py::test_rejects_pixel_outside_the_sensor PASSED [ 10%]
+sim/tests/test_recording.py::test_decoder_matches_rclpy PASSED           [ 12%]
+sim/tests/test_recording.py::test_no_gaps_in_a_complete_stream PASSED    [ 14%]
+sim/tests/test_recording.py::test_counts_lost_messages_inside_and_at_the_ends PASSED [ 17%]
+sim/tests/test_recording.py::test_counts_duplicates_and_reordering PASSED [ 19%]
+sim/tests/test_recording.py::test_t_us_starts_at_offset_and_wraps PASSED [ 21%]
+sim/tests/test_recording.py::test_event_on_a_heartbeat_belongs_to_that_batch PASSED [ 23%]
+sim/tests/test_recording.py::test_batches_count_across_the_32_bit_wrap PASSED [ 25%]
+sim/tests/test_recording.py::test_background_noise_is_seeded_and_near_its_rate PASSED [ 27%]
+sim/tests/test_recording.py::test_gyro_model_is_seeded_with_a_constant_bias PASSED [ 29%]
+sim/tests/test_recording.py::test_yaw_left_is_negative_optical_wy PASSED [ 31%]
+sim/tests/test_recording.py::test_nose_down_pitch_is_negative_optical_wx PASSED [ 34%]
+sim/tests/test_recording.py::test_q4_12_rounds_and_saturates PASSED      [ 36%]
+sim/tests/test_recording.py::test_straight_path_while_turned_left_commands_rightward_body_velocity PASSED [ 38%]
+sim/tests/test_recording.py::test_settling_holds_the_start_point_and_altitude PASSED [ 40%]
+sim/tests/test_recording.py::test_contact_when_the_footprint_reaches_a_pole_surface PASSED [ 42%]
+sim/tests/test_recording.py::test_contact_with_the_far_wall PASSED       [ 44%]
+sim/tests/test_recording.py::test_batches_count_a_wrap_with_no_event_before_it PASSED [ 46%]
+sim/tests/test_recording.py::test_contact_when_the_footprint_reaches_a_box_face PASSED [ 48%]
+sim/tests/test_recording.py::test_sensor_stream_clock_heartbeats_and_lost_batches PASSED [ 51%]
+sim/tests/test_scenario_config.py::test_base_s2_config_is_valid PASSED   [ 53%]
+sim/tests/test_scenario_config.py::test_box_clearance_uses_its_half_width PASSED [ 55%]
+sim/tests/test_scenario_config.py::test_pole_clearance_uses_its_radius PASSED [ 57%]
+sim/tests/test_scenario_config.py::test_dodge_side_must_be_the_clearer_side PASSED [ 59%]
+sim/tests/test_scenario_config.py::test_rejects_clearance_in_the_unused_band PASSED [ 61%]
+sim/tests/test_scenario_config.py::test_near_miss_is_not_a_collision_course PASSED [ 63%]
+sim/tests/test_scenario_config.py::test_rejects_run_too_short_to_reach_the_obstacle PASSED [ 65%]
+sim/tests/test_scenario_config.py::test_rejects_speed_outside_the_spec_range PASSED [ 68%]
+sim/tests/test_scenario_config.py::test_fault_outside_s7_is_rejected PASSED [ 70%]
+sim/tests/test_scenario_config.py::test_boolean_is_not_accepted_as_a_number PASSED [ 72%]
+sim/tests/test_scenario_config.py::test_unknown_scene_is_rejected PASSED [ 74%]
+sim/tests/test_scenario_config.py::test_id_must_match_file_name PASSED   [ 76%]
+sim/tests/test_scenario_config.py::test_every_dev_config_is_valid PASSED [ 78%]
+sim/tests/test_scenario_config.py::test_dev_set_has_enough_runs_to_judge_r1_r2_r7 PASSED [ 80%]
+sim/tests/test_scenario_config.py::test_dev_set_covers_every_scene_and_both_dodge_sides PASSED [ 82%]
+sim/tests/test_scenario_config.py::test_dev_set_includes_a_timestamp_wrap_inside_a_run PASSED [ 85%]
+sim/tests/test_scenario_config.py::test_start_jitter_cannot_push_a_near_miss_into_the_unused_band PASSED [ 87%]
+sim/tests/test_scenario_config.py::test_start_jitter_cannot_push_a_collision_out_of_its_class PASSED [ 89%]
+sim/tests/test_scenario_config.py::test_rejects_a_sine_yaw_faster_than_the_x3_can_fly PASSED [ 91%]
 sim/tests/test_scenario_config.py::test_cal_hovers_and_rotates PASSED    [ 93%]
 sim/tests/test_scenario_config.py::test_cal_may_not_have_an_obstacle PASSED [ 95%]
 sim/tests/test_scenario_config.py::test_every_calib_config_is_valid PASSED [ 97%]
 sim/tests/test_scenario_config.py::test_rejects_a_run_that_ends_near_a_wall PASSED [100%]
 
-============================== 44 passed in 0.16s ==============================
+============================== 47 passed in 0.15s ==============================
 --- exit status 0
