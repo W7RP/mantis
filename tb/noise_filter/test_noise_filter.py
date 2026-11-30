@@ -57,6 +57,8 @@ async def check_stream(dut, rng, t0_us, n=2500, p_valid=0.6, p_ready=0.6):
     # one full sweep per 2^10 map units (33 ms) of stream time (decision 31).
     forced = times[-1] // (1024 * 32) + 2
     await run(dut, [src, sink], CLEAR_CYCLES * (forced + 1) + 40 * n, until=lambda: src.idle)
+    # The last items can sit behind a forced pass, so allow one more full sweep.
+    await run(dut, [src, sink], 2 * CLEAR_CYCLES, until=lambda: len(sink.got) >= len(want))
     await run(dut, [src, sink], 100)
     for i, (g, w) in enumerate(zip(sink.got, want)):
         assert g == w, f"output {i}: got {unpack_item(g)}, expected {unpack_item(w)}"
