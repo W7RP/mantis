@@ -89,18 +89,23 @@ def _write_png(path: Path, gray: np.ndarray) -> None:
         raise OSError(f"could not write {path}")
 
 
-def write_textures(out_dir: Path) -> Textures:
-    """Write the scene textures as PNG files; the same files every time."""
+def texture_paths(out_dir: Path) -> Textures:
+    """Where write_textures puts each texture; nothing is written."""
     out_dir = out_dir.resolve()
-    out_dir.mkdir(parents=True, exist_ok=True)
-    rng =np.random.default_rng(TEXTURE_SEED)
-    textures = Textures(
+    return Textures(
         stripes=out_dir / "stripes.png",
         low_contrast=out_dir / "low_contrast.png",
         ground=out_dir / "ground.png",
         wall=out_dir / "wall.png",
         clutter=out_dir / "clutter.png",
     )
+
+
+def write_textures(out_dir: Path) -> Textures:
+    """Write the scene textures as PNG files; the same files every time."""
+    textures = texture_paths(out_dir)
+    textures.ground.parent.mkdir(parents=True, exist_ok=True)
+    rng = np.random.default_rng(TEXTURE_SEED)
     ground_cells = round(GROUND_SIZE_M / GROUND_TILE_M)
     tile_px = max(1, GROUND_TEXTURE_PX // ground_cells)
     _write_png(textures.stripes, _stripes(0.0, 1.0))

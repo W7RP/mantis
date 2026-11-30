@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-from sim.frames import body_flu_to_optical
+from sim.frames import BODY_FLU_TO_OPTICAL, body_flu_to_optical
 from sim.recording import NS_PER_S, Recording, load
 from sim.world_builder import CAMERA_HFOV_RAD, CAMERA_SIZE_PX
 
@@ -77,7 +77,7 @@ def main(argv: list[str] | None = None) -> int:
     slope_p, corr_p, n_p = fit(m[:, 1], p[:, 1])
     print(f"pitch ({args.pitch_recording.name}, first {PITCH_WINDOW_S} s): dy vs +f*wx*dt  slope {slope_p:+.3f}  r {corr_p:+.3f}  pairs {n_p}")
 
-    det = float(np.linalg.det(np.array([[0, -1, 0], [0, 0, -1], [1, 0, 0]])))
+    det = float(np.linalg.det(BODY_FLU_TO_OPTICAL))
     print(f"mapping determinant {det:+.0f}: a proper rotation, so wz follows once wx and wy are right")
     ok = slope > 0.5 and corr > 0.5 and slope_p > 0.5 and corr_p > 0.5
     print("PASS" if ok else "FAIL")

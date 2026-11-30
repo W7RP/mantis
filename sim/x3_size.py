@@ -19,7 +19,7 @@ from sim.scenario_config import COLLISION_CLEARANCE_M
 
 # From results/phase-2/x3_size.txt; contact means base_link is this close to an obstacle surface.
 X3_FOOTPRINT_RADIUS_M = 0.356
-DEFAULT_MODEL =Path.home() / ".gz/fuel/fuel.gazebosim.org/openrobotics/models/x3 uav/4/model.sdf"
+DEFAULT_MODEL = Path.home() / ".gz/fuel/fuel.gazebosim.org/openrobotics/models/x3 uav/4/model.sdf"
 
 
 def _pose_xy(element: ET.Element) -> tuple[float, float]:

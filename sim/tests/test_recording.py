@@ -9,6 +9,8 @@ from sim.frames import body_flu_to_optical, to_q4_12
 from sim.recording import (
     Recording,
     contact_time_ns,
+    sensor_stream,
+    EVENT_DTYPE,
     STREAM_EVENT_DTYPE,
     SensorStream,
     background_events,
@@ -213,3 +215,42 @@ def test_contact_with_the_far_wall():
 def test_batches_count_a_wrap_with_no_event_before_it():
     hb = [2**32 - 2000, 0, 2000]
     assert batch_counts(stream_with([5, 1999, 2000], hb)).tolist() == [0, 0, 3]
+
+
+def test_contact_when_the_footprint_reaches_a_box_face():
+    rec, s = straight_flight(20.0, {"shape": "box", "x_m": 15.0, "y_m": 0.3, "texture": "stripes"})
+    t = contact_time_ns(rec, s, 0.356)
+    x = 20.0 * t / (1000 * MS)
+    assert x == pytest.approx(15.0 - 0.25 - 0.356, abs=0.03)
+
+
+def test_sensor_stream_clock_heartbeats_and_lost_batches():
+    rec, s = straight_flight(5.0)
+    start = 1 * MS
+    batch_t = np.array([2, 4, 8]) * MS
+    events = np.zeros(3, EVENT_DTYPE)
+    events["t_ns"] = [2 * MS, 5 * MS, 8_500_000]
+    events["x"], events["y"], events["pol"] = [1, 2, 3], [4, 5, 6], [1, 0, 1]
+    rec = rec.__class__(
+        {"run_start_ns": start, "run_end_ns": 10 * MS, "seed": 4}, batch_t, np.array([1, 1, 1]), events,
+        rec.truth_t_ns, np.zeros((rec.truth_t_ns.size, 3)), rec.truth_t_ns, rec.truth_pos_enu_m,
+        rec.truth_quat_wxyz, rec.frame_t_ns, None, {},
+    )
+    s = parse({**_s4(), "t_offset_us": 2**32 - 3000, "sensor": {"noise_rate_hz_per_px": 0.0}}, "test")
+    st = sensor_stream(rec, s)
+    rel = [(int(t) - (2**32 - 3000)) % 2**32 for t in st.heartbeat_t_us]
+    assert rel == [1000, 3000, 5000, 7000, 9000]
+    lost = [(int(t) - (2**32 - 3000)) % 2**32 for t in st.lost_batch_t_us]
+    assert lost == [5000, 9000]
+    assert [(int(t) - (2**32 - 3000)) % 2**32 for t in st.events["t_us"]] == [1000, 4000, 7500]
+    assert st.events["x"].tolist() == [1, 2, 3]
+    assert st.gyro_q4_12.shape == (rec.gyro_t_ns[(rec.gyro_t_ns >= start) & (rec.gyro_t_ns <= 10 * MS)].size, 3)
+
+
+def _s4():
+    return {
+        "id": "t", "scene": "S4", "seeds": [4], "duration_s": 15.0,
+        "drone": {"speed_mps": 2.0, "altitude_m": 1.5, "start_jitter_m": 0.0},
+        "yaw": {"profile": "sine", "amplitude_rad": 0.3, "freq_hz": 0.25},
+        "sensor": {"noise_rate_hz_per_px": 0.1}, "world": {"background": "walls"},
+    }

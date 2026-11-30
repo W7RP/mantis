@@ -353,7 +353,8 @@ def main(argv: list[str]) -> int:
         print(f"FAIL {exc}", file=sys.stderr)
         return 1
     for s in scenarios:
-        print(f"{s.id:32s} {s.scene}  {s.expected():15s} seeds={len(s.seeds)}  {s.duration_s:5.1f} s")
+        print(f"{s.id:32s} {s.scene}  {s.expected():15s} seeds={len(s.seeds)}  {s.duration_s:5.1f} s"
+              f"  reach {reach_m(s):4.1f} m")
     for scene in SCENES:
         chosen = [s for s in scenarios if s.scene == scene]
         runs = sum(len(s.seeds) for s in chosen)

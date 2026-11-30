@@ -31,6 +31,8 @@ from sim.world_builder import (
     TRUTH_TOPIC,
     WALL_DISTANCE_M,
     WALL_THICKNESS_M,
+    build_world,
+    texture_paths,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -407,6 +409,10 @@ def load_run(path: Path, *, frames: bool = False) -> tuple[Recording, Scenario, 
     s = load_scenario(REPO_ROOT / rec.meta["config"])
     if hashlib.sha256((REPO_ROOT / rec.meta["config"]).read_bytes()).hexdigest() != rec.meta["config_sha256"]:
         raise RecordingError(f"{path}: {rec.meta['config']} changed since it was recorded")
+    # Catches scene changes in world_builder too (walls, textures, sensors).
+    world = build_world(s, int(rec.meta["seed"]), texture_paths(REPO_ROOT / "build" / "textures"))
+    if world != (Path(path) / "world.sdf").read_text():
+        raise RecordingError(f"{path}: the world it was recorded in differs from what world_builder builds now")
     return rec, s, sensor_stream(rec, s, end_ns=contact_time_ns(rec, s, X3_FOOTPRINT_RADIUS_M))
 
 
