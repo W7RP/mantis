@@ -10,11 +10,13 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from model.fixed import MAP_BITS
+from model.fixed import MAP_BITS, MAP_UNIT_US, STALE_UNITS
 from model.neighbours import SENSOR_PX
 from model.params import BASELINE, RATE_GROWTH, TTC
 
 PIXELS = SENSOR_PX * SENSOR_PX
+# Timestamp plus the valid bit (model/fixed.py).
+WORD_BITS = MAP_BITS + 1
 # A 36 Kb block RAM holds 2048 words of up to 18 bits.
 BRAM36_WORDS_18BIT = 2048
 BRAM_PORTS = 2
@@ -40,7 +42,7 @@ class Cost:
 
     @property
     def map_bits(self) -> int:
-        return self.maps * PIXELS * MAP_BITS
+        return self.maps * PIXELS * WORD_BITS
 
     @property
     def port_cycles(self) -> int:
@@ -93,7 +95,8 @@ def costs() -> list[Cost]:
 
 def main() -> int:
     print("Estimated cost per detector (structure counts, not synthesis)")
-    print(f"maps are {SENSOR_PX} x {SENSOR_PX} x {MAP_BITS} bit; block RAM as 2048 x 18 per 36 Kb; {BRAM_PORTS} ports")
+    print(f"maps are {SENSOR_PX} x {SENSOR_PX} x {WORD_BITS} bit (timestamp and valid bit); "
+          f"block RAM as 2048 x 18 per 36 Kb; {BRAM_PORTS} ports")
     print(f"{'detector':24s} {'maps':>4} {'map Kib':>7} {'BRAM36':>6} {'window bits':>11}  per event  |  per tick")
     for c in costs():
         ev = ", ".join(f"{k} {v}" for k, v in c.per_event.items())
@@ -105,6 +108,11 @@ def main() -> int:
         print(f"  {label}: {rate / 1e6:.2f} M events/s leaves {CLOCK_HZ / rate:.0f} cycles per event")
     for c in costs():
         print(f"  {c.name}: {c.port_cycles} map port cycles per event")
+    stale_s = STALE_UNITS * MAP_UNIT_US / 1e6
+    sweep_rate = 2 * PIXELS / (stale_s / 2)
+    share = 100 * sweep_rate / (BRAM_PORTS * CLOCK_HZ)
+    print(f"  sweeper: a read and a write per pixel, every {stale_s / 2:.2f} s (half the {stale_s:.2f} s stale age), "
+          f"{sweep_rate:.0f} port cycles per second per map, {share:.3f} % of them")
     print("xc7a35t has 50 BRAM36 and 90 DSP48 slices")
     return 0
 

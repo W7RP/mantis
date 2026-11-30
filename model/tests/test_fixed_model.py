@@ -41,3 +41,13 @@ def test_fixed_model_follows_the_float_model_on_a_clean_approach():
     fixed_alarm = run_fixed(inp, FixedConfig.from_float(QUIET, p))[0].alarm
     first = lambda a: int(np.flatnonzero(a)[0])  # noqa: E731
     assert abs(first(float_alarm) - first(fixed_alarm)) <= 2
+
+
+def test_fixed_filter_treats_a_swept_entry_as_invalid():
+    from model.fixed import MAP_UNIT_US, STALE_UNITS
+
+    c = FixedConfig.from_float(QUIET, TtcParams(Roi(8, 128), 250_000, 0.1, 1.5, 10, 10))
+    # The neighbour is 1.5 x STALE_UNITS old: still unambiguous in 16 bits, but swept.
+    late = 1000 + int(1.5 * STALE_UNITS) * MAP_UNIT_US
+    _, trace = run_fixed(make_inputs([1000, late, late + 100], [40, 41, 42], [40, 40, 40]), c)
+    assert list(trace.keep) == [False, False, True]

@@ -78,3 +78,19 @@ def test_load_dev_refuses_a_recording_outside_the_dev_set(tmp_path):
     (tmp_path / "meta.json").write_text(json.dumps({"config": "sim/scenarios/held-out/s1_pole20_v40.toml"}))
     with pytest.raises(ValueError, match="not a dev config"):
         load_dev(tmp_path)
+
+
+def test_window_sum_covers_the_current_tick_and_the_ones_before():
+    from model.float_model import window_sum
+
+    assert list(window_sum(np.array([1, 2, 3, 4, 5]), 3)) == [1, 3, 6, 9, 12]
+    assert list(window_sum(np.array([7, 0, 0]), 1)) == [7, 0, 0]
+
+
+def test_gate_hold_extends_each_fast_tick():
+    from model.float_model import _hold
+
+    flags = np.zeros(10, bool)
+    flags[[2, 3]] = True
+    assert list(np.flatnonzero(_hold(flags, 2))) == [2, 3, 4, 5]
+    assert list(np.flatnonzero(_hold(flags, 0))) == [2, 3]

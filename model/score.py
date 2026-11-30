@@ -1,6 +1,7 @@
 """Open-loop scoring of detector decisions against ground truth.
 
-The only model code that reads Truth. The recordings were flown without
+The only model code that judges decisions against Truth; the comparison
+scripts read it only to label their tables. The recordings were flown without
 braking, so on a collision course the drone really reaches the obstacle and
 the contact time is the impact time of docs/VERIFICATION.md.
 

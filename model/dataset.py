@@ -1,7 +1,8 @@
 """Phase 2 dev recordings as detector input, plus the truth used only for scoring.
 
 `load_dev` returns two separate objects: `Inputs`, which is all a detector may
-see (what `mantis_top` receives), and `Truth`, which only `model.score` reads.
+see (what `mantis_top` receives), and `Truth`, which only scoring and the
+result tables read.
 Recordings of any config outside the dev set are refused.
 """
 

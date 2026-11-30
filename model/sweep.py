@@ -20,7 +20,7 @@ from model.float_model import (
     rate_growth,
     ttc_surface,
 )
-from model.params import FRONT_END
+from model.params import BASELINE, FRONT_END, RATE_GROWTH, TTC
 
 TOP = 5
 
@@ -38,7 +38,8 @@ RATE_GROWTH_GRID = [
 TTC_GRID = [
     TtcParams(Roi(hw, 68), age, 0.1, tau_max, w, count)
     for hw, age, tau_max, w, count in itertools.product(
-        (4, 6, 8, 12, 16), (125_000, 250_000, 500_000), (1.0, 1.5, 2.0), (10, 25), (10, 20, 40, 80, 160)
+        (2, 4, 6, 8, 12, 16), (125_000, 250_000, 500_000, 1_000_000), (1.0, 1.5, 2.0), (10, 25),
+        (10, 20, 40, 80, 160),
     )
 ]
 
@@ -50,7 +51,7 @@ def _line(s: Summary) -> str:
     )
 
 
-def sweep(name: str, runs: list[Run], grid: list, decide) -> None:
+def sweep(name: str, runs: list[Run], grid: list, decide, chosen) -> None:
     results = [(summarise(runs, lambda r, p=p: decide(r.features, p)), p) for p in grid]
     results.sort(key=lambda sp: sp[0].key(), reverse=True)
     best = results[0][0].key()[:3]
@@ -58,6 +59,10 @@ def sweep(name: str, runs: list[Run], grid: list, decide) -> None:
     print(f"{name}: {len(grid)} settings, {ties} tie with the best on false actions and hits")
     for s, p in results[:TOP]:
         print(f"  {_line(s)}  {p}")
+    rank = next(i for i, (_, p) in enumerate(results) if p == chosen)
+    tied = results[rank][0].key()[:3] == best
+    print(f"  chosen (model/params.py): rank {rank + 1}, {'ties with' if tied else 'below'} the best")
+    print(f"  {_line(results[rank][0])}  {chosen}")
     print()
 
 
@@ -79,9 +84,9 @@ def main() -> int:
     print(f"dev recordings: {len(runs)}")
     print()
     gyro_levels(runs)
-    sweep("baseline", runs, BASELINE_GRID, baseline)
-    sweep("rate growth", runs, RATE_GROWTH_GRID, rate_growth)
-    sweep("time-surface TTC", runs, TTC_GRID, ttc_surface)
+    sweep("baseline", runs, BASELINE_GRID, baseline, BASELINE)
+    sweep("rate growth", runs, RATE_GROWTH_GRID, rate_growth, RATE_GROWTH)
+    sweep("time-surface TTC", runs, TTC_GRID, ttc_surface, TTC)
     return 0
 
 

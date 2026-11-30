@@ -137,7 +137,7 @@ class BaselineParams:
 
 def baseline(f: Features, p: BaselineParams) -> Decisions:
     """Alarm on the total filtered event rate (docs/VERIFICATION.md baseline)."""
-    upper = f.y <= CENTRE_PX
+    upper = f.y < Roi().row_max
     total = window_sum(_per_tick(f, np.ones(f.x.size, bool)), p.window_ticks)
     rate = total * US_PER_S / (p.window_ticks * 2000)
     left = window_sum(_per_tick(f, upper & (f.x < CENTRE_PX)), p.window_ticks)

@@ -77,7 +77,7 @@ def main() -> int:
 
     print("Fixed point against floating point (detector B)")
     print(f"{'run':30s} {'events kept fixed/float':>24} {'alarm ticks float':>17}"
-          f" {'fixed':>6} {'differ':>6} {'first alarm shift ms':>20}")
+          f" {'fixed':>6} {'differ':>6} {'first alarm shift ms':>20} {'kept diff %':>11}")
     totals = np.zeros(3, np.int64)
     for r in runs:
         float_d = ttc_surface(r.features, TTC)
@@ -92,7 +92,8 @@ def main() -> int:
         )
         agree = f"{fixed_keep}/{float_keep}"
         print(f"{r.inputs.name:30s} {agree:>24} {np.count_nonzero(float_d.alarm):17d}"
-              f" {np.count_nonzero(fixed_d.alarm):6d} {differ:6d} {shift:>20}")
+              f" {np.count_nonzero(fixed_d.alarm):6d} {differ:6d} {shift:>20}"
+              f" {100 * (fixed_keep - float_keep) / float_keep:+11.3f}")
     print(f"{'all':30s} {'':24s} {totals[0]:17d} {totals[1]:6d} {totals[2]:6d}")
     return 0
 

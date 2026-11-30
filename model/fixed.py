@@ -14,7 +14,10 @@ comparison in Phase 4 rests on one definition.
 - Centred coordinate: signed 8 bits, in half pixels: 2 * x - 127, odd values
   from -127 to 127, so the image centre (63.5, 63.5) is exactly 0.
 - Event time to contact: signed, in units of MAP_UNIT_US / 2 = 16 us, from
-  age (map units) times centred coordinate (half pixels).
+  age (map units) times centred coordinate (half pixels). Ages above the
+  age limit are dropped first, so with the limit at 7,812 units the sum of
+  two products is at most 2 x 7,812 x 127 = 1,984,248 in magnitude: 22 signed
+  bits (TTC_BITS).
 - Gyro: signed Q4.12 rad/s (docs/ARCHITECTURE.md).
 """
 
@@ -29,6 +32,7 @@ MAP_MASK = (1 << MAP_BITS) - 1
 STALE_UNITS = 1 << (MAP_BITS - 1)
 AGE_INVALID = MAP_MASK
 COORD_BITS = 8
+TTC_BITS = 22
 TTC_UNIT_US = MAP_UNIT_US / 2
 Q4_12_SCALE = 4096
 
@@ -54,7 +58,11 @@ def centred(coord: np.ndarray) -> np.ndarray:
 
 
 def us_to_map_units(us: float) -> int:
-    """A duration threshold in map units, rounded down so the bound is never looser."""
+    """A duration threshold in map units, rounded down.
+
+    Ages are counted on the 32 us grid, so `age <= us_to_map_units(us)` can still
+    pass a true age up to MAP_UNIT_US - 1 longer than `us`.
+    """
     return int(us // MAP_UNIT_US)
 
 
