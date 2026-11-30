@@ -96,9 +96,12 @@ module pixel_age_map
   // Neighbour coordinates with one extra bit: off the sensor when it is set.
   logic [COORD_W:0] nx, ny;
   logic             n_on;
+  logic signed [1:0] dx, dy;
   always_comb begin
-    nx = {1'b0, item_q.ev.x} + {{COORD_W{dx_of(32'(idx_q))[1]}}, dx_of(32'(idx_q))[0]};
-    ny = {1'b0, item_q.ev.y} + {{COORD_W{dy_of(32'(idx_q))[1]}}, dy_of(32'(idx_q))[0]};
+    dx = dx_of(32'(idx_q));
+    dy = dy_of(32'(idx_q));
+    nx = {1'b0, item_q.ev.x} + {{COORD_W{dx[1]}}, dx[0]};
+    ny = {1'b0, item_q.ev.y} + {{COORD_W{dy[1]}}, dy[0]};
     n_on = !nx[COORD_W] && !ny[COORD_W];
   end
 
