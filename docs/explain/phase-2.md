@@ -10,7 +10,7 @@ Phases 3 to 5 need the same input every time: the Python model is compared again
 Noise is added at replay, not in Gazebo. The bag holds only what the simulator rendered, so noise levels can change without re-recording and every replay is reproducible. The cost is that the noise models are ours (white gyro noise plus a constant bias, uniform background events), not the simulator's, and they are only as good as those assumptions.
 
 ## What could break
-- The event topic is best-effort. 28 of 122,774 batches were lost, all in bursts after the drone flew into an obstacle. With braking in Phase 5 that burst should not happen, but a lost batch in a real run would silently remove events. Every replay lists the lost batches.
+- The event topic is best-effort. 29 of 122,774 batches were lost, in bursts of up to 18 ms, all after the drone flew into an obstacle. That is longer than the 10 ms camera timeout, so the Phase 5 heartbeat must come from the step clock, not from received messages. Every replay lists the lost batches.
 - Event rates depend on the scene textures and the event model (threshold 0.15, no refractory period), and come from one seed per config. R3 is only as representative as these 24 runs.
 - Gazebo's rendering is not bit-exact, so recording a run twice gives different events. Only replays are deterministic, which is why recordings are kept and hashed.
 - The X3 cannot yaw fast. The yaw profiles were slowed to fit it, which makes rotation compensation easier than the Phase 1 numbers suggested.

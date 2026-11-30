@@ -32,7 +32,7 @@ From `results/phase-0/check_pc.txt` (2026-11-29).
 ## Log
 (date, what changed, evidence, open problems)
 
-2026-11-29 | 2 | event plugin pinned and patched; recorder, replay loader, viewer and checks; 24 recordings; yaw sines slowed and walls moved to 60 m; R3 set | results/phase-2/gate.md | event messages are lost only in bursts after contact; rates from one seed per config
+2026-11-29 | 2 | event plugin pinned and patched; recorder, replay loader, viewer and checks; 24 recordings; yaw sines slowed and walls moved to 60 m; R3 set | results/phase-2/gate.md | event batches lost only after contact, in bursts up to 18 ms (longer than the camera timeout); rates from one seed per config
 2026-11-29 | 1 | targets set for R1, R2, R5, R7, R8, R9; scene defined; top-level interfaces fixed; 45 scenario configs with a checker | results/phase-1/gate.md | R1 braking distance and R3 rate wait for Phases 5 and 2; X3 size and gyro signs unchecked until Phase 2
 2026-11-29 | 0 | tools installed; smoke test, Gazebo and Vivado synthesis pass; inputs now `input wire logic` | results/phase-0/gate.md | Gazebo uses software rendering (llvmpipe) in WSLg
 2026-11-29 | 0 | phase-0-setup branch, PC specs recorded, WSL clone created | results/phase-0/check_pc.txt | Artix-7 devices missing in Vivado; setup_sim.sh and ros-gz need sudo

@@ -82,6 +82,6 @@ R9 note: a still camera produces no events, so silence on the event stream alone
 | Gyro cannot cancel translation | Sideways motion still creates flow | Document it; measure its effect |
 | One camera gives no direct depth | Small near and large far objects look alike | Use rate of expansion, not size |
 | The Gazebo event plugin is new and has one author | It may fail or change; its licence is stated only in `package.xml` | Pinned as a submodule at 2652ef3 with one patch; it works, so the Python fallback was not needed |
-| Gazebo renders on the CPU (llvmpipe) in WSL2 by default | Long runs | Rendering moved to the GPU through Mesa's D3D12 driver: a 10 to 17 s run records in 12 to 20 s of wall time (`meta.json` of each recording). Lockstep tolerates slower |
+| Gazebo renders on the CPU (llvmpipe) in WSL2 by default | Long runs | Rendering moved to the GPU through Mesa's D3D12 driver: a 10 to 17 s run took 12 to 20 s of wall time (`results/manifest.md`). Lockstep tolerates slower |
 | Simulated events lack real sensor noise | Results will look better than reality | Inject noise in tests; state the limitation |
 | A small pole is only a few pixels wide at alarm range | Detection may come too late at 4 m/s | Speeds and pole sizes are spread so the dev set shows where it fails |
