@@ -1,0 +1,73 @@
+command: python3 -m model.compare
+commit: 1ac96591b1095845978f1c8f2b7ba380813dc0df
+date: 2026-11-30T03:11:55Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+front end: FrontEnd(filter_window_us=5000, gate_radps=0.1, gate_hold_ticks=25)
+baseline: BaselineParams(window_ticks=10, rate_threshold_evps=1000000.0)
+A: RateGrowthParams(roi=Roi(half_width_px=6, row_max=68), fast_ticks=25, slow_ticks=100, ratio=1.5, floor_evps=5000.0)
+B: TtcParams(roi=Roi(half_width_px=8, row_max=68), age_max_us=250000, tau_min_s=0.1, tau_max_s=1.5, window_ticks=10, count_threshold=40)
+B fixed: FixedConfig(filter_age_max=156, gate_q4_12=409, gate_hold_ticks=25, roi_col_min=56, roi_col_max=71, roi_row_max=68, age_max=7812, tau_min=6250, tau_max=93750, window_ticks=10, count_threshold=40)
+scoring: required lead = v/(2*2 m/s^2) + 0.3 s; alarms more than 3.0 s before contact are false
+
+Summary (hits/runs; a hit is an alarm in time with no earlier false action)
+detector                      S1    S2 S2 side    S5    S6 false runs w/ false per min
+baseline (total rate)        0/4   0/3     3/3   0/4   0/2     0             0    0.00
+A: rate growth               4/4   3/3     3/3   0/4   2/2     0             0    0.00
+A without growth test        4/4   3/3     3/3   0/4   2/2     0             0    0.00
+B: time-surface TTC          4/4   3/3     3/3   0/4   2/2     0             0    0.00
+B without rotation gate      0/4   0/3     3/3   0/4   0/2   407            22  165.44
+B fixed point                4/4   3/3     3/3   0/4   2/2     0             0    0.00
+false actions counted over 2.46 min of non-collision flight
+
+Per run: lead time in s (* = hit), Fn = n false actions, - = no alarm before contact
+run                            expect          need  baseline   A: rate g  A without  B: time-s  B without  B fixed p
+s1_pole20_v30_1111             alarm_in_time   1.05   0.06       1.41*      1.41*      1.43*      1.43  F1   1.43*   
+s1_pole30_v20_1101             alarm_in_time   0.80   0.09       1.76*      1.76*      1.70*      1.70  F3   1.70*   
+s1_pole30_v30_wrap_1131        alarm_in_time   1.05   0.08       1.83*      1.83*      1.84*      1.84  F2   1.84*   
+s1_pole40_v40_1121             alarm_in_time   1.30   0.10       1.43*      1.43*      1.88*      1.88  F1   1.88*   
+s2_box_left_v20_1201           dodge_right     0.80   0.16       2.70*      2.70*      2.03*      2.03  F4   2.03*   
+s2_box_right_v30_1211          dodge_left      1.05   0.25       1.41*      1.41*      2.87*      2.87  F5   2.87*   
+s2_pole40_left_v30_1221        dodge_right     1.05   0.29       1.39*      1.39*      1.48*      1.48  F2   1.48*   
+s3_box_right_v20_1311          no_action                                                                F10           
+s3_pole20_right_v40_1321       no_action                                                                F3           
+s3_pole30_left_v30_1301        no_action                                                                F2           
+s4_constant_v20_1411           no_action                                                                F12           
+s4_sine_pole_aside_v30_1421    no_action                                                                F119           
+s4_sine_v20_1401               no_action                                                                F136           
+s5_sine_box_v20_1531           alarm_in_time   0.80    -         0.54       0.54       0.53       1.88  F27   0.53    
+s5_sine_pole20_v40_1521        alarm_in_time   1.30    -          -          -          -         2.27  F14    -      
+s5_sine_pole30_v20_1501        alarm_in_time   0.80    -          -          -          -         1.89  F30    -      
+s5_sine_pole40_v30_1511        alarm_in_time   1.05    -         0.17       0.17       0.15       2.84  F9   0.15    
+s6_cluttered_none_v20_1621     no_action                                                                F5           
+s6_cluttered_pole_v30_1611     alarm_in_time   1.05   0.09       1.45*      1.45*      2.08*      2.08  F2   2.08*   
+s6_lowcontrast_pole_v20_1601   alarm_in_time   0.80    -         2.00*      2.00*      2.27*      2.27  F9   2.27*   
+s7_camera_stop_v20_1701        brake                                                                    F10           
+s7_gyro_stop_v30_1711          brake                                                                    F1           
+
+Fixed point against floating point (detector B)
+run                             events kept fixed/float alarm ticks float  fixed differ first alarm shift ms kept diff %
+s1_pole20_v30_1111                        961254/961002               390    390      0                   +0      +0.026
+s1_pole30_v20_1101                        890338/890121               370    370      0                   +0      +0.024
+s1_pole30_v30_wrap_1131                 1047007/1046756               417    417      0                   +0      +0.024
+s1_pole40_v40_1121                      1403396/1403052               470    470      0                   +0      +0.025
+s2_box_left_v20_1201                    1177964/1177697               217    220      3                   +0      +0.023
+s2_box_right_v30_1211                   1359310/1358986               341    347      6                   +0      +0.024
+s2_pole40_left_v30_1221                 1273184/1272946               187    187      0                   +0      +0.019
+s3_box_right_v20_1311                   1004493/1004174                 0      0      0            both none      +0.032
+s3_pole20_right_v40_1321                1520153/1519755                 0      0      0            both none      +0.026
+s3_pole30_left_v30_1301                   972132/971825                 0      0      0            both none      +0.032
+s4_constant_v20_1411                    1194904/1194308                 0      0      0            both none      +0.050
+s4_sine_pole_aside_v30_1421             2460154/2459237                 0      0      0            both none      +0.037
+s4_sine_v20_1401                        1656420/1655685                 0      0      0            both none      +0.044
+s5_sine_box_v20_1531                    3544475/3543752                51     51      0                   +0      +0.020
+s5_sine_pole20_v40_1521                 1657571/1657147                 0      0      0            both none      +0.026
+s5_sine_pole30_v20_1501                 1871162/1870728                 0      0      0            both none      +0.023
+s5_sine_pole40_v30_1511                 1794334/1793867                14     14      0                   +0      +0.026
+s6_cluttered_none_v20_1621                755951/755601                 0      0      0            both none      +0.046
+s6_cluttered_pole_v30_1611              1124890/1124626               372    372      0                   +0      +0.023
+s6_lowcontrast_pole_v20_1601              631775/631539               217    217      0                   +0      +0.037
+s7_camera_stop_v20_1701                   550592/550379                 0      0      0            both none      +0.039
+s7_gyro_stop_v30_1711                     803918/803682                 0      0      0            both none      +0.029
+all                                                                  3046   3055      9
+--- exit status 0

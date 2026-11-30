@@ -1,0 +1,60 @@
+command: python3 -m model.sweep
+commit: 1ac96591b1095845978f1c8f2b7ba380813dc0df
+date: 2026-11-30T03:15:21Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+front end: FrontEnd(filter_window_us=5000, gate_radps=0.1, gate_hold_ticks=25)
+dev recordings: 22
+
+peak |gyro| per optical axis (x, y, z) in rad/s: first 2 s of the run, then the rest
+  s1_pole20_v30_1111             0.80 0.03 0.02  |  0.11 0.02 0.02
+  s1_pole30_v20_1101             0.77 0.02 0.02  |  0.03 0.02 0.02
+  s1_pole30_v30_wrap_1131        0.78 0.02 0.02  |  0.12 0.02 0.02
+  s1_pole40_v40_1121             0.79 0.02 0.02  |  0.27 0.02 0.02
+  s2_box_left_v20_1201           0.78 0.02 0.02  |  0.03 0.02 0.02
+  s2_box_right_v30_1211          0.77 0.02 0.02  |  0.12 0.02 0.02
+  s2_pole40_left_v30_1221        0.79 0.02 0.03  |  0.11 0.02 0.03
+  s3_box_right_v20_1311          0.78 0.02 0.02  |  0.03 0.02 0.02
+  s3_pole20_right_v40_1321       0.80 0.02 0.03  |  0.27 0.02 0.03
+  s3_pole30_left_v30_1301        0.79 0.02 0.02  |  0.11 0.02 0.02
+  s4_constant_v20_1411           0.77 0.47 0.16  |  0.06 0.47 0.05
+  s4_sine_pole_aside_v30_1421    0.75 0.43 0.29  |  0.12 0.61 0.05
+  s4_sine_v20_1401               0.74 0.42 0.28  |  0.03 0.62 0.02
+  s5_sine_box_v20_1531           0.75 0.43 0.29  |  0.02 0.61 0.02
+  s5_sine_pole20_v40_1521        0.78 0.35 0.08  |  0.28 0.38 0.04
+  s5_sine_pole30_v20_1501        0.75 0.42 0.28  |  0.03 0.61 0.02
+  s5_sine_pole40_v30_1511        0.74 0.53 0.30  |  0.13 0.56 0.03
+  s6_cluttered_none_v20_1621     0.77 0.02 0.02  |  0.03 0.03 0.02
+  s6_cluttered_pole_v30_1611     0.78 0.02 0.03  |  0.12 0.02 0.03
+  s6_lowcontrast_pole_v20_1601   0.77 0.02 0.02  |  0.03 0.02 0.02
+  s7_camera_stop_v20_1701        0.77 0.02 0.02  |  0.03 0.02 0.02
+  s7_gyro_stop_v30_1711          0.79 0.02 0.02  |  0.12 0.02 0.02
+
+baseline: 24 settings, 12 tie with the best on false actions and hits
+  S1   0/4 S2   0/3 S5   0/4 S6   0/2  false   0  side 3/3  BaselineParams(window_ticks=5, rate_threshold_evps=1000000.0)
+  S1   0/4 S2   0/3 S5   0/4 S6   0/2  false   0  side 3/3  BaselineParams(window_ticks=10, rate_threshold_evps=1000000.0)
+  S1   0/4 S2   0/3 S5   0/4 S6   0/2  false   0  side 3/3  BaselineParams(window_ticks=25, rate_threshold_evps=1000000.0)
+  S1   0/4 S2   0/3 S5   0/4 S6   0/2  false   0  side 2/3  BaselineParams(window_ticks=5, rate_threshold_evps=1500000.0)
+  S1   0/4 S2   0/3 S5   0/4 S6   0/2  false   0  side 2/3  BaselineParams(window_ticks=5, rate_threshold_evps=2000000.0)
+  chosen (model/params.py): rank 2, ties with the best
+  S1   0/4 S2   0/3 S5   0/4 S6   0/2  false   0  side 3/3  BaselineParams(window_ticks=10, rate_threshold_evps=1000000.0)
+
+rate growth: 1260 settings, 8 tie with the best on false actions and hits
+  S1   4/4 S2   3/3 S5   0/4 S6   2/2  false   0  side 3/3  RateGrowthParams(roi=Roi(half_width_px=6, row_max=68), fast_ticks=25, slow_ticks=100, ratio=1.1, floor_evps=5000.0)
+  S1   4/4 S2   3/3 S5   0/4 S6   2/2  false   0  side 3/3  RateGrowthParams(roi=Roi(half_width_px=6, row_max=68), fast_ticks=25, slow_ticks=100, ratio=1.25, floor_evps=5000.0)
+  S1   4/4 S2   3/3 S5   0/4 S6   2/2  false   0  side 3/3  RateGrowthParams(roi=Roi(half_width_px=6, row_max=68), fast_ticks=25, slow_ticks=100, ratio=1.5, floor_evps=5000.0)
+  S1   4/4 S2   3/3 S5   0/4 S6   2/2  false   0  side 3/3  RateGrowthParams(roi=Roi(half_width_px=6, row_max=68), fast_ticks=25, slow_ticks=100, ratio=2.0, floor_evps=5000.0)
+  S1   4/4 S2   3/3 S5   0/4 S6   2/2  false   0  side 3/3  RateGrowthParams(roi=Roi(half_width_px=6, row_max=68), fast_ticks=25, slow_ticks=250, ratio=1.1, floor_evps=5000.0)
+  chosen (model/params.py): rank 3, ties with the best
+  S1   4/4 S2   3/3 S5   0/4 S6   2/2  false   0  side 3/3  RateGrowthParams(roi=Roi(half_width_px=6, row_max=68), fast_ticks=25, slow_ticks=100, ratio=1.5, floor_evps=5000.0)
+
+time-surface TTC: 720 settings, 95 tie with the best on false actions and hits
+  S1   4/4 S2   3/3 S5   0/4 S6   2/2  false   0  side 3/3  TtcParams(roi=Roi(half_width_px=4, row_max=68), age_max_us=500000, tau_min_s=0.1, tau_max_s=1.5, window_ticks=10, count_threshold=40)
+  S1   4/4 S2   3/3 S5   0/4 S6   2/2  false   0  side 3/3  TtcParams(roi=Roi(half_width_px=4, row_max=68), age_max_us=500000, tau_min_s=0.1, tau_max_s=1.5, window_ticks=25, count_threshold=80)
+  S1   4/4 S2   3/3 S5   0/4 S6   2/2  false   0  side 3/3  TtcParams(roi=Roi(half_width_px=4, row_max=68), age_max_us=500000, tau_min_s=0.1, tau_max_s=2.0, window_ticks=10, count_threshold=40)
+  S1   4/4 S2   3/3 S5   0/4 S6   2/2  false   0  side 3/3  TtcParams(roi=Roi(half_width_px=4, row_max=68), age_max_us=500000, tau_min_s=0.1, tau_max_s=2.0, window_ticks=10, count_threshold=80)
+  S1   4/4 S2   3/3 S5   0/4 S6   2/2  false   0  side 3/3  TtcParams(roi=Roi(half_width_px=4, row_max=68), age_max_us=500000, tau_min_s=0.1, tau_max_s=2.0, window_ticks=25, count_threshold=80)
+  chosen (model/params.py): rank 34, ties with the best
+  S1   4/4 S2   3/3 S5   0/4 S6   2/2  false   0  side 3/3  TtcParams(roi=Roi(half_width_px=8, row_max=68), age_max_us=250000, tau_min_s=0.1, tau_max_s=1.5, window_ticks=10, count_threshold=40)
+
+--- exit status 0

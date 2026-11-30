@@ -1,0 +1,21 @@
+command: python3 -m model.cost
+commit: 1ac96591b1095845978f1c8f2b7ba380813dc0df
+date: 2026-11-30T03:11:55Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+Estimated cost per detector (structure counts, not synthesis)
+maps are 128 x 128 x 17 bit (timestamp and valid bit); block RAM as 2048 x 18 per 36 Kb; 2 ports
+detector                 maps map Kib BRAM36 window bits  per event  |  per tick
+baseline (total rate)       1     272      8         480  map reads 8, map writes 1, add/sub 8, compare 11, increment 3  |  add/sub 6, compare 3
+A: rate growth              1     272      8        2800  map reads 8, map writes 1, add/sub 8, compare 13, increment 3  |  add/sub 8, multiply 2, compare 4
+B: time-surface TTC         2     544     16         480  map reads 12, map writes 2, add/sub 13, compare 21, multiply 2, increment 3  |  add/sub 6, compare 3
+
+Cycle budget per event at 100 MHz
+  R3 p99: 2.69 M events/s leaves 37 cycles per event
+  peak: 6.24 M events/s leaves 16 cycles per event
+  baseline (total rate): 5 map port cycles per event
+  A: rate growth: 5 map port cycles per event
+  B: time-surface TTC: 5 map port cycles per event
+  sweeper: a read and a write per pixel, every 0.52 s (half the 1.05 s stale age), 62500 port cycles per second per map, 0.031 % of them
+xc7a35t has 50 BRAM36 and 90 DSP48 slices
+--- exit status 0
