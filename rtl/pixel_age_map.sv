@@ -69,10 +69,28 @@ module pixel_age_map
   logic [UNIT_W-1:0] now_q, pass_start_q, force_to_q;
   logic              known_q;
 
-  logic [UNIT_W-1:0] in_units, ahead, step, used;
+  logic [UNIT_W-1:0] in_units, ahead, step;
   logic              in_has_time, need_force, accept, sweep_issue, chk_stale;
   logic [STAMP_W-1:0] chk_age;
-  logic [UNIT_W:0]   span_sum;
+  localparam int unsigned SPAN_BITS = $clog2(PASS_SPAN_UNITS);
+  logic [SPAN_BITS:0] span_sum;
+  logic [SPAN_BITS-1:0] used;
+
+  // The register slice keeps the time arithmetic below off the path from
+  // the upstream FIFO (it failed 100 MHz without it).
+  logic  q_valid;
+  item_t q_data;
+
+  stream_reg #(.WIDTH($bits(item_t))) u_stream_reg (
+    .clk,
+    .rst,
+    .in_valid,
+    .in_ready,
+    .in_data,
+    .out_valid (q_valid),
+    .out_ready (accept),
+    .out_data  (q_data)
+  );
 
   // Neighbour offsets, in the model's order.
   function automatic logic signed [1:0] dx_of(input int unsigned i);
@@ -114,18 +132,19 @@ module pixel_age_map
 
   // idx_q runs 1 to K while reads return, so dropping its top bit is exact.
   assign prev_idx    = IDX_W'(idx_q - (IDX_W + 1)'(1));
-  assign in_units    = in_data.ev.t_us[T_US_W-1:MAP_SHIFT];
-  assign in_has_time = in_data.t_valid && known_q;
+  assign in_units    = q_data.ev.t_us[T_US_W-1:MAP_SHIFT];
+  assign in_has_time = q_data.t_valid && known_q;
   assign ahead       = in_units - now_q;
   // A time behind stream time (a marker's gyro time can trail the newest event) moves nothing.
   assign step        = (in_has_time && !ahead[UNIT_W-1]) ? ahead : '0;
-  assign used        = now_q - pass_start_q;
-  assign span_sum    = {1'b0, used} + {1'b0, step};
-  assign need_force  = span_sum >= {1'b0, PASS_SPAN_UNITS};
+  assign used        = SPAN_BITS'(now_q - pass_start_q);
+  // used < PASS_SPAN_UNITS always (a_pass_span_kept), so once any step of a
+  // full span or more is caught, SPAN_BITS + 1 bits hold the sum.
+  assign span_sum    = {1'b0, used} + {1'b0, step[SPAN_BITS-1:0]};
+  assign need_force  = (step[UNIT_W-1:SPAN_BITS] != '0) || span_sum[SPAN_BITS];
 
-  assign accept      = (state_q == S_IDLE) && in_valid && !need_force;
-  assign in_ready    = accept;
-  assign sweep_issue = (state_q == S_IDLE && !in_valid) || state_q == S_FORCE;
+  assign accept      = (state_q == S_IDLE) && q_valid && !need_force;
+  assign sweep_issue = (state_q == S_IDLE && !q_valid) || state_q == S_FORCE;
 
   // The sweep check of the entry read last cycle.
   assign chk_age   = (now_q[STAMP_W-1:0] - rd_data_q[STAMP_W-1:0]);
@@ -164,8 +183,8 @@ module pixel_age_map
     state_d = state_q;
     unique case (state_q)
       S_INIT:        if (ptr_q == LAST_ADDR) state_d = S_IDLE;
-      S_IDLE:        if (accept) state_d = in_data.is_tick ? S_OUT : S_READ;
-                     else if (in_valid) state_d = S_FORCE;
+      S_IDLE:        if (accept) state_d = q_data.is_tick ? S_OUT : S_READ;
+                     else if (q_valid) state_d = S_FORCE;
       S_READ:        if (idx_q == (IDX_W + 1)'(K - 1)) state_d = S_LAST;
       S_LAST:        state_d = S_OUT;
       S_OUT:         if (out_ready) state_d = S_IDLE;
@@ -203,14 +222,14 @@ module pixel_age_map
           end
           if (accept) begin
             idx_q <= '0;
-            if (in_data.t_valid && !known_q) begin
+            if (q_data.t_valid && !known_q) begin
               known_q      <= 1'b1;
               now_q        <= in_units;
               pass_start_q <= in_units;
             end else begin
               now_q <= now_q + step;
             end
-          end else if (in_valid) begin
+          end else if (q_valid) begin
             ptr_q      <= '0;
             offset_q   <= (step >= UNIT_W'(STALE_UNITS)) ? STALE_UNITS : step[STAMP_W-1:0];
             force_to_q <= now_q + step;
@@ -232,7 +251,7 @@ module pixel_age_map
   // only in states that follow those writes.
   always_ff @(posedge clk) begin
     if (accept) begin
-      item_q <= in_data;
+      item_q <= q_data;
       ages_q <= {K{AGE_INVALID}};
     end
     if ((state_q == S_READ && idx_q != '0) || state_q == S_LAST) begin

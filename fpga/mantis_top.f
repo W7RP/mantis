@@ -1,6 +1,7 @@
 # Synthesis sources for mantis_top, package first.
 rtl/common/mantis_pkg.sv
 rtl/common/sync_fifo.sv
+rtl/common/stream_reg.sv
 rtl/event_fifo.sv
 rtl/tick_sync.sv
 rtl/pixel_age_map.sv

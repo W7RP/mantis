@@ -4,7 +4,7 @@ include ../common/common.mk
 K ?= 8
 export K
 
-VERILOG_SOURCES = $(RTL)/common/mantis_pkg.sv $(RTL)/pixel_age_map.sv
+VERILOG_SOURCES = $(RTL)/common/mantis_pkg.sv $(RTL)/common/stream_reg.sv $(RTL)/pixel_age_map.sv
 COCOTB_TOPLEVEL = pixel_age_map
 COCOTB_TEST_MODULES = test_pixel_age_map
 EXTRA_ARGS += -GK=$(K)
