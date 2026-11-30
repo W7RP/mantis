@@ -38,7 +38,7 @@ async def setup(dut):
     dut.drain_cycles.value = DRAIN_CYCLES
 
 
-async def replay(dut, inp, mode, run_id, rng, **pace):
+async def replay(dut, inp, mode, run_id, rng, wait_for_clear=True, **pace):
     """Reset, play one stimulus file through mantis_top and read what came out."""
     kind, index, gaps = schedule(inp, mode, rng, **pace)
     stim = STIM_DIR / f"stim_{run_id}.bin"
@@ -49,7 +49,8 @@ async def replay(dut, inp, mode, run_id, rng, **pace):
     await FallingEdge(dut.clk)
     dut.rst.value = 0
     # Both maps clear themselves after reset before taking the first item.
-    await ClockCycles(dut.clk, MAP_CLEAR_CYCLES + 100)
+    if wait_for_clear:
+        await ClockCycles(dut.clk, MAP_CLEAR_CYCLES + 100)
     await FallingEdge(dut.clk)
     dut.run_id.value = run_id
     dut.start.value = 1
@@ -96,6 +97,7 @@ async def test_matches_fixed_model_on_all_dev_recordings(dut):
     if only:
         # For quick local checks only; the gate run replays all 22.
         recordings = [p for p in recordings if p.name in only.split(",")]
+        assert recordings, f"RECORDINGS={only} matches no dev recording"
     for run_id, path in enumerate(recordings):
         t0 = time.time()
         inp, _ = load_dev(path)
@@ -108,7 +110,8 @@ async def test_matches_fixed_model_on_all_dev_recordings(dut):
         total_compared += compared
         total_bad += bad
         total_dropped += dropped
-    summary = "\n".join(lines + [f"TOTAL recordings {len(recordings)} compared {total_compared} "
+    scope = "ALL" if len(recordings) == 22 else f"PARTIAL {len(recordings)}/22"
+    summary = "\n".join(lines + [f"TOTAL ({scope}) recordings {len(recordings)} compared {total_compared} "
                                  f"mismatches {total_bad} dropped {total_dropped}"])
     print("\nBIT-EXACT SUMMARY\n" + summary, flush=True)
     assert total_bad == 0
@@ -137,18 +140,41 @@ async def test_dropped_equals_offered_minus_accepted(dut):
     await setup(dut)
     path = next(p for p in dev_recordings() if p.name == R3_RECORDING)
     inp, _ = load_dev(path)
-    keep = inp.t_rel_us < 100_000
-    hb = inp.hb_rel_us < 100_000
-    g = ((inp.gyro_t_us.astype(np.int64) - inp.t0_us) % 2**32) < 100_000
-    part = replace(inp, t_us=inp.t_us[keep], x=inp.x[keep], y=inp.y[keep], pol=inp.pol[keep],
-                   hb_t_us=inp.hb_t_us[hb], gyro_t_us=inp.gyro_t_us[g], gyro_q4_12=inp.gyro_q4_12[g])
+    part = first_us(inp, 100_000)
+    hb = part.hb_rel_us
     out, offered = await replay(dut, part, "burst", 101, rng)
     c = unpack_counters(out.counters)
     print(f"\nR4 BURST offered {offered} accepted {c['accepted']} dropped {c['dropped']}", flush=True)
     assert c["dropped"] > 0
     assert c["dropped"] == offered - c["accepted"]
-    assert c["ticks"] == int(hb.sum())
-    assert len(out.decisions) == int(hb.sum())
+    assert c["ticks"] == hb.size
+    assert len(out.decisions) == hb.size
+
+
+@cocotb.test()
+async def test_counts_hold_when_streaming_starts_during_the_map_clear(dut):
+    """The busiest recording's first 60 ms, in real time, starting right after
+    reset while both maps are still clearing (16,384 cycles)."""
+    rng = np.random.default_rng(make_rng(dut).getrandbits(32))
+    await setup(dut)
+    path = next(p for p in dev_recordings() if p.name == R3_RECORDING)
+    inp, _ = load_dev(path)
+    part = first_us(inp, 60_000)
+    out, offered = await replay(dut, part, "realtime", 103, rng, wait_for_clear=False)
+    c = unpack_counters(out.counters)
+    print(f"\nSTART DURING CLEAR offered {offered} accepted {c['accepted']} dropped {c['dropped']} "
+          f"decisions {len(out.decisions)}", flush=True)
+    assert c["accepted"] + c["dropped"] == offered
+    assert c["ticks"] == part.hb_rel_us.size
+    assert len(out.decisions) == part.hb_rel_us.size
+
+
+def first_us(inp, end_us):
+    keep = inp.t_rel_us < end_us
+    hb = inp.hb_rel_us < end_us
+    g = ((inp.gyro_t_us.astype(np.int64) - inp.t0_us) % 2**32) < end_us
+    return replace(inp, t_us=inp.t_us[keep], x=inp.x[keep], y=inp.y[keep], pol=inp.pol[keep],
+                   hb_t_us=inp.hb_t_us[hb], gyro_t_us=inp.gyro_t_us[g], gyro_q4_12=inp.gyro_q4_12[g])
 
 
 def r5_scene(rng: np.random.Generator):

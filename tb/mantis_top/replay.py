@@ -1,7 +1,8 @@
 """Stimulus files for mantis_top_tb.sv and the comparison of its output with
 the fixed-point model. Paced modes:
 
-- compressed: each input in its own cycle, a random gap of 0 to `gap_max`
+- compressed: each input in its own cycle (except some heartbeats, which share
+  the cycle of the input before them), a random gap of 0 to `gap_max`
   idle cycles, plus `cycles_per_us` idle cycles per microsecond of sensor time,
   so the maps' background sweeper keeps up as it would in real time.
 - realtime: each input in the cycle of its timestamp at 100 MHz (t_us x 100),
@@ -24,6 +25,7 @@ from model.fixed_model import FixedConfig
 from model.fixed_model import run as run_fixed
 
 KIND_EVENT, KIND_GYRO, KIND_HB = 0, 1, 2
+MERGE = -1
 RECORD_BYTES = 24
 CYCLES_PER_US = 100
 CNT_W = 21
@@ -51,6 +53,11 @@ def schedule(inp: Inputs, mode: str, rng: np.random.Generator, gap_max: int = 24
     if mode == "compressed":
         dt = np.diff(t, prepend=t[0])
         gaps = rng.integers(0, gap_max + 1, n) + cycles_per_us * dt
+        # A third of the heartbeats share a cycle with the event or gyro sample
+        # before them (MERGE), which then belongs to the tick that heartbeat closes.
+        prev_not_hb = np.r_[False, kind[:-1] != KIND_HB]
+        merge = (kind == KIND_HB) & prev_not_hb & (rng.random(n) < 1 / 3)
+        gaps[merge] = MERGE
     elif mode in ("realtime", "burst"):
         release = t.copy()
         if mode == "burst":
@@ -69,7 +76,7 @@ def schedule(inp: Inputs, mode: str, rng: np.random.Generator, gap_max: int = 24
 def write_stimulus(path: Path, inp: Inputs, kind: np.ndarray, index: np.ndarray, gaps: np.ndarray) -> None:
     n = kind.size
     buf = np.zeros((n, RECORD_BYTES), np.uint8)
-    buf[:, 0:4] = gaps.astype(">u4").view(np.uint8).reshape(n, 4)
+    buf[:, 0:4] = np.maximum(gaps, 0).astype(">u4").view(np.uint8).reshape(n, 4)
     buf[:, 4] = 1 << kind
     ev = kind == KIND_EVENT
     words = _event_words(inp)[index[ev]].astype(">u8").view(np.uint8).reshape(-1, 8)
@@ -80,6 +87,10 @@ def write_stimulus(path: Path, inp: Inputs, kind: np.ndarray, index: np.ndarray,
     for axis in range(3):
         col = inp.gyro_q4_12[gi, axis].astype(">i2").view(np.uint8).reshape(-1, 2)
         buf[gy, 15 + 2 * axis:17 + 2 * axis] = col
+    # A merged heartbeat sets its flag on the record before it; heartbeats carry no payload.
+    merged = np.flatnonzero(gaps == MERGE)
+    buf[merged - 1, 4] |= 1 << KIND_HB
+    buf = np.delete(buf, merged, axis=0)
     path.write_bytes(buf.tobytes())
 
 
