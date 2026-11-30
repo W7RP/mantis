@@ -8,7 +8,7 @@ import cocotb
 DEPTH = int(os.environ["DEPTH"])
 CNT_W = int(os.environ["CNT_W"])
 CAPACITY = DEPTH + 2
-IDLE = {"ev_valid": 0, "ev_data": 0, "ev_tag": 0, "out_ready": 0}
+IDLE = {"ev_valid": 0, "ev_data": 0, "out_ready": 0}
 
 
 class Camera:
@@ -28,11 +28,9 @@ class Camera:
         self.pending = None
         if self.enabled and self.rng.random() < self.p_valid:
             word = pack_event(1000 + self.n, self.n % 128, (self.n // 128) % 128)
-            tag = self.n % 16
             self.n += 1
             self.dut.ev_data.value = word
-            self.dut.ev_tag.value = tag
-            self.pending = (tag << 48) | word
+            self.pending = word
         self.dut.ev_valid.value = int(self.pending is not None)
 
     def observe(self):
@@ -49,16 +47,7 @@ class Camera:
 
 
 def output_sink(dut, rng, p_ready):
-    s = Sink(dut.out_valid, dut.out_data, dut.out_ready, p_ready, rng)
-    s.tags = []
-    observe = s.observe
-
-    def observe_with_tag():
-        if observe():
-            s.got[-1] |= int(dut.out_tag.value) << 48
-
-    s.observe = observe_with_tag
-    return s
+    return Sink(dut.out_valid, dut.out_data, dut.out_ready, p_ready, rng)
 
 
 async def settle(dut, cam, sink, cycles=4 * CAPACITY):
@@ -97,7 +86,7 @@ async def test_drops_and_counts_when_full(dut):
     # The first CAPACITY events are kept; everything after is dropped, not stalled.
     assert sink.got == cam.accepted
     assert len(sink.got) == CAPACITY
-    assert (sink.got[-1] & ((1 << 48) - 1)) >> 16 == 1000 + CAPACITY - 1
+    assert sink.got[-1] >> 16 == 1000 + CAPACITY - 1
 
 
 @cocotb.test(skip=CNT_W >= 32)

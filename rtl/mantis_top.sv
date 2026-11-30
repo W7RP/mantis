@@ -23,12 +23,10 @@ module mantis_top
 
   output counters_t   counters
 );
-  localparam int unsigned TAG_W = 4;
   localparam int unsigned FIFO_DEPTH = 512;
 
-  logic [TAG_W-1:0] tag, fifo_tag;
-  logic             fifo_valid, fifo_ready;
-  event_t           fifo_data;
+  logic   ev_taken, fifo_valid, fifo_ready;
+  event_t fifo_data;
 
   logic  sync_valid, sync_ready, filt_valid, filt_ready, ego_valid, ego_ready;
   item_t sync_data, filt_data, ego_data;
@@ -36,32 +34,30 @@ module mantis_top
   logic         tc_valid, tc_ready;
   tick_counts_t tc_data;
 
-  event_fifo #(.DEPTH(FIFO_DEPTH), .TAG_W(TAG_W)) u_event_fifo (
+  event_fifo #(.DEPTH(FIFO_DEPTH)) u_event_fifo (
     .clk,
     .rst,
     .ev_valid,
     .ev_data,
-    .ev_tag    (tag),
+    .ev_taken,
     .out_valid (fifo_valid),
     .out_ready (fifo_ready),
     .out_data  (fifo_data),
-    .out_tag   (fifo_tag),
     .accepted  (counters.accepted),
     .dropped   (counters.dropped)
   );
 
-  tick_sync #(.TAG_W(TAG_W)) u_tick_sync (
+  tick_sync u_tick_sync (
     .clk,
     .rst,
     .gate_q4_12  (cfg.gate_q4_12),
     .hb_valid,
     .gyro_valid,
     .gyro_data,
-    .ev_tag      (tag),
+    .ev_taken,
     .ev_valid    (fifo_valid),
     .ev_ready    (fifo_ready),
     .ev_data     (fifo_data),
-    .ev_data_tag (fifo_tag),
     .out_valid   (sync_valid),
     .out_ready   (sync_ready),
     .out_data    (sync_data),

@@ -11,6 +11,7 @@ runs=(
   "event_fifo"
   "event_fifo CNT_W=4"
   "tick_sync"
+  "tick_sync DELAY=1"
   "pixel_age_map K=8"
   "pixel_age_map K=4"
   "noise_filter"

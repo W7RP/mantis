@@ -16,19 +16,22 @@ Everything in brackets is SystemVerilog. Rotation compensation exists from Phase
 |---|---|---|
 | `mantis_pkg` | shared types and parameters | |
 | `sync_fifo` (`common/`) | FIFO with a registered read (block or LUT RAM) | 3 cycles from push to output; 1 word per cycle |
+| `stream_reg` (`common/`) | two-entry register slice | 1 cycle; 1 word per cycle |
 | `event_fifo` | buffer bursts (512 events), count drops | as `sync_fifo` |
-| `tick_sync` | tag events with their arrival tick, queue one marker per heartbeat, merge them in order | combinational merge; 1 item per cycle |
-| `pixel_age_map` | 128 x 128 map of stamps with valid bits; per event, reads K neighbour ages and writes its own stamp; reset clear and sweeper (decision 31) | K + 3 cycles per event, 2 per marker; 16,384 cycles to clear after reset |
+| `tick_sync` | queue one marker per heartbeat with the count of events taken before it, merge markers into the event stream in order (decision 36) | combinational merge; 1 item per cycle |
+| `pixel_age_map` | 128 x 128 map of stamps with valid bits; per event, reads K neighbour ages and writes its own stamp; reset clear and sweeper (decision 31) | input register, then K + 3 cycles per event, 2 per marker; 16,384 cycles to clear after reset |
 | `noise_filter` | drop isolated events (an 8-neighbour fired within `filter_age_max`) | `pixel_age_map` with K = 8: 11 cycles per event |
 | `ego_comp` | remove image motion predicted from the gyro; a registered pass-through until Phase 6 | 1 cycle; 1 item per cycle |
-| `region_motion` | time surface (`pixel_age_map`, K = 4), per-event time to contact, per-tick counts of looming events | 7 cycles per event; tick counts 2 cycles after the marker |
-| `looming_detect` | sums over `window_ticks`, rotation gate hold, alarm and side | 2 cycles per tick |
+| `region_motion` | time surface (`pixel_age_map`, K = 4), per-event time to contact, per-tick counts of looming events | 7 cycles per event; tick counts 3 cycles after the marker leaves the map |
+| `looming_detect` | sums over `window_ticks`, rotation gate hold, alarm and side | 1 cycle per tick |
 | `control_fsm` | CRUISE, BRAKE, DODGE_LEFT, DODGE_RIGHT; source timeouts | Phase 5 |
 | `mantis_top` | wiring, configuration, counters | |
 
 The detection algorithm was chosen in Phase 3 (decision 27): each event estimates time to contact from the gradient of a time surface, and `looming_detect` alarms when enough events in a corridor ahead of the drone see a short one. `region_motion` holds that time surface and the per-tick counts. Decisions are blocked while the gyro reads above a threshold (decision 28) until `ego_comp` works. The bit-exact reference is `model/fixed_model.py`, with its formats in `model/fixed.py`.
 
-Inside the design every stage passes `item_t` words: an event, or a tick marker. `tick_sync` makes one marker per heartbeat and puts it after every event that arrived before or with that heartbeat (decision 32), so each stage closes a tick when the marker reaches it, however far behind the input it runs. The marker carries the gate flag (any gyro sample of its tick above `gate_q4_12`) and the newest gyro time, which the maps use as stream time for the sweeper.
+Inside the design every stage passes `item_t` words: an event, or a tick marker. `tick_sync` makes one marker per heartbeat and puts it after every event that arrived before or with that heartbeat (decisions 32 and 36), so each stage closes a tick when the marker reaches it, however far behind the input it runs. The marker carries the gate flag (any gyro sample of its tick above `gate_q4_12`) and the newest gyro time, which the maps use as stream time for the sweeper. That needs the gyro clock never to run ahead of the camera clock (decision 37).
+
+After reset both maps spend 16,384 cycles (164 µs) clearing before they take an item. Events offered in that time wait in the 512-event FIFO and are dropped and counted once it is full, so the bridge should start the sensor stream after the clear.
 
 ## `mantis_top` ports
 One 100 MHz clock `clk`, synchronous active-high `rst`. Types are in `rtl/common/mantis_pkg.sv`.
