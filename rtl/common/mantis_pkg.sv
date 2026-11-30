@@ -1,5 +1,6 @@
-// Shared types. Must stay consistent with docs/ARCHITECTURE.md.
 `default_nettype none
+
+// Shared types. Must stay consistent with docs/ARCHITECTURE.md.
 
 package mantis_pkg;
 

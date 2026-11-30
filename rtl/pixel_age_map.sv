@@ -49,6 +49,8 @@ module pixel_age_map
   state_e state_q, state_d;
 
   logic [WORD_W-1:0] mem [SENSOR_PX * SENSOR_PX];
+  // Block RAM output register: not reset, and only used in the cycle after a
+  // read (chk_valid_q or the S_READ/S_LAST states say so).
   logic [WORD_W-1:0] rd_data_q;
   logic              rd_en, wr_en;
   logic [ADDR_W-1:0] rd_addr, wr_addr;
@@ -273,8 +275,19 @@ module pixel_age_map
     state_q == S_READ |-> !chk_stale);
   a_pass_span_kept: assert property (@(posedge clk) disable iff (rst)
     known_q |-> (now_q - pass_start_q) < PASS_SPAN_UNITS);
-  a_legal_transition: assert property (@(posedge clk) disable iff (rst)
+  a_read_goes_to_last: assert property (@(posedge clk) disable iff (rst)
     state_q == S_READ |=> state_q inside {S_READ, S_LAST});
+  a_init_goes_to_idle: assert property (@(posedge clk) disable iff (rst)
+    state_q == S_INIT |=> state_q inside {S_INIT, S_IDLE});
+  a_force_goes_to_drain: assert property (@(posedge clk) disable iff (rst)
+    state_q == S_FORCE |=> state_q inside {S_FORCE, S_FORCE_DRAIN});
+  a_out_goes_to_idle: assert property (@(posedge clk) disable iff (rst)
+    state_q == S_OUT |=> state_q inside {S_OUT, S_IDLE});
+  // Input contract behind decision 31 (decisions 32 and 37): no event is older
+  // than stream time, which a marker's gyro time has moved on. A gyro clock
+  // ahead of the camera clock would break the sweeper's exactness.
+  a_event_not_behind_stream_time: assert property (@(posedge clk) disable iff (rst)
+    accept && !q_data.is_tick && known_q |-> !ahead[UNIT_W-1]);
 `endif
 
 endmodule

@@ -28,11 +28,11 @@ module looming_detect
 
   // Per-tick counts of the last WINDOW_TICKS_MAX ticks. Not reset: an entry is
   // read only once seen_q shows it was written since reset.
-  logic [PER_TICK_W-1:0] hist_roi [WINDOW_TICKS_MAX];
-  logic [PER_TICK_W-1:0] hist_left [WINDOW_TICKS_MAX];
-  logic [PER_TICK_W-1:0] hist_right [WINDOW_TICKS_MAX];
+  logic [PER_TICK_W-1:0] hist_roi_q [WINDOW_TICKS_MAX];
+  logic [PER_TICK_W-1:0] hist_left_q [WINDOW_TICKS_MAX];
+  logic [PER_TICK_W-1:0] hist_right_q [WINDOW_TICKS_MAX];
 
-  logic [PTR_W-1:0]        wr_ptr_q, rd_ptr;
+  logic [PTR_W-1:0]        wr_ptr_q, rd_ptr;   // wrap at WINDOW_TICKS_MAX
   logic [5:0]              seen_q;    // ticks since reset, saturates at WINDOW_TICKS_MAX
   logic [5:0]              w;
   logic [WINDOW_CNT_W-1:0] sum_roi_q, sum_left_q, sum_right_q;
@@ -54,9 +54,9 @@ module looming_detect
     old_left  = '0;
     old_right = '0;
     if (seen_q >= w) begin
-      old_roi   = hist_roi[rd_ptr];
-      old_left  = hist_left[rd_ptr];
-      old_right = hist_right[rd_ptr];
+      old_roi   = hist_roi_q[rd_ptr];
+      old_left  = hist_left_q[rd_ptr];
+      old_right = hist_right_q[rd_ptr];
     end
     sum_roi   = sum_roi_q + WINDOW_CNT_W'(in_data.roi) - WINDOW_CNT_W'(old_roi);
     sum_left  = sum_left_q + WINDOW_CNT_W'(in_data.left) - WINDOW_CNT_W'(old_left);
@@ -71,9 +71,9 @@ module looming_detect
 
   always_ff @(posedge clk) begin
     if (take) begin
-      hist_roi[wr_ptr_q]   <= in_data.roi;
-      hist_left[wr_ptr_q]  <= in_data.left;
-      hist_right[wr_ptr_q] <= in_data.right;
+      hist_roi_q[wr_ptr_q]   <= in_data.roi;
+      hist_left_q[wr_ptr_q]  <= in_data.left;
+      hist_right_q[wr_ptr_q] <= in_data.right;
     end
   end
 
