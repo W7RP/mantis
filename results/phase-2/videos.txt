@@ -1,0 +1,12 @@
+command: bash -c for r in s1_pole30_v20_1101 cal_yaw_sine_9001 s5_sine_pole30_v20_1501; do python3 -m sim.event_viewer sim/recordings/$r --out build/videos/$r.mp4; done; sha256sum build/videos/*.mp4
+commit: 87d8a294882e1e48e6a2cddfce785a55e92f2c6e
+date: 2026-11-30T01:59:40Z
+tools: Python 3.12.3, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+wrote build/videos/s1_pole30_v20_1101.mp4 (avc1)
+wrote build/videos/cal_yaw_sine_9001.mp4 (avc1)
+wrote build/videos/s5_sine_pole30_v20_1501.mp4 (avc1)
+32e79371979f4b09d9d475d9c1b21a6e78f3005d4defb5aff30ef1fe88590706  build/videos/cal_yaw_sine_9001.mp4
+a1ef1f6cc5ea1e0d156aae2090c6182e83b67cf5973c8302ae837c010b740553  build/videos/s1_pole30_v20_1101.mp4
+544cb42cb94b4864735a336a3a368afda3ee024a0ccfbc8e926d9eb57590c49b  build/videos/s5_sine_pole30_v20_1501.mp4
+--- exit status 0

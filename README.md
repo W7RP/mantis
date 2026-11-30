@@ -2,7 +2,7 @@
 
 An FPGA design that spots obstacles from an event camera and makes a simulated drone brake or dodge. Written in SystemVerilog for an Artix-7 (xc7a35t) and tested in closed loop with Gazebo.
 
-Status: Phase 1 (specification) under review; no RTL yet. See `STATUS.md`. Goals and non-goals in one minute: the top of `docs/SPEC.md`.
+Status: Phase 2 (event recordings) under review; no RTL yet. See `STATUS.md`. Goals and non-goals in one minute: the top of `docs/SPEC.md`.
 
 Everything here runs in simulation or synthesis only. It has never run on an FPGA or a real drone.
 
@@ -23,6 +23,16 @@ In WSL:
     source .venv/bin/activate
     make -C tb/smoke
     pytest
+
+Event recordings (Phase 2), in WSL:
+
+    git submodule update --init
+    bash scripts/build_event_plugin.sh
+    source scripts/sim_env.sh
+    python -m sim.record sim/scenarios/dev/s1_pole30_v20.toml --seed 1101
+    python -m sim.event_viewer sim/recordings/s1_pole30_v20_1101 --out build/s1.mp4
+
+`scripts/record_all.sh` records every dev and calibration run. Gazebo renders on the GPU through WSL's D3D12 driver; set `MANTIS_GPU=0` to use the CPU.
 
 On Windows, from the repo root:
 

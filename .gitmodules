@@ -1,0 +1,3 @@
+[submodule "sim/third_party/gz_event_camera_plugin"]
+	path = sim/third_party/gz_event_camera_plugin
+	url = https://github.com/Aachal-Sharma/gz_event_camera_plugin.git

@@ -1,0 +1,18 @@
+command: python3 -m sim.x3_yaw_limits
+commit: 87d8a294882e1e48e6a2cddfce785a55e92f2c6e
+date: 2026-11-30T01:55:22Z
+tools: Python 3.12.3, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+each case runs in a fresh Gazebo after a 3 s hover; the control loop runs on wall time, so repeats vary a little
+steady yaw rate (second half of each test)
+  command 0.40 rad/s: achieved  0.37 rad/s, z 1.50 to 1.51 m
+  command 0.60 rad/s: achieved  0.56 rad/s, z 1.50 to 1.51 m
+  command 0.90 rad/s: achieved  0.84 rad/s, z 1.46 to 1.51 m
+  command 1.20 rad/s: achieved  1.12 rad/s, z 1.28 to 1.54 m
+yaw sines, feed-forward plus heading gain 1.0/s (swing after the first 2 s)
+  0.35 rad at 0.25 Hz (needs 0.55 rad/s, 0.86 rad/s^2): swing 0.38 rad (110 %), z 1.50 to 1.51 m
+  0.30 rad at 0.30 Hz (needs 0.57 rad/s, 1.07 rad/s^2): swing 0.29 rad (98 %), z 1.51 to 1.51 m
+  0.35 rad at 0.50 Hz (needs 1.10 rad/s, 3.45 rad/s^2): swing 0.25 rad (70 %), z 0.03 to 1.51 m
+  0.30 rad at 0.80 Hz (needs 1.51 rad/s, 7.58 rad/s^2): swing 0.18 rad (60 %), z 0.00 to 1.51 m
+  0.20 rad at 1.00 Hz (needs 1.26 rad/s, 7.90 rad/s^2): swing 0.04 rad (22 %), z 0.82 to 1.51 m
+--- exit status 0

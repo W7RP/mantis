@@ -1,4 +1,4 @@
-# Yaw sine 0.2 rad at 1.0 Hz toward a 0.2 m pole, 4 m/s
+# Yaw sine 0.2 rad at 0.3 Hz toward a 0.2 m pole, 4 m/s
 id = "s5_sine_pole20_v40"
 scene = "S5"
 seeds = [1521, 1522, 1523, 1524, 1525]
@@ -12,7 +12,7 @@ start_jitter_m = 0.05
 [yaw]
 profile = "sine"
 amplitude_rad = 0.2
-freq_hz = 1.0
+freq_hz = 0.3
 
 [sensor]
 noise_rate_hz_per_px = 0.1

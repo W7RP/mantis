@@ -13,7 +13,8 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
-SCENES = ("S1", "S2", "S3", "S4", "S5", "S6", "S7")
+# CAL is a hover with rotation only, used to check the camera and gyro (sim/scenarios/calib/).
+SCENES = ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "CAL")
 SHAPES = ("pole", "box")
 TEXTURES = ("stripes", "low_contrast")
 BACKGROUNDS = ("walls", "cluttered")
@@ -36,9 +37,15 @@ NEAR_MISS_MAX_M = 1.5
 S1_MAX_OFFSET_M = 0.1
 S2_MIN_OFFSET_M = 0.2
 SINE_AMPLITUDE_MAX_RAD = 0.4
-YAW_RATE_MAX_RPS = 3.0
+# What the X3 under Gazebo's velocity controller can fly while holding altitude
+# (decision 18): steady yaw to about 0.9 rad/s, sines to 0.3 Hz.
+YAW_RATE_MAX_RPS = 0.9
+YAW_ACCEL_MAX_RPS2 = 1.2
 T_US_RANGE = 2**32
 END_MARGIN_S = 2.0
+WALL_DISTANCE_M = 60.0
+# Alarm range at 4 m/s is about 5.2 m, so a run must end farther than this from a wall.
+WALL_MARGIN_M = 6.0
 
 
 class ConfigError(ValueError):
@@ -68,6 +75,11 @@ class Yaw:
     amplitude_rad: float
     freq_hz: float
     rate_rps: float
+
+    def peak_accel_rps2(self) -> float:
+        if self.profile == "sine":
+            return self.amplitude_rad * (2 * math.pi * self.freq_hz) ** 2
+        return 0.0
 
     def peak_rate_rps(self) -> float:
         if self.profile == "sine":
@@ -194,10 +206,20 @@ def parse(data: dict, where: str) -> Scenario:
 
 def min_duration_s(s: Scenario) -> float:
     """Time to reach cruise speed, pass the farthest obstacle, plus a margin."""
+    if s.speed_mps == 0:
+        return END_MARGIN_S
     ramp_s = s.speed_mps / ACCEL_LIMIT_MPS2
     ramp_m = s.speed_mps * ramp_s / 2
     far_m = max((o.x_m for o in s.obstacles), default=0.0)
     return ramp_s + max(far_m - ramp_m, 0.0) / s.speed_mps + END_MARGIN_S
+
+
+def reach_m(s: Scenario) -> float:
+    """Farthest the drone gets from the origin, ignoring start jitter."""
+    if s.yaw.profile == "constant" and s.speed_mps > 0:
+        return 2 * s.speed_mps / abs(s.yaw.rate_rps)
+    ramp_s = min(s.speed_mps / ACCEL_LIMIT_MPS2, s.duration_s)
+    return s.speed_mps * ramp_s / 2 + s.speed_mps * (s.duration_s - ramp_s)
 
 
 def _clearance_span(s: Scenario, o: Obstacle) -> tuple[float, float]:
@@ -207,7 +229,10 @@ def _clearance_span(s: Scenario, o: Obstacle) -> tuple[float, float]:
 
 def _check_ranges(s: Scenario) -> list[str]:
     errors = []
-    if not SPEED_MIN_MPS <= s.speed_mps <= SPEED_MAX_MPS:
+    if s.scene == "CAL":
+        if s.speed_mps != 0:
+            errors.append("a CAL run hovers, so its speed must be 0")
+    elif not SPEED_MIN_MPS <= s.speed_mps <= SPEED_MAX_MPS:
         errors.append(f"speed {s.speed_mps} m/s outside {SPEED_MIN_MPS} to {SPEED_MAX_MPS}")
     if not math.isclose(s.altitude_m, ALTITUDE_M):
         errors.append(f"altitude {s.altitude_m} m, expected {ALTITUDE_M}")
@@ -223,6 +248,8 @@ def _check_ranges(s: Scenario) -> list[str]:
         errors.append(f"sine amplitude must be in (0, {SINE_AMPLITUDE_MAX_RAD}] rad")
     if s.yaw.peak_rate_rps() > YAW_RATE_MAX_RPS:
         errors.append(f"peak yaw rate above {YAW_RATE_MAX_RPS} rad/s")
+    if s.yaw.peak_accel_rps2() > YAW_ACCEL_MAX_RPS2:
+        errors.append(f"peak yaw acceleration above {YAW_ACCEL_MAX_RPS2} rad/s^2")
     for o in s.obstacles:
         if not OBSTACLE_X_MIN_M <= o.x_m <= OBSTACLE_X_MAX_M:
             errors.append(f"obstacle x {o.x_m} m outside {OBSTACLE_X_MIN_M} to {OBSTACLE_X_MAX_M}")
@@ -231,6 +258,8 @@ def _check_ranges(s: Scenario) -> list[str]:
         low, high = _clearance_span(s, o)
         if low < NEAR_MISS_MIN_M and high >= COLLISION_CLEARANCE_M:
             errors.append(f"obstacle clearance {low:.2f} to {high:.2f} m reaches the unused band")
+    if reach_m(s) + s.start_jitter_m > WALL_DISTANCE_M - WALL_MARGIN_M:
+        errors.append(f"run reaches {reach_m(s):.1f} m, within {WALL_MARGIN_M} m of the walls")
     if s.fault is not None and not 0 < s.fault.at_s < s.duration_s:
         errors.append("fault time must fall inside the run")
     return errors
@@ -279,6 +308,8 @@ def _check_scene(s: Scenario) -> list[str]:
         s.background == "cluttered" or any(o.texture == "low_contrast" for o in s.obstacles)
     ):
         errors.append("cluttered backgrounds and low-contrast textures belong in S6")
+    if s.scene == "CAL" and (s.obstacles or s.yaw.profile == "none" or s.fault or s.dodge_side):
+        errors.append("CAL rotates in place with no obstacle, fault or expected dodge")
     if s.scene == "S7" and s.obstacles:
         errors.append("S7 has no obstacle, so BRAKE can only come from the fault")
     return errors
@@ -322,7 +353,8 @@ def main(argv: list[str]) -> int:
         print(f"FAIL {exc}", file=sys.stderr)
         return 1
     for s in scenarios:
-        print(f"{s.id:32s} {s.scene}  {s.expected():15s} seeds={len(s.seeds)}  {s.duration_s:5.1f} s")
+        print(f"{s.id:32s} {s.scene}  {s.expected():15s} seeds={len(s.seeds)}  {s.duration_s:5.1f} s"
+              f"  reach {reach_m(s):4.1f} m")
     for scene in SCENES:
         chosen = [s for s in scenarios if s.scene == scene]
         runs = sum(len(s.seeds) for s in chosen)

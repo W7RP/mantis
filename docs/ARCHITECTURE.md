@@ -59,7 +59,7 @@ The three inputs are sensor ports with no `ready`. A real camera or gyro cannot 
 
 **Command** (`cmd_t`, 35 bits): `action` (`action_e`) in bits 34:32 and `t_us` of the newest event that the decision used in 31:0. R5 latency is timed on decisions that change the action, since only those pulse `cmd_valid`. After reset the action is BRAKE until both a heartbeat and a gyro sample have arrived.
 
-**Counters** (`counters_t`): `accepted`, `filtered`, `dropped` (32 bits each) and `alarms` (16 bits). All saturate at their maximum instead of wrapping. At one event per cycle, 32 bits saturate after about 43 s, so the width is checked against the R3 rate once Phase 2 measures it.
+**Counters** (`counters_t`): `accepted`, `filtered`, `dropped` (32 bits each) and `alarms` (16 bits). All saturate at their maximum instead of wrapping. At one event per cycle, 32 bits saturate after about 43 s; at the R3 rate of 2.7 million events per second they last about 1,600 s, far longer than any run (results/phase-2/event_rates.txt).
 
 **Fault** (`fault_t`): `cam_timeout` and `gyro_timeout`. Each is set when its source has been silent for `SRC_TIMEOUT_CYCLES` (999,000 cycles, 9.99 ms), and forces BRAKE. That leaves 1,000 cycles of the 10 ms R9 bound for the path from the timer to `cmd_valid`. The timeout counts clock cycles, not `t_us`, because the heartbeat has no timestamp and the clock is the only time the design owns. A fault clears only on reset.
 
@@ -73,7 +73,7 @@ The three inputs are sensor ports with no `ready`. A real camera or gyro cannot 
 | Flight adapter | turns an action into a velocity setpoint for the X3 | odometry only, standing in for an autopilot's own estimator |
 | Scoring | lead time, misses, false alarms, contact | yes |
 
-The bridge is the only place where frames change: it rotates the X3's IMU rates from body FLU into the camera optical frame (`wx = -w_body_y`, `wy = -w_body_z`, `wz = w_body_x`) and converts to Q4.12, saturating at ±8 rad/s. Phase 2 checks the signs against real camera motion.
+The bridge is the only place where frames change: it rotates the X3's IMU rates from body FLU into the camera optical frame (`wx = -w_body_y`, `wy = -w_body_z`, `wz = w_body_x`) and converts to Q4.12, saturating at ±8 rad/s. The mapping lives in `sim/frames.py`, which the replay loader uses and the bridge must match. Phase 2 checked the signs against image motion (`results/phase-2/gyro_signs.txt`): image shift against the predicted shift has slope 0.97 for yaw and 1.09 for pitch.
 
 The flight adapter sends body-frame velocity and yaw rate to `/X3/gazebo/command/twist` (`gz.msgs.Twist`). It takes off to 1.5 m before the run starts.
 
@@ -84,6 +84,20 @@ The flight adapter sends body-frame velocity and yaw rate to `/X3/gazebo/command
 | DODGE_LEFT / DODGE_RIGHT | half the cruise speed forward, 1.5 m/s to the chosen side, zero yaw rate |
 
 The dodge setpoint may change in Phase 7 if it fails S2, recorded as a decision.
+
+## Recordings
+`python -m sim.record CONFIG --seed N` flies one run and writes `sim/recordings/<id>_<seed>/` (outside git): an MCAP bag, the world it ran, and `meta.json` with the run window, seeds and commits. Gazebo starts paused and runs only once the bag has subscribed to every topic.
+
+| Topic | Type | Rate | Notes |
+|---|---|---|---|
+| `/mantis/camera/events` | `event_camera_plugin/msg/EventArray` | one per 2 ms frame, best-effort | events in (previous frame, this frame]; header stamp is the frame time |
+| `/mantis/camera/image` | `sensor_msgs/msg/Image` | 500 Hz | mono8, 128 x 128, for viewing and checks only |
+| `/mantis/imu` | `sensor_msgs/msg/Imu` | 1 kHz | body FLU, no noise |
+| `/mantis/ground_truth/odometry` | `nav_msgs/msg/Odometry` | 1 kHz | ENU world; scoring only |
+
+An `Event` is `x`, `y` (uint32), `t_ns` (int64, sim time) and `polarity` (bool, true = brighter).
+
+`sim.recording.sensor_stream` turns a recording into what `mantis_top` receives: events with the 32-bit `t_us` clock (zero at the run start plus the scenario's `t_offset_us`), heartbeats every 2 ms, gyro samples in Q4.12 optical frame with the SPEC noise and bias, and background events, all seeded by the run seed. It also lists batches whose event message was lost. It never contains ground truth or the true gyro bias. `load_run` refuses a recording whose config or world no longer matches the code.
 
 ## Closed-loop timing (lockstep)
 1. Step Gazebo by one camera period (2 ms at 500 Hz).

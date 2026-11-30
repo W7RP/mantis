@@ -1,0 +1,120 @@
+command: python3 -m sim.check_lost sim/recordings/cal_yaw_constant_9011/ sim/recordings/cal_yaw_sine_9001/ sim/recordings/s1_pole20_v30_1111/ sim/recordings/s1_pole30_v20_1101/ sim/recordings/s1_pole30_v30_wrap_1131/ sim/recordings/s1_pole40_v40_1121/ sim/recordings/s2_box_left_v20_1201/ sim/recordings/s2_box_right_v30_1211/ sim/recordings/s2_pole40_left_v30_1221/ sim/recordings/s3_box_right_v20_1311/ sim/recordings/s3_pole20_right_v40_1321/ sim/recordings/s3_pole30_left_v30_1301/ sim/recordings/s4_constant_v20_1411/ sim/recordings/s4_sine_pole_aside_v30_1421/ sim/recordings/s4_sine_v20_1401/ sim/recordings/s5_sine_box_v20_1531/ sim/recordings/s5_sine_pole20_v40_1521/ sim/recordings/s5_sine_pole30_v20_1501/ sim/recordings/s5_sine_pole40_v30_1511/ sim/recordings/s6_cluttered_none_v20_1621/ sim/recordings/s6_cluttered_pole_v30_1611/ sim/recordings/s6_lowcontrast_pole_v20_1601/ sim/recordings/s7_camera_stop_v20_1701/ sim/recordings/s7_gyro_stop_v30_1711/
+commit: 87d8a294882e1e48e6a2cddfce785a55e92f2c6e
+date: 2026-11-30T01:57:25Z
+tools: Python 3.12.3, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+cal_yaw_constant_9011                /mantis/camera/events            expected   4001 missing    0 reordered   0 largest gap    2 ms  ok
+cal_yaw_constant_9011                /mantis/camera/image             expected   4001 missing    0 reordered   0 largest gap    2 ms  ok
+cal_yaw_constant_9011                /mantis/imu                      expected   8001 missing    0 reordered   0 largest gap    1 ms  ok
+cal_yaw_constant_9011                /mantis/ground_truth/odometry    expected   8001 missing    0 reordered   0 largest gap    1 ms  ok
+cal_yaw_sine_9001                    /mantis/camera/events            expected   4001 missing    0 reordered   0 largest gap    2 ms  ok
+cal_yaw_sine_9001                    /mantis/camera/image             expected   4001 missing    0 reordered   0 largest gap    2 ms  ok
+cal_yaw_sine_9001                    /mantis/imu                      expected   8001 missing    0 reordered   0 largest gap    1 ms  ok
+cal_yaw_sine_9001                    /mantis/ground_truth/odometry    expected   8001 missing    0 reordered   0 largest gap    1 ms  ok
+s1_pole20_v30_1111                   /mantis/camera/events            expected   4751 missing    1 reordered   0 largest gap    4 ms  LOST
+s1_pole20_v30_1111                   /mantis/camera/image             expected   4751 missing    0 reordered   0 largest gap    2 ms  ok
+s1_pole20_v30_1111                   /mantis/imu                      expected   9501 missing    0 reordered   0 largest gap    1 ms  ok
+s1_pole20_v30_1111                   /mantis/ground_truth/odometry    expected   9501 missing    0 reordered   0 largest gap    1 ms  ok
+    lost batches: 1 in a row from t=6.634 s (+56 ms from contact)
+s1_pole30_v20_1101                   /mantis/camera/events            expected   5251 missing    3 reordered   0 largest gap    8 ms  LOST
+s1_pole30_v20_1101                   /mantis/camera/image             expected   5251 missing    0 reordered   0 largest gap    2 ms  ok
+s1_pole30_v20_1101                   /mantis/imu                      expected  10501 missing    0 reordered   0 largest gap    1 ms  ok
+s1_pole30_v20_1101                   /mantis/ground_truth/odometry    expected  10501 missing    0 reordered   0 largest gap    1 ms  ok
+    lost batches: 3 in a row from t=8.146 s (+84 ms from contact)
+s1_pole30_v30_wrap_1131              /mantis/camera/events            expected   4501 missing    1 reordered   0 largest gap    4 ms  LOST
+s1_pole30_v30_wrap_1131              /mantis/camera/image             expected   4501 missing    0 reordered   0 largest gap    2 ms  ok
+s1_pole30_v30_wrap_1131              /mantis/imu                      expected   9001 missing    0 reordered   0 largest gap    1 ms  ok
+s1_pole30_v30_wrap_1131              /mantis/ground_truth/odometry    expected   9001 missing    0 reordered   0 largest gap    1 ms  ok
+    lost batches: 1 in a row from t=6.250 s (+56 ms from contact)
+s1_pole40_v40_1121                   /mantis/camera/events            expected   4251 missing    1 reordered   0 largest gap    4 ms  LOST
+s1_pole40_v40_1121                   /mantis/camera/image             expected   4251 missing    0 reordered   0 largest gap    2 ms  ok
+s1_pole40_v40_1121                   /mantis/imu                      expected   8501 missing    0 reordered   0 largest gap    1 ms  ok
+s1_pole40_v40_1121                   /mantis/ground_truth/odometry    expected   8501 missing    0 reordered   0 largest gap    1 ms  ok
+    lost batches: 1 in a row from t=5.970 s (+43 ms from contact)
+s2_box_left_v20_1201                 /mantis/camera/events            expected   5251 missing    1 reordered   0 largest gap    4 ms  LOST
+s2_box_left_v20_1201                 /mantis/camera/image             expected   5251 missing    0 reordered   0 largest gap    2 ms  ok
+s2_box_left_v20_1201                 /mantis/imu                      expected  10501 missing    0 reordered   0 largest gap    1 ms  ok
+s2_box_left_v20_1201                 /mantis/ground_truth/odometry    expected  10501 missing    0 reordered   0 largest gap    1 ms  ok
+    lost batches: 1 in a row from t=8.078 s (+85 ms from contact)
+s2_box_right_v30_1211                /mantis/camera/events            expected   4751 missing    1 reordered   0 largest gap    4 ms  LOST
+s2_box_right_v30_1211                /mantis/camera/image             expected   4751 missing    0 reordered   0 largest gap    2 ms  ok
+s2_box_right_v30_1211                /mantis/imu                      expected   9501 missing    0 reordered   0 largest gap    1 ms  ok
+s2_box_right_v30_1211                /mantis/ground_truth/odometry    expected   9501 missing    0 reordered   0 largest gap    1 ms  ok
+    lost batches: 1 in a row from t=6.574 s (+56 ms from contact)
+s2_pole40_left_v30_1221              /mantis/camera/events            expected   4501 missing    0 reordered   0 largest gap    2 ms  ok
+s2_pole40_left_v30_1221              /mantis/camera/image             expected   4501 missing    0 reordered   0 largest gap    2 ms  ok
+s2_pole40_left_v30_1221              /mantis/imu                      expected   9001 missing    0 reordered   0 largest gap    1 ms  ok
+s2_pole40_left_v30_1221              /mantis/ground_truth/odometry    expected   9001 missing    0 reordered   0 largest gap    1 ms  ok
+s3_box_right_v20_1311                /mantis/camera/events            expected   5251 missing    0 reordered   0 largest gap    2 ms  ok
+s3_box_right_v20_1311                /mantis/camera/image             expected   5251 missing    0 reordered   0 largest gap    2 ms  ok
+s3_box_right_v20_1311                /mantis/imu                      expected  10501 missing    0 reordered   0 largest gap    1 ms  ok
+s3_box_right_v20_1311                /mantis/ground_truth/odometry    expected  10501 missing    0 reordered   0 largest gap    1 ms  ok
+s3_pole20_right_v40_1321             /mantis/camera/events            expected   4251 missing    0 reordered   0 largest gap    2 ms  ok
+s3_pole20_right_v40_1321             /mantis/camera/image             expected   4251 missing    0 reordered   0 largest gap    2 ms  ok
+s3_pole20_right_v40_1321             /mantis/imu                      expected   8501 missing    0 reordered   0 largest gap    1 ms  ok
+s3_pole20_right_v40_1321             /mantis/ground_truth/odometry    expected   8501 missing    0 reordered   0 largest gap    1 ms  ok
+s3_pole30_left_v30_1301              /mantis/camera/events            expected   4501 missing    0 reordered   0 largest gap    2 ms  ok
+s3_pole30_left_v30_1301              /mantis/camera/image             expected   4501 missing    0 reordered   0 largest gap    2 ms  ok
+s3_pole30_left_v30_1301              /mantis/imu                      expected   9001 missing    0 reordered   0 largest gap    1 ms  ok
+s3_pole30_left_v30_1301              /mantis/ground_truth/odometry    expected   9001 missing    0 reordered   0 largest gap    1 ms  ok
+s4_constant_v20_1411                 /mantis/camera/events            expected   7501 missing    0 reordered   0 largest gap    2 ms  ok
+s4_constant_v20_1411                 /mantis/camera/image             expected   7501 missing    0 reordered   0 largest gap    2 ms  ok
+s4_constant_v20_1411                 /mantis/imu                      expected  15001 missing    0 reordered   0 largest gap    1 ms  ok
+s4_constant_v20_1411                 /mantis/ground_truth/odometry    expected  15001 missing    0 reordered   0 largest gap    1 ms  ok
+s4_sine_pole_aside_v30_1421          /mantis/camera/events            expected   7501 missing    0 reordered   0 largest gap    2 ms  ok
+s4_sine_pole_aside_v30_1421          /mantis/camera/image             expected   7501 missing    0 reordered   0 largest gap    2 ms  ok
+s4_sine_pole_aside_v30_1421          /mantis/imu                      expected  15001 missing    0 reordered   0 largest gap    1 ms  ok
+s4_sine_pole_aside_v30_1421          /mantis/ground_truth/odometry    expected  15001 missing    0 reordered   0 largest gap    1 ms  ok
+s4_sine_v20_1401                     /mantis/camera/events            expected   7501 missing    0 reordered   0 largest gap    2 ms  ok
+s4_sine_v20_1401                     /mantis/camera/image             expected   7501 missing    0 reordered   0 largest gap    2 ms  ok
+s4_sine_v20_1401                     /mantis/imu                      expected  15001 missing    0 reordered   0 largest gap    1 ms  ok
+s4_sine_v20_1401                     /mantis/ground_truth/odometry    expected  15001 missing    0 reordered   0 largest gap    1 ms  ok
+s5_sine_box_v20_1531                 /mantis/camera/events            expected   5251 missing    0 reordered   0 largest gap    2 ms  ok
+s5_sine_box_v20_1531                 /mantis/camera/image             expected   5251 missing    0 reordered   0 largest gap    2 ms  ok
+s5_sine_box_v20_1531                 /mantis/imu                      expected  10501 missing    0 reordered   0 largest gap    1 ms  ok
+s5_sine_box_v20_1531                 /mantis/ground_truth/odometry    expected  10501 missing    0 reordered   0 largest gap    1 ms  ok
+s5_sine_pole20_v40_1521              /mantis/camera/events            expected   4251 missing    7 reordered   0 largest gap   16 ms  LOST
+s5_sine_pole20_v40_1521              /mantis/camera/image             expected   4251 missing    0 reordered   0 largest gap    2 ms  ok
+s5_sine_pole20_v40_1521              /mantis/imu                      expected   8501 missing    0 reordered   0 largest gap    1 ms  ok
+s5_sine_pole20_v40_1521              /mantis/ground_truth/odometry    expected   8501 missing    0 reordered   0 largest gap    1 ms  ok
+    lost batches: 7 in a row from t=5.990 s (+35 ms from contact)
+s5_sine_pole30_v20_1501              /mantis/camera/events            expected   5251 missing    9 reordered   0 largest gap   20 ms  LOST
+s5_sine_pole30_v20_1501              /mantis/camera/image             expected   5251 missing    0 reordered   0 largest gap    2 ms  ok
+s5_sine_pole30_v20_1501              /mantis/imu                      expected  10501 missing    0 reordered   0 largest gap    1 ms  ok
+s5_sine_pole30_v20_1501              /mantis/ground_truth/odometry    expected  10501 missing    0 reordered   0 largest gap    1 ms  ok
+    lost batches: 9 in a row from t=8.130 s (+85 ms from contact)
+s5_sine_pole40_v30_1511              /mantis/camera/events            expected   4751 missing    3 reordered   0 largest gap    8 ms  LOST
+s5_sine_pole40_v30_1511              /mantis/camera/image             expected   4751 missing    0 reordered   0 largest gap    2 ms  ok
+s5_sine_pole40_v30_1511              /mantis/imu                      expected   9501 missing    0 reordered   0 largest gap    1 ms  ok
+s5_sine_pole40_v30_1511              /mantis/ground_truth/odometry    expected   9501 missing    0 reordered   0 largest gap    1 ms  ok
+    lost batches: 3 in a row from t=6.598 s (+57 ms from contact)
+s6_cluttered_none_v20_1621           /mantis/camera/events            expected   7501 missing    0 reordered   0 largest gap    2 ms  ok
+s6_cluttered_none_v20_1621           /mantis/camera/image             expected   7501 missing    0 reordered   0 largest gap    2 ms  ok
+s6_cluttered_none_v20_1621           /mantis/imu                      expected  15001 missing    0 reordered   0 largest gap    1 ms  ok
+s6_cluttered_none_v20_1621           /mantis/ground_truth/odometry    expected  15001 missing    0 reordered   0 largest gap    1 ms  ok
+s6_cluttered_pole_v30_1611           /mantis/camera/events            expected   4751 missing    1 reordered   0 largest gap    4 ms  LOST
+s6_cluttered_pole_v30_1611           /mantis/camera/image             expected   4751 missing    0 reordered   0 largest gap    2 ms  ok
+s6_cluttered_pole_v30_1611           /mantis/imu                      expected   9501 missing    0 reordered   0 largest gap    1 ms  ok
+s6_cluttered_pole_v30_1611           /mantis/ground_truth/odometry    expected   9501 missing    0 reordered   0 largest gap    1 ms  ok
+    lost batches: 1 in a row from t=6.612 s (+57 ms from contact)
+s6_lowcontrast_pole_v20_1601         /mantis/camera/events            expected   5251 missing    1 reordered   0 largest gap    4 ms  LOST
+s6_lowcontrast_pole_v20_1601         /mantis/camera/image             expected   5251 missing    0 reordered   0 largest gap    2 ms  ok
+s6_lowcontrast_pole_v20_1601         /mantis/imu                      expected  10501 missing    0 reordered   0 largest gap    1 ms  ok
+s6_lowcontrast_pole_v20_1601         /mantis/ground_truth/odometry    expected  10501 missing    0 reordered   0 largest gap    1 ms  ok
+    lost batches: 1 in a row from t=8.128 s (+85 ms from contact)
+s7_camera_stop_v20_1701              /mantis/camera/events            expected   4001 missing    0 reordered   0 largest gap    2 ms  ok
+s7_camera_stop_v20_1701              /mantis/camera/image             expected   4001 missing    0 reordered   0 largest gap    2 ms  ok
+s7_camera_stop_v20_1701              /mantis/imu                      expected   8001 missing    0 reordered   0 largest gap    1 ms  ok
+s7_camera_stop_v20_1701              /mantis/ground_truth/odometry    expected   8001 missing    0 reordered   0 largest gap    1 ms  ok
+s7_gyro_stop_v30_1711                /mantis/camera/events            expected   4001 missing    0 reordered   0 largest gap    2 ms  ok
+s7_gyro_stop_v30_1711                /mantis/camera/image             expected   4001 missing    0 reordered   0 largest gap    2 ms  ok
+s7_gyro_stop_v30_1711                /mantis/imu                      expected   8001 missing    0 reordered   0 largest gap    1 ms  ok
+s7_gyro_stop_v30_1711                /mantis/ground_truth/odometry    expected   8001 missing    0 reordered   0 largest gap    1 ms  ok
+
+total /mantis/camera/events            expected   122774 missing    29 (0.0236 %) reordered 0
+total /mantis/camera/image             expected   122774 missing     0 (0.0000 %) reordered 0
+total /mantis/imu                      expected   245524 missing     0 (0.0000 %) reordered 0
+total /mantis/ground_truth/odometry    expected   245524 missing     0 (0.0000 %) reordered 0
+longest run of lost event batches: 9 (18 ms)
+event batches lost before contact (inside the replayed windows): 0
+--- exit status 0

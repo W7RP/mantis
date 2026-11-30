@@ -41,11 +41,11 @@ All values in SI units. World frame is ENU: the drone starts at the origin facin
 | Pole | cylinder, 0.2 to 0.4 m across, 3 m tall |
 | Box | 1.0 m wide, 0.5 m deep, 3 m tall |
 | Obstacle textures | high-contrast vertical stripes; low-contrast stripes for S6 |
-| Background | textured ground; textured walls 30 m from the origin; a cluttered variant for S6 |
+| Background | textured ground; textured walls 60 m from the origin; a cluttered variant for S6 |
 
 One pixel covers about 8.2 mrad, so a 0.3 m pole is about 7 pixels wide at 5 m. At 4 m/s with a 2 m/s² limit the drone needs 4 m to stop, so with the R1 margin it must alarm about 5.2 m out.
 
-**Collision course:** the drone's straight path at its current velocity passes within 0.5 m of an obstacle's surface. The 0.5 m covers the X3's half-width with margin.
+**Collision course:** the drone's straight path at its current velocity passes within 0.5 m of an obstacle's surface. The 0.5 m covers the X3's footprint, 0.356 m about `base_link` at any heading (results/phase-2/x3_size.txt).
 **Near miss:** that clearance is between 0.9 and 1.5 m. No scenario places an obstacle between 0.5 and 0.9 m, so every run is clearly one or the other.
 
 ## Requirements
@@ -55,7 +55,7 @@ Each target is fixed before the test that judges it. The two that need a measure
 |---|---|---|
 | R1 | Raise an alarm early enough to stop before impact | lead time >= d_brake(v) / v + 0.3 s in at least 95% of S1 runs (at least 20 runs); d_brake(v) is the braking distance at speed v, measured in Phase 5 |
 | R2 | Few false alarms with no collision course | at most 0.5 actions per minute of non-collision flight, over at least 6 minutes of S3 and S4 runs |
-| R3 | Handle the measured peak event rate | p99 rate from Phase 2, zero drops |
+| R3 | Handle the measured event rate | zero drops while replaying the busiest Phase 2 dev recording: 2.7 million events per second at its p99 (s5_sine_box_v20, peak 3.7 million) |
 | R4 | Count and expose any dropped event | always: the drop counter equals offered minus accepted events, until it saturates |
 | R5 | Bounded processing latency | at most 2,000 clock cycles (20 µs) from the event or timer tick that completes a decision to the command, at the R3 event rate |
 | R6 | Meet timing on Artix-7 xc7a35t | 100 MHz, no failing paths |
@@ -71,10 +71,6 @@ R9 note: a still camera produces no events, so silence on the event stream alone
 | Item | Set in |
 |---|---|
 | R1 braking distance d_brake(v) for each scenario speed | Phase 5 |
-| R3 event rate (mean, p99, peak) | Phase 2 |
-| Check that the X3 fits inside the 0.5 m collision allowance | Phase 2 |
-| Check gyro axis signs against camera motion | Phase 2 |
-| Event plugin topic names and message type | Phase 2 |
 | Detector configuration fields and thresholds | Phase 3 |
 | Dodge speeds, if the Phase 1 values fail | Phase 7 |
 
@@ -85,7 +81,7 @@ R9 note: a still camera produces no events, so silence on the event stream alone
 | Dodging tilts and moves the drone | Self-motion creates events | Build rotation compensation before dodging |
 | Gyro cannot cancel translation | Sideways motion still creates flow | Document it; measure its effect |
 | One camera gives no direct depth | Small near and large far objects look alike | Use rate of expansion, not size |
-| The Gazebo event plugin is new and has one author | It may fail or change | Pin a commit; fallback is our own frame-to-event converter in Python |
-| Gazebo renders on the CPU (llvmpipe) in WSL2 | Long runs; Phase 2 recordings may be slow | Closed loop runs in lockstep, so slow is acceptable; measure render time per step in Phase 2 |
+| The Gazebo event plugin is new and has one author | It may fail or change; its licence is stated only in `package.xml` | Pinned as a submodule at 2652ef3 with one patch; it works, so the Python fallback was not needed |
+| Gazebo renders on the CPU (llvmpipe) in WSL2 by default | Long runs | Rendering moved to the GPU through Mesa's D3D12 driver: a 10 to 17 s run took 12 to 20 s of wall time (`results/manifest.md`). Lockstep tolerates slower |
 | Simulated events lack real sensor noise | Results will look better than reality | Inject noise in tests; state the limitation |
 | A small pole is only a few pixels wide at alarm range | Detection may come too late at 4 m/s | Speeds and pole sizes are spread so the dev set shows where it fails |

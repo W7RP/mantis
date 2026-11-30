@@ -1,0 +1,17 @@
+command: python3 -m sim.scenario_config sim/scenarios/calib
+commit: 87d8a294882e1e48e6a2cddfce785a55e92f2c6e
+date: 2026-11-30T01:57:22Z
+tools: Python 3.12.3, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+cal_yaw_constant                 CAL  no_action       seeds=1    8.0 s  reach  0.0 m
+cal_yaw_sine                     CAL  no_action       seeds=1    8.0 s  reach  0.0 m
+S1: 0 configs, 0 runs, 0.00 min
+S2: 0 configs, 0 runs, 0.00 min
+S3: 0 configs, 0 runs, 0.00 min
+S4: 0 configs, 0 runs, 0.00 min
+S5: 0 configs, 0 runs, 0.00 min
+S6: 0 configs, 0 runs, 0.00 min
+S7: 0 configs, 0 runs, 0.00 min
+CAL: 2 configs, 2 runs, 0.27 min
+OK 2 configs, 2 runs
+--- exit status 0

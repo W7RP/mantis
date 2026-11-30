@@ -152,3 +152,56 @@ def test_start_jitter_cannot_push_a_near_miss_into_the_unused_band():
 def test_start_jitter_cannot_push_a_collision_out_of_its_class():
     errors = check(scenario(drone={"speed_mps": 2.0, "altitude_m": 1.5, "start_jitter_m": 0.65}))
     assert any("unused band" in e for e in errors)
+
+
+S4_SINE = {
+    "id": "s4_test",
+    "scene": "S4",
+    "seeds": [1],
+    "duration_s": 15.0,
+    "drone": {"speed_mps": 2.0, "altitude_m": 1.5, "start_jitter_m": 0.05},
+    "yaw": {"profile": "sine", "amplitude_rad": 0.35, "freq_hz": 0.25},
+    "sensor": {"noise_rate_hz_per_px": 0.1},
+    "world": {"background": "walls"},
+}
+
+
+def test_rejects_a_sine_yaw_faster_than_the_x3_can_fly():
+    data = copy.deepcopy(S4_SINE)
+    assert check(parse(data, "test")) == []
+    data["yaw"]["freq_hz"] = 0.5
+    errors = check(parse(data, "test"))
+    assert any("yaw acceleration" in e for e in errors)
+
+
+def cal(**changes):
+    data = copy.deepcopy(S4_SINE)
+    data.update(scene="CAL", duration_s=8.0)
+    data["drone"] = {"speed_mps": 0.0, "altitude_m": 1.5, "start_jitter_m": 0.0}
+    data.update(changes)
+    return parse(data, "test")
+
+
+def test_cal_hovers_and_rotates():
+    assert check(cal()) == []
+    assert any("speed must be 0" in e for e in check(cal(drone={"speed_mps": 1.5, "altitude_m": 1.5, "start_jitter_m": 0.0})))
+    assert any("CAL rotates in place" in e for e in check(cal(yaw={"profile": "none"})))
+
+
+def test_cal_may_not_have_an_obstacle():
+    obstacle = {"shape": "pole", "x_m": 14.0, "y_m": 2.0, "diameter_m": 0.3, "texture": "stripes"}
+    assert any("CAL rotates in place" in e for e in check(cal(obstacle=[obstacle])))
+
+
+def test_every_calib_config_is_valid():
+    assert {s.scene for s in load_dir(DEV_DIR.parent / "calib")} == {"CAL"}
+
+
+def test_rejects_a_run_that_ends_near_a_wall():
+    data = copy.deepcopy(S4_SINE)
+    data["drone"]["speed_mps"] = 4.0
+    data["duration_s"] = 12.0
+    assert check(parse(data, "test")) == []
+    data["duration_s"] = 15.0
+    errors = check(parse(data, "test"))
+    assert any("of the walls" in e for e in errors)
