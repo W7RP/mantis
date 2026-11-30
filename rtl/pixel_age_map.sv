@@ -48,7 +48,7 @@ module pixel_age_map
 
   state_e state_q, state_d;
 
-  logic [WORD_W-1:0] mem [2**ADDR_W];
+  logic [WORD_W-1:0] mem [SENSOR_PX * SENSOR_PX];
   logic [WORD_W-1:0] rd_data_q;
   logic              rd_en, wr_en;
   logic [ADDR_W-1:0] rd_addr, wr_addr;
