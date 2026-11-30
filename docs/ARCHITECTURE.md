@@ -23,7 +23,7 @@ Everything in brackets is SystemVerilog. Rotation compensation exists from Phase
 | `control_fsm` | CRUISE, BRAKE, DODGE_LEFT, DODGE_RIGHT; source timeouts |
 | `mantis_top` | wiring, configuration, counters |
 
-The detection algorithm is chosen in Phase 3 from measurements. Do not fix it earlier. Candidates: growth of event rate per region; expansion estimated from a time surface.
+The detection algorithm was chosen in Phase 3 (decision 27): each event estimates time to contact from the gradient of a time surface, and `looming_detect` alarms when enough events in a corridor ahead of the drone see a short one. `region_motion` holds that time surface and the per-tick counts. Decisions are blocked while the gyro reads above a threshold (decision 28) until `ego_comp` works. The bit-exact reference is `model/fixed_model.py`, with its formats in `model/fixed.py`.
 
 ## `mantis_top` ports
 One 100 MHz clock `clk`, synchronous active-high `rst`. Types are in `rtl/common/mantis_pkg.sv`.
@@ -63,7 +63,7 @@ The three inputs are sensor ports with no `ready`. A real camera or gyro cannot 
 
 **Fault** (`fault_t`): `cam_timeout` and `gyro_timeout`. Each is set when its source has been silent for `SRC_TIMEOUT_CYCLES` (999,000 cycles, 9.99 ms), and forces BRAKE. That leaves 1,000 cycles of the 10 ms R9 bound for the path from the timer to `cmd_valid`. The timeout counts clock cycles, not `t_us`, because the heartbeat has no timestamp and the clock is the only time the design owns. A fault clears only on reset.
 
-**Configuration** (`cfg_t`): `ego_comp_en`. Detector thresholds are added in Phase 3 once the algorithm is chosen.
+**Configuration** (`cfg_t`): `ego_comp_en`. The detector thresholds set in Phase 3 (decision 27, `FixedConfig` in `model/fixed_model.py`) are added to `cfg_t` together with `mantis_pkg.sv` at the start of Phase 4.
 
 ## Simulation side
 | Part | Job | Reads ground truth |
@@ -110,4 +110,4 @@ This keeps the hardware's timing honest while allowing the simulation to run slo
 The drone uses Gazebo's multicopter velocity control, not a full flight stack.
 
 ## Resource budget (xc7a35t)
-A 128 x 128 map of 16-bit timestamps is 256 Kibit, about 8 of the 50 36 Kb block RAMs. Review the budget after the Phase 3 algorithm choice.
+Two 128 x 128 maps of 16-bit timestamps plus a valid bit, one in `noise_filter` and one in `region_motion`: 2 x 16,384 words of 17 bits, 16 of the 50 36 Kb block RAMs (results/phase-3/cost.txt). Each map needs a sweeper that clears an entry once its age reaches 2^15 map units (about 1.05 s), so its 16-bit timestamp never aliases (decision 29). Two multipliers per event for the time to contact.
