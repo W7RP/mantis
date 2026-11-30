@@ -83,6 +83,36 @@ def main() -> int:
     s = load(CONFIG)
     world = WORK / "world.sdf"
     world.write_text(build_world(s, s.seeds[0], write_textures(REPO_ROOT / "build" / "textures")))
+    print("each case runs in a fresh Gazebo after a 3 s hover; the control loop runs on wall time, so repeats vary a little")
+    print("steady yaw rate (second half of each test)")
+    for rate in STEADY_RATES_RPS:
+        log = _case(world, lambda t, yaw, y0, r=rate: r)
+        late = log[len(log) // 2 :]
+        mean = sum(x["wz"] for x in late) / len(late)
+        print(f"  command {rate:4.2f} rad/s: achieved {mean:5.2f} rad/s, z {_z_range(log)}")
+    print(f"yaw sines, feed-forward plus heading gain {YAW_GAIN_PER_S}/s (swing after the first 2 s)")
+    for amp, freq in SINES:
+        w = 2 * math.pi * freq
+
+        def rate_of(t: float, yaw: float, y0: float, a: float = amp, w: float = w) -> float:
+            return a * w * math.cos(w * t) + YAW_GAIN_PER_S * _wrap(y0 + a * math.sin(w * t) - yaw)
+
+        log = _case(world, rate_of)
+        late = [_wrap(x["yaw"] - log[0]["yaw"]) for x in log if x["t"] > 2.0]
+        swing = (max(late) - min(late)) / 2
+        print(
+            f"  {amp:.2f} rad at {freq:.2f} Hz (needs {amp * w:.2f} rad/s, {amp * w * w:.2f} rad/s^2): "
+            f"swing {swing:.2f} rad ({100 * swing / amp:.0f} %), z {_z_range(log)}"
+        )
+    return 0
+
+
+def _z_range(log: list[dict[str, float]]) -> str:
+    return f"{min(x['z'] for x in log):.2f} to {max(x['z'] for x in log):.2f} m"
+
+
+def _case(world: Path, yaw_rate_of) -> list[dict[str, float]]:
+    """Hover in a fresh simulation, then fly yaw_rate_of(t, yaw, start_yaw) for TEST_S."""
     gz = subprocess.Popen(
         ["gz", "sim", "-s", "-r", "--headless-rendering", "-v", "1", str(world)],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True,
@@ -90,34 +120,11 @@ def main() -> int:
     try:
         probe = Probe()
         probe.fly(lambda t, yaw: 0.0, REST_S)
-        print("steady yaw rate (second half of each test)")
-        for rate in STEADY_RATES_RPS:
-            log = probe.fly(lambda t, yaw, r=rate: r, TEST_S)
-            late = log[len(log) // 2 :]
-            mean = sum(x["wz"] for x in late) / len(late)
-            print(f"  command {rate:4.2f} rad/s: achieved {mean:5.2f} rad/s, z {min(x['z'] for x in log):.2f} to {max(x['z'] for x in log):.2f} m")
-            probe.fly(lambda t, yaw: 0.0, REST_S)
-        print(f"yaw sines, feed-forward plus heading gain {YAW_GAIN_PER_S}/s (after the first 2 s)")
-        for amp, freq in SINES:
-            w = 2 * math.pi * freq
-            yaw0 = probe.state()["yaw"]
-
-            def rate_of(t: float, yaw: float, a: float = amp, w: float = w, y0: float = yaw0) -> float:
-                return a * w * math.cos(w * t) + YAW_GAIN_PER_S * _wrap(y0 + a * math.sin(w * t) - yaw)
-
-            log = probe.fly(rate_of, TEST_S)
-            late = [_wrap(x["yaw"] - yaw0) for x in log if x["t"] > 2.0]
-            swing = (max(late) - min(late)) / 2
-            print(
-                f"  {amp:.2f} rad at {freq:.2f} Hz (needs {amp * w:.2f} rad/s, {amp * w * w:.2f} rad/s^2): "
-                f"swing {swing:.2f} rad, z {min(x['z'] for x in log):.2f} to {max(x['z'] for x in log):.2f} m"
-            )
-            probe.fly(lambda t, yaw: 0.0, REST_S)
+        y0 = probe.state()["yaw"]
+        return probe.fly(lambda t, yaw: yaw_rate_of(t, yaw, y0), TEST_S)
     finally:
         os.killpg(gz.pid, signal.SIGINT)
         gz.wait()
-    return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
