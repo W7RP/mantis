@@ -71,7 +71,7 @@ R9 note: a still camera produces no events, so silence on the event stream alone
 | Item | Set in |
 |---|---|
 | R1 braking distance d_brake(v) for each scenario speed | Phase 5 |
-| Detector configuration fields and thresholds | Phase 3 |
+| Packing of the detector thresholds into `cfg_t` (values set by decision 27) | Phase 4 |
 | Dodge speeds, if the Phase 1 values fail | Phase 7 |
 
 ## Known risks

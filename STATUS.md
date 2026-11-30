@@ -1,13 +1,13 @@
 # Status
 
-**Current phase:** 2 (gate ready for review)
+**Current phase:** 3 (gate ready for review)
 
 | Phase | Name | State | Gate approved |
 |---|---|---|---|
 | 0 | Setup | merged, tagged `phase-0` | |
 | 1 | Specify | merged, tagged `phase-1` | |
-| 2 | Get events | gate ready for review | |
-| 3 | Python model | not started | |
+| 2 | Get events | merged, tagged `phase-2` | |
+| 3 | Python model | gate ready for review | |
 | 4 | RTL core | not started | |
 | 5 | Brake in closed loop | not started | |
 | 6 | Rotation compensation | not started | |
@@ -31,6 +31,8 @@ From `results/phase-0/check_pc.txt` (2026-11-29).
 
 ## Log
 (date, what changed, evidence, open problems)
+
+2026-11-30 | 3 | Python model in `model/`: baseline, rate-growth and time-surface TTC detectors, fixed-point model of the TTC detector, sweep, comparison and cost scripts; TTC chosen (decisions 27 to 30) | results/phase-3/gate.md | S5 missed by every detector until Phase 6 lifts the rotation gate; one seed per config, 2.5 min of non-collision flight; lead times use an assumed braking distance; maps need a sweeper in Phase 4
 
 2026-11-29 | 2 | event plugin pinned and patched; recorder, replay loader, viewer and checks; 24 recordings; yaw sines slowed and walls moved to 60 m; R3 set | results/phase-2/gate.md | event batches lost only after contact, in bursts up to 18 ms (longer than the camera timeout); rates from one seed per config
 2026-11-29 | 1 | targets set for R1, R2, R5, R7, R8, R9; scene defined; top-level interfaces fixed; 45 scenario configs with a checker | results/phase-1/gate.md | R1 braking distance and R3 rate wait for Phases 5 and 2; X3 size and gyro signs unchecked until Phase 2

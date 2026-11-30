@@ -1,0 +1,53 @@
+import numpy as np
+
+from model.fixed import map_age, map_time
+from model.fixed_model import FixedConfig
+from model.fixed_model import run as run_fixed
+from model.float_model import Roi, TtcParams, features, ttc_surface
+from model.tests.synthetic import QUIET, looming_square, make_inputs
+
+
+def test_map_age_wraps_with_the_16_bit_map():
+    assert map_age(map_time(2**32 - 32), map_time(2**32 - 64)) == 1
+    assert map_age(map_time(31), map_time(2**32 - 32)) == 1
+    assert map_age(map_time(2**21), map_time(0)) == 0
+
+
+def test_fixed_model_is_unchanged_across_the_32_bit_wrap():
+    t, x, y = looming_square(tau_s=1.0)
+    c = FixedConfig.from_float(QUIET, TtcParams(Roi(8, 128), 250_000, 0.1, 1.5, 10, 10))
+    plain, plain_trace = run_fixed(make_inputs(t, x, y, t0_us=0), c)
+    # Starting 0.3 s before the wrap puts it in the middle of the approach.
+    wrapped, wrapped_trace = run_fixed(make_inputs(t, x, y, t0_us=2**32 - 300_000), c)
+    assert plain.alarm.any()
+    np.testing.assert_array_equal(plain.alarm, wrapped.alarm)
+    np.testing.assert_array_equal(plain_trace.tau, wrapped_trace.tau)
+
+
+def test_fixed_filter_ignores_unwritten_and_aliased_map_entries():
+    c = FixedConfig.from_float(QUIET, TtcParams(Roi(8, 128), 250_000, 0.1, 1.5, 10, 10))
+    # Event 0 has no written neighbour; event 2 comes exactly one 16-bit map period after
+    # event 1 at the next pixel, so a map without valid bits would see age 0.
+    t = [100, 1000, 1000 + 2**21]
+    _, trace = run_fixed(make_inputs(t, [5, 40, 41], [5, 40, 40]), c)
+    assert not trace.keep.any()
+
+
+def test_fixed_model_follows_the_float_model_on_a_clean_approach():
+    p = TtcParams(Roi(8, 128), 250_000, 0.1, 1.5, 10, 10)
+    t, x, y = looming_square(tau_s=1.0)
+    inp = make_inputs(t, x, y)
+    float_alarm = ttc_surface(features(inp, QUIET), p).alarm
+    fixed_alarm = run_fixed(inp, FixedConfig.from_float(QUIET, p))[0].alarm
+    first = lambda a: int(np.flatnonzero(a)[0])  # noqa: E731
+    assert abs(first(float_alarm) - first(fixed_alarm)) <= 2
+
+
+def test_fixed_filter_treats_a_swept_entry_as_invalid():
+    from model.fixed import MAP_UNIT_US, STALE_UNITS
+
+    c = FixedConfig.from_float(QUIET, TtcParams(Roi(8, 128), 250_000, 0.1, 1.5, 10, 10))
+    # The neighbour is 1.5 x STALE_UNITS old: still unambiguous in 16 bits, but swept.
+    late = 1000 + int(1.5 * STALE_UNITS) * MAP_UNIT_US
+    _, trace = run_fixed(make_inputs([1000, late, late + 100], [40, 41, 42], [40, 40, 40]), c)
+    assert list(trace.keep) == [False, False, True]

@@ -13,7 +13,7 @@ mkdir -p "$(dirname "$out")"
   echo "command: $*"
   echo "commit: $(git rev-parse HEAD)$(git diff --quiet HEAD -- . ':!results' || echo ' (uncommitted changes)')"
   echo "date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  echo "tools: Python $(python3 -c 'import platform; print(platform.python_version())'), gz-sim $(gz sim --versions 2>/dev/null || echo n/a), ROS 2 ${ROS_DISTRO:-n/a}, renderer ${GALLIUM_DRIVER:-llvmpipe}"
+  echo "tools: Python $(python3 -c 'import platform; print(platform.python_version())'), NumPy $(python3 -c 'import numpy; print(numpy.__version__)' 2>/dev/null || echo n/a), gz-sim $(gz sim --versions 2>/dev/null || echo n/a), ROS 2 ${ROS_DISTRO:-n/a}, renderer ${GALLIUM_DRIVER:-llvmpipe}"
   echo "---"
 } > "$out"
 
