@@ -87,6 +87,11 @@ def command(s: Scenario, state: State, start_xy: tuple[float, float], run_t_s: f
     )
 
 
+def brake_command(state: State) -> Command:
+    """BRAKE setpoint (docs/ARCHITECTURE.md): zero horizontal velocity and yaw rate, altitude held."""
+    return Command(0.0, 0.0, ALTITUDE_GAIN_PER_S * (ALTITUDE_M - state.z_m), 0.0)
+
+
 @dataclass(frozen=True)
 class FlightTimes:
     run_start_ns: int

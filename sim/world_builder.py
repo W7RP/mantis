@@ -32,6 +32,13 @@ CAMERA_X_OFFSET_M = 0.15
 IMU_RATE_HZ = 1000
 TRUTH_RATE_HZ = 1000
 
+CHASE_TOPIC = "/mantis/demo/chase"
+# Behind and above base_link, pitched 0.25 rad down (x y z roll pitch yaw).
+CHASE_POSE = "-3.0 0 1.0 0 0.25 0"
+CHASE_HFOV_RAD = 1.2
+CHASE_SIZE_PX = (640, 360)
+CHASE_RATE_HZ = 25
+
 # Event model: plugin default thresholds, threshold spread from v2e's default,
 # and no refractory period so the measured rates are an upper bound.
 EVENT_THRESHOLD = 0.15
@@ -242,7 +249,26 @@ def _rotor_plugins() -> str:
     )
 
 
-def _drone(x: float, y: float, seed: int) -> str:
+def _chase_camera() -> str:
+    # Demo video only: a camera behind and above the drone, tilted down so the
+    # drone and the obstacle ahead are both in view. Nothing reads it but the
+    # video script.
+    return f"""
+        <sensor name="chase_camera" type="camera">
+          <pose>{CHASE_POSE}</pose>
+          <camera>
+            <horizontal_fov>{CHASE_HFOV_RAD}</horizontal_fov>
+            <image><width>{CHASE_SIZE_PX[0]}</width><height>{CHASE_SIZE_PX[1]}</height><format>R8G8B8</format></image>
+            <clip><near>0.1</near><far>100</far></clip>
+          </camera>
+          <always_on>true</always_on>
+          <update_rate>{CHASE_RATE_HZ}</update_rate>
+          <topic>{CHASE_TOPIC}</topic>
+        </sensor>"""
+
+
+def _drone(x: float, y: float, seed: int, chase_camera: bool = False) -> str:
+    chase = _chase_camera() if chase_camera else ""
     return f"""
     <model name="{MODEL_NAME}">
       <pose>{x:.4f} {y:.4f} {ALTITUDE_M} 0 0 0</pose>
@@ -284,7 +310,7 @@ def _drone(x: float, y: float, seed: int) -> str:
           <always_on>true</always_on>
           <update_rate>{IMU_RATE_HZ}</update_rate>
           <topic>{IMU_TOPIC}</topic>
-        </sensor>
+        </sensor>{chase}
       </link>
       <joint name="mantis_sensors_joint" type="fixed">
         <parent>X3/base_link</parent>
@@ -300,8 +326,8 @@ def _drone(x: float, y: float, seed: int) -> str:
     </model>"""
 
 
-def build_world(s: Scenario, seed: int, textures: Textures) -> str:
-    """The SDF text of the world for one run of a scenario."""
+def build_world(s: Scenario, seed: int, textures: Textures, chase_camera: bool = False) -> str:
+    """The SDF text of the world for one run of a scenario; chase_camera adds the demo view."""
     x, y = start_position(s, seed)
     obstacles = "".join(_obstacle(i, o, textures) for i, o in enumerate(s.obstacles))
     clutter = _clutter(textures) if s.background == "cluttered" else ""
@@ -340,7 +366,7 @@ def build_world(s: Scenario, seed: int, textures: Textures) -> str:
           <geometry>{ground}</geometry>{_material(textures.ground)}
         </visual>
       </link>
-    </model>{_walls(textures)}{obstacles}{clutter}{_drone(x, y, seed)}
+    </model>{_walls(textures)}{obstacles}{clutter}{_drone(x, y, seed, chase_camera)}
   </world>
 </sdf>
 """
