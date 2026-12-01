@@ -1,6 +1,6 @@
 # Status
 
-**Current phase:** 4 (gate ready for review)
+**Current phase:** 4 (gate approved, merged)
 
 | Phase | Name | State | Gate approved |
 |---|---|---|---|
@@ -8,7 +8,7 @@
 | 1 | Specify | merged, tagged `phase-1` | |
 | 2 | Get events | merged, tagged `phase-2` | |
 | 3 | Python model | merged, tagged `phase-3` | |
-| 4 | RTL core | gate ready for review | |
+| 4 | RTL core | merged, tagged `phase-4` | 2026-12-01 |
 | 5 | Brake in closed loop | not started | |
 | 6 | Rotation compensation | not started | |
 | 7 | Dodge | not started | |
@@ -31,6 +31,8 @@ From `results/phase-0/check_pc.txt` (2026-11-29).
 
 ## Log
 (date, what changed, evidence, open problems)
+
+2026-12-01 | 4 | gate approved by Jonathan, including decisions 34 and 35; merged to main and tagged `phase-4` | results/phase-4/gate.md | as in the entry below
 
 2026-11-30 | 4 | RTL from the camera port to the per-tick decision (`event_fifo`, `tick_sync`, `pixel_age_map` with the sweeper, `noise_filter`, `ego_comp` pass-through, `region_motion`, `looming_detect`, `mantis_top`), each with cocotb tests; sweeper and tick rule added to the model first (decisions 31 to 37). Bit-exact with the fixed model on all 22 dev recordings (89.1 million words, 0 mismatches). R3, R4, R5 (to `dec_valid`) pass. Vivado, xc7a35t out of context at 100 MHz: WNS 0.473 ns, TNS 0, 1,593 LUTs, 1,552 FFs, 18 BRAM tiles, 2 DSPs | results/phase-4/gate.md | control FSM, command path and source timeouts are Phase 5; R5 latency grows about 11 cycles per queued event, so a burst of more than about 180 events right before a heartbeat would break 2,000 cycles; gyro and camera clocks are assumed in step (decision 37); Vivado run is out of context
 
