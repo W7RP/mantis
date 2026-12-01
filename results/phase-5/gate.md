@@ -1,6 +1,6 @@
 # Phase 5 gate
 
-Branch `phase-5-brake`. Ready for review; not approved. Only dev configs were flown; the runner and `scripts/closed_loop_all.sh` refuse `held-out/`.
+Branch `phase-5-brake`. Pushed for review; not approved. R1 is an open issue (below). Only dev configs were flown; the runner and `scripts/closed_loop_all.sh` refuse `held-out/`.
 
 Plan: [plan.md](plan.md). Independent review and what was done with each finding: [review.md](review.md).
 
@@ -33,6 +33,22 @@ The three S1 misses of the primary set:
 No RTL run touched an obstacle. Pooling both RTL sets gives 36/40 (90%). R1 is judged on the primary set, chosen as the scored set before it was flown; it does not pass on dev. Thresholds were not touched (no tuning in this phase).
 
 R2 (<= 0.5 false actions per minute over >= 6 min of S3 and S4) is not judged here: S3 alone gives 2.33 min of cruising, and S4 is a Phase 6 measurement (VERIFICATION.md). R9 also passes its unit tests (below).
+
+## Open issue: R1 not met on dev
+
+Pushed as it stands on Jonathan's instruction (2026-12-01); the gate stays pending until this is resolved.
+
+- S1 with the RTL detector: 17/20 (85%) against the 95% target. No RTL run collided.
+- Two misses are early alarms: s1_pole30_v20_1102 and _1105 alarmed 4.49 s and 3.49 s before impact, outside the 3 s window of decision 30. The drone stopped about 7 m and 5 m short.
+- One miss is a narrow shortfall: s1_pole40_v40_1123 at 3.68 m/s had 1.26 s of lead against 1.28 s required, and still stopped 1.03 m clear.
+
+Next step, deferred to the next session:
+1. Replay the two early-alarm runs and find what triggered the alarm: the pole, or something else (noise, background).
+2. If it was the pole, propose a change to the decision 30 window for Jonathan's approval. Nothing is changed until he approves.
+3. If it was not the pole, treat them as false triggers and fix them in the detector.
+4. The 1.26 s case at 3.68 m/s is a genuine shortfall either way.
+
+No criterion or scenario has been changed.
 
 ## R1 braking distance (set before any S1 run was scored)
 

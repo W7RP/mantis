@@ -1,6 +1,6 @@
 # Status
 
-**Current phase:** 5 (gate ready for review, branch `phase-5-brake`)
+**Current phase:** 5 (gate pending, R1 open, branch `phase-5-brake`)
 
 | Phase | Name | State | Gate approved |
 |---|---|---|---|
@@ -9,7 +9,7 @@
 | 2 | Get events | merged, tagged `phase-2` | |
 | 3 | Python model | merged, tagged `phase-3` | |
 | 4 | RTL core | merged, tagged `phase-4` | 2026-12-01 |
-| 5 | Brake in closed loop | gate ready for review | |
+| 5 | Brake in closed loop | gate pending, R1 open | |
 | 6 | Rotation compensation | not started | |
 | 7 | Dodge | not started | |
 | 8 | Prove and publish | not started | |
@@ -32,6 +32,8 @@ From `results/phase-0/check_pc.txt` (2026-11-29).
 
 ## Log
 (date, what changed, evidence, open problems)
+
+2026-12-01 | 5 | gate pending, R1 open: pushed for review with R1 not met on dev (S1 RTL 17/20, 85% against 95%; 0 collisions). Two misses are early alarms (4.49 s and 3.49 s lead, outside decision 30's 3 s window; stopped about 7 m and 5 m short), one is a narrow shortfall (1.26 s against 1.28 s at 3.68 m/s, stopped 1.03 m clear). No criterion or scenario changed | results/phase-5/gate.md (Open issue: R1 not met on dev) | next session: replay the two early-alarm runs; if the pole triggered them, propose a decision 30 window change for approval, otherwise fix the false triggers in the detector; the 1.26 s case is a shortfall either way
 
 2026-12-01 | 5 | `control_fsm` (start-up brake, alarm latches BRAKE until reset, source timeouts) wired into `mantis_top` with `cmd_*` and `fault` (decision 38); C++ ROS 2 bridge around the verilated `mantis_top`; lockstep runner; braking measured and R1's d_brake(v) set (0.79 m at 1.38 m/s to 3.62 m at 3.68 m/s, margin 0.3 s, decision 39); scoring; baseline in the bridge; demo video. Closed loop, every dev seed with a 4 s hold: S1 17/20 hits (85%, R1 needs 95%), 0/20 collisions, 20/20 stayed stopped after events faded; S3 0 false actions in 2.33 min of cruising; S7 10/10 BRAKE within 999,002 cycles. Baseline: S1 0/20, 20 collisions. All tests pass; R5 to `cmd_valid` max 13 cycles | results/phase-5/gate.md | R1 not met on dev (two alarms earlier than 3 s, one 0.02 s short); the brake latch has no exit until Phase 7; heartbeat in simulation comes from the step clock (decision 40); setpoint timing can slip under load; no Vivado run this phase
 
