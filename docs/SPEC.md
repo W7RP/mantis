@@ -43,7 +43,7 @@ All values in SI units. World frame is ENU: the drone starts at the origin facin
 | Obstacle textures | high-contrast vertical stripes; low-contrast stripes for S6 |
 | Background | textured ground; textured walls 60 m from the origin; a cluttered variant for S6 |
 
-One pixel covers about 8.2 mrad, so a 0.3 m pole is about 7 pixels wide at 5 m. At 4 m/s with a 2 m/s² limit the drone needs 4 m to stop, so with the R1 margin it must alarm about 5.2 m out.
+One pixel covers about 8.2 mrad, so a 0.3 m pole is about 7 pixels wide at 5 m. Under the velocity controller the X3 cruises about 8 % below its setpoint, so a 4.0 m/s config flies at 3.68 m/s; it then needs 3.62 m to stop (measured, table below), so with the R1 margin it must alarm about 4.7 m out.
 
 **Collision course:** the drone's straight path at its current velocity passes within 0.5 m of an obstacle's surface. The 0.5 m covers the X3's footprint, 0.356 m about `base_link` at any heading (results/phase-2/x3_size.txt).
 **Near miss:** that clearance is between 0.9 and 1.5 m. No scenario places an obstacle between 0.5 and 0.9 m, so every run is clearly one or the other.
@@ -53,7 +53,7 @@ Each target is fixed before the test that judges it. The two that need a measure
 
 | ID | Requirement | Target |
 |---|---|---|
-| R1 | Raise an alarm early enough to stop before impact | lead time >= d_brake(v) / v + 0.3 s in at least 95% of S1 runs (at least 20 runs); d_brake(v) is the braking distance at speed v, measured in Phase 5 |
+| R1 | Raise an alarm early enough to stop before impact | lead time >= d_brake(v) / v + 0.3 s in at least 95% of S1 runs (at least 20 runs); d_brake(v) is the braking distance at speed v, measured in Phase 5 (table below, decision 39) |
 | R2 | Few false alarms with no collision course | at most 0.5 actions per minute of non-collision flight, over at least 6 minutes of S3 and S4 runs |
 | R3 | Handle the measured event rate | zero drops while replaying the busiest Phase 2 dev recording: 2.7 million events per second at its p99 (s5_sine_box_v20, peak 3.7 million) |
 | R4 | Count and expose any dropped event | always: the drop counter equals offered minus accepted events, until it saturates |
@@ -63,6 +63,17 @@ Each target is fixed before the test that judges it. The two that need a measure
 | R8 | Dodge without collision | no contact in at least 90% of held-out S2 runs, at least 20 runs with 10 per side |
 | R9 | Fail safe if gyro or camera data stops | command BRAKE within 10 ms (1,000,000 cycles) of the last camera heartbeat or gyro sample |
 
+**d_brake(v)** (results/phase-5/braking.txt, decision 39): distance the X3 travels after the BRAKE setpoint, from steady cruise, worst of 3 runs per speed. v is the measured speed; between rows it is interpolated linearly, outside them scaled from the nearest row (`sim/braking.py`).
+
+| Config speed (m/s) | Flown speed v (m/s) | d_brake (m) | Braking time (s) | Required lead d_brake/v + 0.3 (s) |
+|---|---|---|---|---|
+| 1.5 | 1.38 | 0.79 | 1.53 | 0.87 |
+| 2.0 | 1.84 | 1.21 | 1.69 | 0.96 |
+| 2.5 | 2.30 | 1.71 | 1.84 | 1.04 |
+| 3.0 | 2.76 | 2.27 | 2.01 | 1.12 |
+| 3.5 | 3.22 | 2.91 | 2.20 | 1.20 |
+| 4.0 | 3.68 | 3.62 | 2.39 | 1.28 |
+
 R1 uses braking distance over speed, not braking time. With constant deceleration a drone needs only half its braking time as warning, so "lead time >= braking time" would ask for twice the warning the physics needs.
 
 R9 note: a still camera produces no events, so silence on the event stream alone is not a fault. Use a heartbeat from the source.
@@ -70,7 +81,6 @@ R9 note: a still camera produces no events, so silence on the event stream alone
 ## Still open
 | Item | Set in |
 |---|---|
-| R1 braking distance d_brake(v) for each scenario speed | Phase 5 |
 | Dodge speeds, if the Phase 1 values fail | Phase 7 |
 
 ## Known risks
