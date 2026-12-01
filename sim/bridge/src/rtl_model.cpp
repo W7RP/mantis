@@ -1,5 +1,6 @@
 #include "rtl_model.hpp"
 
+#include <algorithm>
 #include <array>
 #include <stdexcept>
 #include <utility>
@@ -77,6 +78,16 @@ void put_gyro(Vmantis_top& top, const Input& in) {
 
 }  // namespace
 
+int64_t CommandChange::latency() const {
+  int64_t from = heartbeat_cycle;
+  if (gyro_timeout && cam_timeout) {
+    from = std::min(heartbeat_cycle, gyro_cycle);
+  } else if (gyro_timeout) {
+    from = gyro_cycle;
+  }
+  return cycle - from;
+}
+
 RtlModel::RtlModel() : top_(std::make_unique<Vmantis_top>()) {}
 
 RtlModel::~RtlModel() { top_->final(); }
@@ -134,9 +145,9 @@ void RtlModel::tick(const Release* r) {
     last_decision_ = d;
   }
   if (top_->cmd_valid) {
-    changes_.push_back(CommandChange{next_cycle_, static_cast<uint8_t>((top_->cmd_data >> 32) & 0x7u),
+    changes_.push_back(CommandChange{next_cycle_ + 1, static_cast<uint8_t>((top_->cmd_data >> 32) & 0x7u),
                                      static_cast<uint32_t>(top_->cmd_data & 0xFFFF'FFFFu), last_hb_cycle_,
-                                     last_gyro_cycle_});
+                                     last_gyro_cycle_, (top_->fault & 0x2u) != 0, (top_->fault & 0x1u) != 0});
   }
   top_->clk = 0;
   top_->eval();

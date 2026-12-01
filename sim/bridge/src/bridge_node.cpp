@@ -261,10 +261,7 @@ class BridgeNode : public rclcpp::Node {
     for (const CommandChange& ch : changes) {
       res.cmd_changed = true;
       res.cmd_t_us = ch.t_us;
-      if (ch.action == kBrake) {
-        const int64_t from = (res.gyro_timeout && !res.cam_timeout) ? ch.gyro_cycle : ch.heartbeat_cycle;
-        res.cmd_latency_cycles = ch.cycle - from;
-      }
+      if (ch.action == kBrake) res.cmd_latency_cycles = ch.latency();
     }
     res.decision_seen = d.has_value();
     if (d) {

@@ -56,7 +56,8 @@ install(TARGETS bridge_node DESTINATION lib/${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
-  ament_add_gtest(test_bridge_core test/test_sensor_model.cpp test/test_release_schedule.cpp)
+  ament_add_gtest(test_bridge_core test/test_sensor_model.cpp test/test_release_schedule.cpp
+    test/test_rtl_model.cpp)
   target_compile_options(test_bridge_core PRIVATE ${WARNINGS})
   target_link_libraries(test_bridge_core mantis_bridge_core mantis_rtl)
 endif()

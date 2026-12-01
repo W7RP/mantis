@@ -46,12 +46,22 @@ struct Counters {
 };
 
 struct CommandChange {
+  // First cycle in which cmd_valid is high, counted as the testbench does
+  // (tb/mantis_top/mantis_top_tb.sv): one after the edge that registered it.
   int64_t cycle;
   uint8_t action;
   uint32_t t_us;
   // Cycles of the newest heartbeat and gyro sample at the change (-1: none yet).
   int64_t heartbeat_cycle;
   int64_t gyro_cycle;
+  // Faults set at the change, so a timeout is timed from the source that expired.
+  bool cam_timeout;
+  bool gyro_timeout;
+
+  // Cycles from the sample the change answers to cmd_valid: the newest
+  // heartbeat for an alarm, else the last sample of the source that timed
+  // out (the earlier one if both did).
+  int64_t latency() const;
 };
 
 enum Action : uint8_t { kCruise = 0, kBrake = 1 };
