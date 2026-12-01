@@ -16,6 +16,12 @@ if [[ -f "$_mantis_plugin/setup.bash" ]]; then
 else
   echo "event plugin not built; run scripts/build_event_plugin.sh" >&2
 fi
+if [[ -f "$_mantis_root/build/bridge/install/setup.bash" ]]; then
+  # shellcheck disable=SC1091
+  source "$_mantis_root/build/bridge/install/setup.bash"
+else
+  echo "bridge not built; run scripts/build_bridge.sh (closed-loop runs only)" >&2
+fi
 [[ $_mantis_nounset == 1 ]] && set -u
 
 export GZ_SIM_SYSTEM_PLUGIN_PATH="$_mantis_plugin/event_camera_plugin/lib${GZ_SIM_SYSTEM_PLUGIN_PATH:+:$GZ_SIM_SYSTEM_PLUGIN_PATH}"
