@@ -210,6 +210,7 @@ def fly(config: Path, seed: int, detector: str, out_root: Path, capture: bool) -
         "cfg": asdict(rtl_config()),
         "baseline": asdict(BASELINE),
         "wall_s": round(wall_s, 1),
+        "step_retries": plant.retries,
         "repo_commit": _git("rev-parse", "HEAD"),
         "repo_dirty": bool(_git("status", "--porcelain", "--untracked-files=no")),
         "plugin_commit": _git("rev-parse", "HEAD", cwd=PLUGIN_DIR),

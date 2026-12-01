@@ -38,6 +38,8 @@ STEP_NS = 2_000_000  # one camera frame at 500 Hz
 STARTUP_TIMEOUT_S = 60.0
 ODOM_TIMEOUT_S = 10.0
 SERVICE_TIMEOUT_MS = 30_000
+STEP_ATTEMPTS = 3
+RETRY_CHECK_S = 1.0
 
 
 _plants_started = 0
@@ -109,6 +111,7 @@ class Plant:
             self._node.subscribe(Image, CAMERA_TOPIC, lambda m: self._on_image(m, self.camera))
             self._node.subscribe(Image, CHASE_TOPIC, lambda m: self._on_image(m, self.chase))
         self.t_ns = 0
+        self.retries = 0
 
     def _on_odometry(self, msg) -> None:
         t_ns = msg.header.stamp.sec * NS_PER_S + msg.header.stamp.nsec
@@ -162,7 +165,20 @@ class Plant:
     def step(self) -> State:
         """Advance exactly one camera period and return the odometry at the new time."""
         target = self.t_ns + STEP_NS
-        if not self._control(multi_step=round(STEP_NS / (PHYSICS_STEP_S * NS_PER_S))):
+        steps = round(STEP_NS / (PHYSICS_STEP_S * NS_PER_S))
+        for _ in range(STEP_ATTEMPTS):
+            if self._control(multi_step=steps):
+                break
+            # gz-transport occasionally fails a request (about once in 10,000
+            # steps here). If Gazebo stepped anyway, odometry shows it; only a
+            # step that did not happen is asked for again, so none is doubled.
+            with self._cv:
+                if self._cv.wait_for(lambda: self._state is not None and self._state.t_ns >= target,
+                                     RETRY_CHECK_S):
+                    self.retries += 1
+                    break
+            self.retries += 1
+        else:
             raise RuntimeError(f"Gazebo refused the step to {target} ns; gazebo.log ends:\n{self._log_tail()}")
         with self._cv:
             if not self._cv.wait_for(lambda: self._state is not None and self._state.t_ns >= target, ODOM_TIMEOUT_S):
