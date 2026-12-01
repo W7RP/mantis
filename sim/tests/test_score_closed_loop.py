@@ -23,16 +23,20 @@ START_NS = 2_000_000_000
 
 
 def write_run(tmp: Path, config: str, x: np.ndarray, action: np.ndarray, fault_at: int | None = None,
-              cam_stop_s: float | None = None, scenario_s: float | None = None) -> Path:
+              cam_stop_s: float | None = None, scenario_s: float | None = None,
+              events: np.ndarray | None = None, alarm: np.ndarray | None = None) -> Path:
     n = x.size
     t_ns = START_NS + (np.arange(n) + 1) * 2_000_000
     cam = np.zeros(n, bool)
     if fault_at is not None:
         cam[fault_at:] = True
     zeros = np.zeros(n, np.int64)
+    # Events while moving, none once braked; alarms never set unless a test does.
+    events = np.where(action == 0, 100, 0) if events is None else events
     np.savez(tmp / "run.npz", t_ns=t_ns, x_m=x, y_m=np.zeros(n), z_m=np.full(n, 1.5), yaw_rad=np.zeros(n),
              action=action, cam_timeout=cam, gyro_timeout=np.zeros(n, bool), cmd_latency_cycles=np.full(n, -1),
-             plugin_events=zeros, batch_lost=np.zeros(n, bool), dropped=zeros)
+             plugin_events=events, alarm=np.zeros(n, bool) if alarm is None else alarm,
+             gyro_samples=np.full(n, 2), batch_lost=np.zeros(n, bool), dropped=zeros)
     end = int(t_ns[-1])
     meta = {"config": config, "detector": "rtl", "run_start_ns": START_NS, "run_end_ns": end,
             "scenario_end_ns": START_NS + round((scenario_s or n * STEP_S) * 1e9),
@@ -68,7 +72,8 @@ def test_lead_time_hit_and_stay_stopped(tmp_path):
     assert r.lead_s == pytest.approx((contact_x - x[2500]) / 2.0, abs=0.01)
     assert r.required_s == pytest.approx(required_lead_s(2.0))
     assert r.hit and r.false_actions == 0 and not r.collision
-    assert r.stayed_stopped and r.moved_after_stop_m < 0.01
+    assert r.faded and r.stayed_stopped and r.moved_after_stop_m < 0.01
+    assert r.stop_clearance_m == pytest.approx(r.stop_distance_m - X3_FOOTPRINT_RADIUS_M)
 
 
 def test_alarm_more_than_three_seconds_out_is_an_early_false_action(tmp_path):
@@ -99,7 +104,24 @@ def test_false_actions_on_a_near_miss_and_only_inside_the_scenario(tmp_path):
     action[3500:] = 1       # one in the hold after the scenario's 6 s: not judged
     r = score(write_run(tmp_path, S3, x, action, scenario_s=6.0))
     assert r.false_actions == 1
-    assert r.scored_min == pytest.approx(6.0 / 60)
+    # Only cruising counts as flight that could make a false action: 6 s less the 1 s braked.
+    assert r.scored_min == pytest.approx(5.0 / 60)
+
+
+def test_stop_held_by_a_persisting_alarm_does_not_count_as_faded(tmp_path):
+    x, action = cruise_then_stop(2.0, brake_step=2500, n=5000, stop_after=800)
+    alarm = action.astype(bool)
+    r = score(write_run(tmp_path, S1, x, action, alarm=alarm))
+    assert r.faded is False and r.stayed_stopped is False
+    events = np.full(5000, 100)
+    r = score(write_run(tmp_path, S1, x, action, events=events))
+    assert r.faded is False and r.stayed_stopped is False
+
+
+def test_brake_before_speed_is_known_is_unscored_not_a_crash(tmp_path):
+    x, action = cruise_then_stop(2.0, brake_step=3, n=3000, stop_after=800)
+    r = score(write_run(tmp_path, S1, x, action))
+    assert r.hit is False and r.lead_s is None
 
 
 def test_fault_brake_is_not_a_false_action(tmp_path):
