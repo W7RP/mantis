@@ -119,14 +119,17 @@ def score(run_dir: Path) -> RunScore:
     speed[n:] = np.hypot(x[n:] - x[:-n], y[n:] - y[:-n]) / (t[n:] - t[:-n])
     fault_flag = r["cam_timeout"].astype(bool) | r["gyro_timeout"].astype(bool)
 
-    onsets = np.flatnonzero((act == ACT_BRAKE) & (np.r_[ACT_BRAKE, act[:-1]] == ACT_CRUISE))
+    # A hold after the scenario (sim.closed_loop --hold-s) only counts for
+    # contact and for staying stopped; alarms are judged in the scenario.
+    scenario_end_s = (meta.get("scenario_end_ns", meta["run_end_ns"]) - meta["run_start_ns"]) / NS_PER_S
+    onsets = np.flatnonzero((act == ACT_BRAKE) & (np.r_[ACT_BRAKE, act[:-1]] == ACT_CRUISE) & (t <= scenario_end_s))
     first = int(onsets[0]) if onsets.size else None
     fault_brake = first is not None and bool(fault_flag[first])
     alarm_onsets = [i for i in onsets if not fault_flag[i]]
 
     fault_s = None if s.fault is None else (meta["cam_stop_ns"] if meta["cam_stop_ns"] >= 0 else meta["gyro_stop_ns"])
     fault_s = None if fault_s is None else (fault_s - meta["run_start_ns"]) / NS_PER_S
-    end_s = float(t[-1]) if fault_s is None else fault_s
+    end_s = scenario_end_s if fault_s is None else fault_s
 
     clearance = nearest_surface_m(s, x, y) - X3_FOOTPRINT_RADIUS_M
     min_clear = float(clearance.min())

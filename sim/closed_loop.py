@@ -123,7 +123,7 @@ class Runner:
         self._rclpy.shutdown()
 
 
-def fly(config: Path, seed: int, detector: str, out_root: Path, capture: bool) -> Path:
+def fly(config: Path, seed: int, detector: str, out_root: Path, capture: bool, hold_s: float = 0.0) -> Path:
     if "held-out" in config.resolve().parts:
         raise ConfigError("held-out scenarios are not run before Phase 8")
     s = load(config)
@@ -142,7 +142,11 @@ def fly(config: Path, seed: int, detector: str, out_root: Path, capture: bool) -
     start_xy = start_position(s, seed)
 
     run_start = round(SETTLE_S * NS_PER_S)
-    run_end = run_start + round(s.duration_s * NS_PER_S / STEP_NS) * STEP_NS
+    scenario_end = run_start + round(s.duration_s * NS_PER_S / STEP_NS) * STEP_NS
+    # The hold keeps flying in closed loop after the scenario ends, only to
+    # see whether a stopped drone stays stopped; scoring judges R1, R2 and R9
+    # on the scenario's own duration.
+    run_end = scenario_end + round(hold_s * NS_PER_S / STEP_NS) * STEP_NS
     cam_stop = gyro_stop = -1
     if s.fault is not None:
         at = run_start + round(s.fault.at_s * NS_PER_S / STEP_NS) * STEP_NS
@@ -203,7 +207,9 @@ def fly(config: Path, seed: int, detector: str, out_root: Path, capture: bool) -
         "seed": seed,
         "detector": detector,
         "run_start_ns": run_start,
+        "scenario_end_ns": scenario_end,
         "run_end_ns": run_end,
+        "hold_s": hold_s,
         "cam_stop_ns": cam_stop,
         "gyro_stop_ns": gyro_stop,
         "start_xy_m": list(start_xy),
@@ -230,7 +236,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     parser.add_argument("--slot", type=int, default=0, help="isolation slot, one per parallel run")
     parser.add_argument("--capture", action="store_true", help="keep images and events for the demo video")
+    parser.add_argument("--hold-s", type=float, default=0.0,
+                        help="keep flying this long after the scenario ends, to check that a stop holds")
     args = parser.parse_args(argv)
+    if args.hold_s < 0:
+        print("FAIL --hold-s must not be negative", file=sys.stderr)
+        return 2
     isolate(args.slot)
     lock_path = REPO_ROOT / "build" / f"closed_loop_slot{args.slot}.lock"
     lock_path.parent.mkdir(parents=True, exist_ok=True)
@@ -241,7 +252,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"FAIL slot {args.slot} is in use", file=sys.stderr)
             return 1
         try:
-            out = fly(args.config, args.seed, args.detector, args.out, args.capture)
+            out = fly(args.config, args.seed, args.detector, args.out, args.capture, args.hold_s)
         except (ConfigError, FileExistsError, RuntimeError, TimeoutError, subprocess.CalledProcessError) as exc:
             print(f"FAIL {args.config} seed {args.seed}: {exc}", file=sys.stderr)
             return 1
