@@ -8,12 +8,9 @@ package mantis_pkg;
   localparam int unsigned SENSOR_PX = 128;
   localparam int unsigned T_US_W = 32;
 
-  // Waived: control_fsm uses this from Phase 5; until then nothing reads it.
-  /* verilator lint_off UNUSEDPARAM */
   // 9.99 ms at 100 MHz: leaves 1,000 cycles of the 10 ms R9 bound for the path to the command.
   // Counted in cycles because the heartbeat has no timestamp.
   localparam int unsigned SRC_TIMEOUT_CYCLES = 999_000;
-  /* verilator lint_on UNUSEDPARAM */
 
   localparam int unsigned EVENT_CNT_W = 32;
   localparam int unsigned ALARM_CNT_W = 16;

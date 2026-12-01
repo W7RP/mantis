@@ -6,7 +6,9 @@ from pathlib import Path
 import numpy as np
 from cocotb.triggers import ClockCycles, FallingEdge, RisingEdge
 from replay import (
+    ACT_BRAKE,
     expected,
+    expected_commands,
     mismatches,
     read_output,
     schedule,
@@ -75,14 +77,24 @@ def compare(name, inp, out, offered):
     counters_want = {"accepted": offered, "filtered": want.filtered, "dropped": 0,
                      "alarms": min(want.alarm_rises, 0xFFFF), "ticks": want.ticks}
     rows["counters"] = (1, int(c != counters_want))
+    got_cmds = [cmd[:2] + cmd[3:] for cmd in out.commands]
+    want_cmds = expected_commands(want.decisions)
+    rows["commands"] = mismatches(got_cmds, want_cmds)
+    rows["fault"] = (1, int(out.fault != 0))
     compared = sum(v[0] for v in rows.values())
     bad = sum(v[1] for v in rows.values())
+    brake = [cmd[2] for cmd in out.commands if cmd[0] == ACT_BRAKE]
     line = (f"{name:32s} events {offered:8d} dropped {c['dropped']:6d} | kept {rows['kept'][0]:8d} "
             f"tau {rows['tau'][0]:8d} decisions {rows['decisions'][0]:5d} alarm ticks {want.alarm_ticks:4d} | "
-            f"compared {compared:9d} mismatches {bad:d} | max latency {max(out.latency, default=0):5d} cycles")
+            f"compared {compared:9d} mismatches {bad:d} | max latency {max(out.latency, default=0):5d} cycles"
+            f" | brake {'-' if not brake else f'{brake[0]} cycles'}")
     detail = {k: v for k, v in rows.items() if v[1]}
     if c != counters_want:
         detail["counters got/want"] = (c, counters_want)
+    if rows["commands"][1]:
+        detail["commands got/want"] = (got_cmds, want_cmds)
+    if out.fault:
+        detail["fault"] = out.fault
     return compared, bad, c["dropped"], line, detail
 
 
@@ -177,21 +189,21 @@ def first_us(inp, end_us):
                    hb_t_us=inp.hb_t_us[hb], gyro_t_us=inp.gyro_t_us[g], gyro_q4_12=inp.gyro_q4_12[g])
 
 
-def r5_scene(rng: np.random.Generator):
-    """Two looming approaches with a quiet gap, over isolated background events at
-    the R3 rate. Background pixels sit on a 3-pixel lattice, so none is another's
-    neighbour and the noise filter removes them: the load hits the FIFO and the
-    filter while the corridor sees only the approaches."""
+def r5_scene(rng: np.random.Generator, approaches: int = 2):
+    """Looming approaches with a quiet gap after each, over isolated background
+    events at the R3 rate. Background pixels sit on a 3-pixel lattice, so none
+    is another's neighbour and the noise filter removes them: the load hits the
+    FIFO and the filter while the corridor sees only the approaches."""
     t1, x1, y1 = looming_square(tau_s=0.8, start_half_px=4.0)
     # looming_square stamps a whole ring (up to 320 events) with one time, a
     # burst no camera makes; spread each ring over its 200 us step. With the
     # rings unspread, latency reached 3,251 cycles (results/phase-4/cocotb_mantis_top.txt).
     t1 = t1 + rng.integers(0, 200, t1.size)
     span = int(t1.max()) + 400_000
-    t = np.r_[t1, t1 + span]
-    x = np.r_[x1, x1]
-    y = np.r_[y1, y1]
-    duration = 2 * span
+    t = np.concatenate([t1 + k * span for k in range(approaches)])
+    x = np.tile(x1, approaches)
+    y = np.tile(y1, approaches)
+    duration = approaches * span
     n_bg = int(2.69e6 * duration / 1e6)
     lattice = np.arange(0, 128, 3)
     bt = rng.integers(0, duration, n_bg)
@@ -202,21 +214,38 @@ def r5_scene(rng: np.random.Generator):
                        duration_us=duration)
 
 
+R5_REPLAYS = 3
+
+
 @cocotb.test()
 async def test_decision_latency_within_bound(dut):
-    """R5: heartbeat to decision, at the R3 rate, while the alarm rises and clears."""
+    """R5: heartbeat to cmd_valid, at the R3 rate. The first replay raises and
+    clears the alarm twice, and every decision is also timed to dec_valid as in
+    Phase 4. The command latches at the first alarm (decision 38), so each
+    replay gives one timed change to BRAKE; the later replays have one approach
+    each over fresh background."""
     rng = np.random.default_rng(make_rng(dut).getrandbits(32))
     await setup(dut)
-    inp = r5_scene(rng)
-    out, offered = await replay(dut, inp, "realtime", 102, rng)
-    compared, bad, dropped, line, detail = compare("r5 synthetic (real time)", inp, out, offered)
-    alarm = np.array([(w >> 98) & 1 for w in out.decisions])
-    rises = int(np.sum(alarm[1:] & ~alarm[:-1]))
-    falls = int(np.sum(~alarm[1:].astype(bool) & alarm[:-1].astype(bool)))
-    rate = offered / (inp.hb_rel_us[-1] / 1e6)
-    print(f"\nR5 LATENCY events/s {rate:.3g} alarm rises {rises} clears {falls} decisions {len(out.latency)} "
-          f"max latency {max(out.latency)} cycles\n{line}", flush=True)
-    assert rises >= 2 and falls >= 2
-    assert dropped == 0
-    assert bad == 0, detail
-    assert max(out.latency) <= R5_MAX_CYCLES
+    brake_latency = []
+    for k in range(R5_REPLAYS):
+        inp = r5_scene(rng, approaches=2 if k == 0 else 1)
+        out, offered = await replay(dut, inp, "realtime", 110 + k, rng)
+        compared, bad, dropped, line, detail = compare(f"r5 synthetic {k} (real time)", inp, out, offered)
+        alarm = np.array([(w >> 98) & 1 for w in out.decisions])
+        rises = int(np.sum(alarm[1:] & ~alarm[:-1]))
+        falls = int(np.sum(~alarm[1:].astype(bool) & alarm[:-1].astype(bool)))
+        rate = offered / (inp.hb_rel_us[-1] / 1e6)
+        brake = [cmd[2] for cmd in out.commands if cmd[0] == ACT_BRAKE]
+        print(f"\nR5 LATENCY replay {k} events/s {rate:.3g} alarm rises {rises} clears {falls} "
+              f"decisions {len(out.latency)} max heartbeat to dec_valid {max(out.latency)} cycles, "
+              f"heartbeat to cmd_valid (BRAKE) {brake} cycles\n{line}", flush=True)
+        if k == 0:
+            assert rises >= 2 and falls >= 2
+        assert len(brake) == 1, out.commands
+        assert dropped == 0
+        assert bad == 0, detail
+        assert max(out.latency) <= R5_MAX_CYCLES
+        brake_latency += brake
+    print(f"\nR5 SUMMARY heartbeat to cmd_valid over {len(brake_latency)} command changes: "
+          f"max {max(brake_latency)} cycles (bound {R5_MAX_CYCLES})", flush=True)
+    assert max(brake_latency) <= R5_MAX_CYCLES

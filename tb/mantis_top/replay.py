@@ -101,8 +101,11 @@ class Output:
     looming: list[int] = field(default_factory=list)
     decisions: list[int] = field(default_factory=list)
     latency: list[int] = field(default_factory=list)
+    # (action, t_us, cycles since the newest heartbeat, decisions before it)
+    commands: list[tuple[int, int, int, int]] = field(default_factory=list)
     counters: int = 0
     cycles: int = 0
+    fault: int = 0
 
 
 def read_output(path: Path) -> Output:
@@ -118,8 +121,27 @@ def read_output(path: Path) -> Output:
         elif tag == "D":
             out.decisions.append(int(rest[0], 16))
             out.latency.append(int(rest[1]))
+        elif tag == "M":
+            cmd = int(rest[0], 16)
+            out.commands.append((cmd >> 32, cmd & 0xFFFF_FFFF, int(rest[1]), int(rest[2])))
         elif tag == "C":
-            out.counters, out.cycles = int(rest[0], 16), int(rest[1])
+            out.counters, out.cycles, out.fault = int(rest[0], 16), int(rest[1]), int(rest[2], 16)
+    return out
+
+
+ACT_CRUISE, ACT_BRAKE = 0, 1
+
+
+def expected_commands(decisions: list[int]) -> list[tuple[int, int, int]]:
+    """control_fsm's command changes for a replay whose sources never stop:
+    CRUISE once a heartbeat and a gyro sample have arrived (before the first
+    decision), then BRAKE at the first alarm, latched (decision 38).
+    Each is (action, t_us, decisions before the change)."""
+    out = [(ACT_CRUISE, 0, 0)]
+    for i, word in enumerate(decisions):
+        if (word >> 98) & 1:
+            out.append((ACT_BRAKE, word & 0xFFFF_FFFF, i + 1))
+            break
     return out
 
 

@@ -9,4 +9,5 @@ rtl/noise_filter.sv
 rtl/ego_comp.sv
 rtl/region_motion.sv
 rtl/looming_detect.sv
+rtl/control_fsm.sv
 rtl/mantis_top.sv

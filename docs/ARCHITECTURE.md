@@ -24,7 +24,7 @@ Everything in brackets is SystemVerilog. Rotation compensation exists from Phase
 | `ego_comp` | remove image motion predicted from the gyro; a registered pass-through until Phase 6 | 1 cycle; 1 item per cycle |
 | `region_motion` | time surface (`pixel_age_map`, K = 4), per-event time to contact, per-tick counts of looming events | 7 cycles per event; tick counts 3 cycles after the marker leaves the map |
 | `looming_detect` | sums over `window_ticks`, rotation gate hold, alarm and side | 1 cycle per tick |
-| `control_fsm` | CRUISE, BRAKE, DODGE_LEFT, DODGE_RIGHT; source timeouts | Phase 5 |
+| `control_fsm` | command from the decisions: brake until both sources are seen, cruise, latch BRAKE on an alarm; source timeouts (R9). DODGE_LEFT and DODGE_RIGHT join in Phase 7 | command registered at the edge that takes the decision or the timeout: 1 cycle |
 | `mantis_top` | wiring, configuration, counters | |
 
 The detection algorithm was chosen in Phase 3 (decision 27): each event estimates time to contact from the gradient of a time surface, and `looming_detect` alarms when enough events in a corridor ahead of the drone see a short one. `region_motion` holds that time surface and the per-tick counts. Decisions are blocked while the gyro reads above a threshold (decision 28) until `ego_comp` works. The bit-exact reference is `model/fixed_model.py`, with its formats in `model/fixed.py`.
@@ -46,12 +46,18 @@ One 100 MHz clock `clk`, synchronous active-high `rst`. Types are in `rtl/common
 | `cfg` | in | `cfg_t` | configuration; change only while `rst` is high |
 | `dec_valid` | out | `logic` | one cycle per closed tick, when its decision is ready |
 | `dec_data` | out | `decision_t` | the detector's decision for that tick |
-| `cmd_valid` | out | `logic` | one cycle whenever `cmd_data.action` changes (Phase 5, with `control_fsm`) |
-| `cmd_data` | out | `cmd_t` | current command, held between changes (Phase 5) |
+| `cmd_valid` | out | `logic` | one cycle whenever `cmd_data.action` changes |
+| `cmd_data` | out | `cmd_t` | current command, held between changes |
 | `counters` | out | `counters_t` | event, alarm and heartbeat counters |
-| `fault` | out | `fault_t` | which source has timed out (Phase 5) |
+| `fault` | out | `fault_t` | which source has timed out |
 
-Phase 4 builds the path up to the decision (decision 34). `dec_valid` and `dec_data` are what `control_fsm` will read in Phase 5, when `cmd_*` and `fault` join the top level.
+`control_fsm` reads `dec_valid` and `dec_data`; they stay on the top level for logging and tests.
+
+**Control states** (decision 38): START brakes until a heartbeat and a gyro sample have both arrived, then CRUISE. An alarm in START or CRUISE goes to BRAKE, which only reset leaves in Phase 5: a stopped drone sees almost no events, so the alarm fades while the obstacle is still there (SPEC known risks). A timeout in any state goes to FAULT, which brakes and only reset leaves. Phase 7 adds the dodge states and the defined exit from BRAKE.
+
+    START --both sources seen--> CRUISE --alarm--> BRAKE
+      |  \--alarm---------------------------------> BRAKE
+      +--timeout--> FAULT <--timeout-- CRUISE, BRAKE
 
 The three inputs are sensor ports with no `ready`. A real camera or gyro cannot wait, so the design must take every sample in the cycle it is offered. When the ingress FIFO is full, `event_fifo` drops the event and counts it. The bridge reads `counters` after every step and logs drops; it never slows the source down. Inside the design, stages are joined by valid/ready streams.
 
@@ -71,11 +77,13 @@ The three inputs are sensor ports with no `ready`. A real camera or gyro cannot 
 
 **Decision** (`decision_t`): `alarm`, `side` (`side_e`: none, left, right; the side to dodge toward), `gate` (rotation gate active), the window sums `count`, `left` and `right` (21 bits), and `newest_t_us`, the time of the newest filtered event before the tick closed (0 before the first one).
 
-**Command** (`cmd_t`, 35 bits): `action` (`action_e`) in bits 34:32 and `t_us` of the newest event that the decision used in 31:0. R5 latency is timed on decisions that change the action, since only those pulse `cmd_valid`. After reset the action is BRAKE until both a heartbeat and a gyro sample have arrived.
+**Command** (`cmd_t`, 35 bits): `action` (`action_e`) in bits 34:32 and `t_us` of the newest event that the decision used in 31:0 (for a change caused by a timeout or by the sources appearing, the newest event of the last decision before it). R5 latency is timed on decisions that change the action, since only those pulse `cmd_valid`. After reset the action is BRAKE until both a heartbeat and a gyro sample have arrived; reset itself does not pulse `cmd_valid`.
 
 **Counters** (`counters_t`): `accepted`, `filtered`, `dropped` (32 bits each), `alarms` (16 bits) and `ticks` (32 bits). `accepted` counts events taken into the FIFO, `dropped` events lost because it was full, `filtered` events the noise filter removed, `alarms` ticks whose alarm rose from 0 to 1, and `ticks` heartbeats at the input. `ticks` lets Phase 5 judge liveness from the step clock rather than from events, since Phase 2 saw event losses in bursts up to 18 ms. All saturate at their maximum instead of wrapping. At one event per cycle, 32 bits saturate after about 43 s; at the R3 rate of 2.7 million events per second they last about 1,600 s, far longer than any run (results/phase-2/event_rates.txt).
 
-**Fault** (`fault_t`): `cam_timeout` and `gyro_timeout`. Each is set when its source has been silent for `SRC_TIMEOUT_CYCLES` (999,000 cycles, 9.99 ms), and forces BRAKE. That leaves 1,000 cycles of the 10 ms R9 bound for the path from the timer to `cmd_valid`. The timeout counts clock cycles, not `t_us`, because the heartbeat has no timestamp and the clock is the only time the design owns. A fault clears only on reset.
+**Fault** (`fault_t`): `cam_timeout` and `gyro_timeout`. Each is set when its source has been silent for `SRC_TIMEOUT_CYCLES` (999,000 cycles, 9.99 ms), and forces BRAKE. That leaves 1,000 cycles of the 10 ms R9 bound for the path from the timer to `cmd_valid`; the design uses 1. The timeout counts clock cycles, not `t_us`, because the heartbeat has no timestamp and the clock is the only time the design owns. A source that has not sent anything since reset times out the same way. A fault clears only on reset.
+
+Camera liveness is the heartbeat, never event arrival: a still camera sends no events, and Phase 2 lost event messages in bursts of up to 18 ms, longer than the timeout. The bridge pulses the heartbeat once per camera frame the simulator rendered, whether or not that frame's event message arrived (decision 34), so a lost message costs events, not a brake.
 
 **Configuration** (`cfg_t`): `ego_comp_en` and the detector thresholds of decision 27, the fields of `FixedConfig` in `model/fixed_model.py` with the same names (decision 35):
 
