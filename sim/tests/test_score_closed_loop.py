@@ -118,6 +118,13 @@ def test_stop_held_by_a_persisting_alarm_does_not_count_as_faded(tmp_path):
     assert r.faded is False and r.stayed_stopped is False
 
 
+def test_a_drone_that_never_flew_is_invalid(tmp_path):
+    r = score(write_run(tmp_path, S3, np.zeros(3000), np.zeros(3000, np.int64)))
+    assert r.flew is False
+    x = np.cumsum(np.full(3000, 2.0 * STEP_S))
+    assert score(write_run(tmp_path, S3, x, np.zeros(3000, np.int64))).flew is True
+
+
 def test_brake_before_speed_is_known_is_unscored_not_a_crash(tmp_path):
     x, action = cruise_then_stop(2.0, brake_step=3, n=3000, stop_after=800)
     r = score(write_run(tmp_path, S1, x, action))

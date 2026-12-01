@@ -22,6 +22,8 @@ Rules (docs/VERIFICATION.md, results/phase-5/gate.md):
   the end of the run the command stays BRAKE, the drone moves less than
   STAY_RADIUS_M from where it stopped, that lasts at least STAY_MIN_S, and
   events faded, so only the latch is holding the brake.
+- A run whose drone never reaches FLOWN_FRACTION of its speed is invalid
+  (its setpoints did not reach Gazebo) and is listed apart, not scored.
 """
 
 from __future__ import annotations
@@ -53,6 +55,7 @@ RAY_STEP_M = 0.002
 RAY_MAX_M = 60.0
 FADE_WINDOW_S = 1.0
 FADE_RATIO = 0.1
+FLOWN_FRACTION = 0.5
 GYRO_PER_STEP = 2
 R9_BOUND_CYCLES = 1_000_000
 
@@ -88,6 +91,7 @@ class RunScore:
     expected: str
     detector: str
     collision_course: bool
+    flew: bool
     brake_s: float | None
     fault_brake: bool
     speed_mps: float | None
@@ -128,6 +132,9 @@ def score(run_dir: Path) -> RunScore:
     speed = np.full(t.size, np.nan)
     speed[n:] = np.hypot(x[n:] - x[:-n], y[n:] - y[:-n]) / (t[n:] - t[:-n])
     fault_flag = r["cam_timeout"].astype(bool) | r["gyro_timeout"].astype(bool)
+    # A run where the setpoints never reached the drone says nothing about the
+    # detector; it must not count as a miss, or as flight without a false action.
+    flew = bool(np.nanmax(speed) >= FLOWN_FRACTION * s.speed_mps)
 
     # A hold after the scenario (sim.closed_loop --hold-s) only counts for
     # contact and for staying stopped; alarms are judged in the scenario.
@@ -210,7 +217,7 @@ def score(run_dir: Path) -> RunScore:
 
     return RunScore(
         name=run_dir.name, scene=s.scene, expected=s.expected(), detector=meta["detector"],
-        collision_course=course, brake_s=None if first is None else float(t[first]), fault_brake=fault_brake,
+        collision_course=course, flew=flew, brake_s=None if first is None else float(t[first]), fault_brake=fault_brake,
         speed_mps=v, lead_s=lead, required_s=required, hit=hit, false_actions=false_actions,
         scored_min=scored_min, min_clearance_m=min_clear, collision=min_clear < 0, stop_s=stop_s,
         stop_distance_m=stop_dist,
@@ -256,11 +263,15 @@ def report(scores: list[RunScore]) -> None:
               f"{_f(r.stayed_stopped, '>6')} {_f(r.stopped_for_s, '6.2f')} "
               f"{_f(r.moved_after_stop_m, '7.3f')} {_f(r.rate_before_evps, '11.0f')} {_f(r.rate_end_evps, '8.0f')} "
               f"{_f(r.fault_to_brake_s, '14.3f')} {_f(r.r9_latency_cycles, '7d')} {r.lost_batches:4d} "
-              f"{r.irregular_gyro_steps:8d} {r.dropped:4d} {r.step_retries:5d}")
+              f"{r.irregular_gyro_steps:8d} {r.dropped:4d} {r.step_retries:5d}"
+              f"{'' if r.flew else '  INVALID: the drone never reached half its speed'}")
     print()
     for det in sorted({r.detector for r in scores}):
-        rs = [r for r in scores if r.detector == det]
+        invalid = [r.name for r in scores if r.detector == det and not r.flew]
+        rs = [r for r in scores if r.detector == det and r.flew]
         print(f"== {det}")
+        if invalid:
+            print(f"left out, setpoints never reached the drone (fly again): {', '.join(invalid)}")
         s1 = [r for r in rs if r.scene == "S1"]
         if s1:
             hits = sum(bool(r.hit) for r in s1)

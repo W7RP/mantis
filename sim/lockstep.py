@@ -136,10 +136,12 @@ class Plant:
             for name, proc in self._procs.items():
                 if proc.poll() is not None:
                     raise RuntimeError(f"{name} exited early; see its log in {self._out}")
-            if self._control(multi_step=0):
+            # Setpoints published before the velocity controller has
+            # subscribed are dropped; three Phase 5 runs flew no setpoint at all.
+            if self._control(multi_step=0) and self._pub.has_connections():
                 return
             time.sleep(0.5)
-        raise TimeoutError("Gazebo did not come up")
+        raise TimeoutError("Gazebo did not come up, or its velocity controller never subscribed to the setpoints")
 
     def _control(self, multi_step: int) -> bool:
         from gz.msgs10.boolean_pb2 import Boolean
