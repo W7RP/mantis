@@ -183,6 +183,10 @@ def r5_scene(rng: np.random.Generator):
     neighbour and the noise filter removes them: the load hits the FIFO and the
     filter while the corridor sees only the approaches."""
     t1, x1, y1 = looming_square(tau_s=0.8, start_half_px=4.0)
+    # looming_square stamps a whole ring (up to 320 events) with one time, a
+    # burst no camera makes; spread each ring over its 200 us step. With the
+    # rings unspread, latency reached 3,251 cycles (results/phase-4/cocotb_mantis_top.txt).
+    t1 = t1 + rng.integers(0, 200, t1.size)
     span = int(t1.max()) + 400_000
     t = np.r_[t1, t1 + span]
     x = np.r_[x1, x1]
