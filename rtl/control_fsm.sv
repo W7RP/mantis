@@ -127,8 +127,21 @@ module control_fsm
     endcase
   endfunction
 
+  if (TIMEOUT_CYCLES < 1) begin : g_timeout_check
+    $error("control_fsm TIMEOUT_CYCLES must be at least 1");
+  end
+
   a_legal_transition: assert property (@(posedge clk) disable iff (rst)
     legal_step(state_q, state_d));
+  // Each transition only for its own reason.
+  a_brake_only_on_alarm: assert property (@(posedge clk) disable iff (rst)
+    state_q != ST_BRAKE && state_d == ST_BRAKE |-> dec_valid && dec_data.alarm && !(cam_expired || gyro_expired));
+  a_fault_only_on_timeout: assert property (@(posedge clk) disable iff (rst)
+    state_q != ST_FAULT && state_d == ST_FAULT |-> cam_expired || gyro_expired);
+  a_cruise_only_when_sources_seen: assert property (@(posedge clk) disable iff (rst)
+    state_q == ST_START && state_d == ST_CRUISE |-> sources_seen && !(dec_valid && dec_data.alarm));
+  a_fault_state_has_a_fault: assert property (@(posedge clk) disable iff (rst)
+    state_q == ST_FAULT |-> fault_q != '0);
   a_brake_latched: assert property (@(posedge clk) disable iff (rst)
     state_q == ST_BRAKE |=> state_q inside {ST_BRAKE, ST_FAULT});
   a_fault_latched: assert property (@(posedge clk) disable iff (rst)
