@@ -154,6 +154,9 @@ def fly(config: Path, seed: int, detector: str, out_root: Path, capture: bool, h
         gyro_stop = at if s.fault.source in ("gyro", "both") else -1
 
     rows: dict[str, list] = {k: [] for k in ("t_ns", "x_m", "y_m", "z_m", "yaw_rad", *FIELDS)}
+    # Read before flying: the code that flies is the code at the start.
+    repo_commit = _git("rev-parse", "HEAD")
+    repo_dirty = bool(_git("status", "--porcelain", "--untracked-files=no"))
     wall_start = time.monotonic()
     plant = Plant(world, out, capture=capture)
     bridge = _start(_bridge_cmd(s, seed, detector, cam_stop, gyro_stop), out / "bridge.log")
@@ -217,8 +220,8 @@ def fly(config: Path, seed: int, detector: str, out_root: Path, capture: bool, h
         "baseline": asdict(BASELINE),
         "wall_s": round(wall_s, 1),
         "step_retries": plant.retries,
-        "repo_commit": _git("rev-parse", "HEAD"),
-        "repo_dirty": bool(_git("status", "--porcelain", "--untracked-files=no")),
+        "repo_commit": repo_commit,
+        "repo_dirty": repo_dirty,
         "plugin_commit": _git("rev-parse", "HEAD", cwd=PLUGIN_DIR),
         "gz_sim": _gz_version(),
         "renderer": "d3d12" if os.environ.get("GALLIUM_DRIVER") == "d3d12" else "llvmpipe",
