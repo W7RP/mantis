@@ -1,6 +1,6 @@
 # Status
 
-**Current phase:** 4 (gate approved, merged)
+**Current phase:** 5 (gate ready for review, branch `phase-5-brake`)
 
 | Phase | Name | State | Gate approved |
 |---|---|---|---|
@@ -9,7 +9,7 @@
 | 2 | Get events | merged, tagged `phase-2` | |
 | 3 | Python model | merged, tagged `phase-3` | |
 | 4 | RTL core | merged, tagged `phase-4` | 2026-12-01 |
-| 5 | Brake in closed loop | not started | |
+| 5 | Brake in closed loop | gate ready for review | |
 | 6 | Rotation compensation | not started | |
 | 7 | Dodge | not started | |
 | 8 | Prove and publish | not started | |
@@ -27,10 +27,13 @@ From `results/phase-0/check_pc.txt` (2026-11-29).
 - ROS 2 Jazzy, ros-jazzy-ros-gz 1.0.25, Gazebo Harmonic (gz-sim 8.15.0)
 - Vivado 2024.2 (SW Build 5239630)
 - Event camera plugin: gz_event_camera_plugin at 2652ef3 (submodule) with `sim/patches/event_camera_plugin_empty_batches.patch`
+- Closed-loop bridge: ROS 2 `ament_cmake` package `sim/bridge`, built by `scripts/build_bridge.sh` with GCC from Ubuntu 24.04 and Verilator 5.036
 - rosbag2 MCAP storage 0.26.11, OpenCV 4.6.0 (Ubuntu python3-opencv), Mesa 25.2.8 with the D3D12 driver for GPU rendering
 
 ## Log
 (date, what changed, evidence, open problems)
+
+2026-12-01 | 5 | `control_fsm` (start-up brake, alarm latches BRAKE until reset, source timeouts) wired into `mantis_top` with `cmd_*` and `fault` (decision 38); C++ ROS 2 bridge around the verilated `mantis_top`; lockstep runner; braking measured and R1's d_brake(v) set (0.79 m at 1.38 m/s to 3.62 m at 3.68 m/s, margin 0.3 s, decision 39); scoring; baseline in the bridge; demo video. Closed loop, every dev seed with a 4 s hold: S1 17/20 hits (85%, R1 needs 95%), 0/20 collisions, 20/20 stayed stopped after events faded; S3 0 false actions in 2.33 min of cruising; S7 10/10 BRAKE within 999,002 cycles. Baseline: S1 0/20, 20 collisions. All tests pass; R5 to `cmd_valid` max 13 cycles | results/phase-5/gate.md | R1 not met on dev (two alarms earlier than 3 s, one 0.02 s short); the brake latch has no exit until Phase 7; heartbeat in simulation comes from the step clock (decision 40); setpoint timing can slip under load; no Vivado run this phase
 
 2026-12-01 | 4 | gate approved by Jonathan, including decisions 34 and 35; merged to main and tagged `phase-4` | results/phase-4/gate.md | as in the entry below
 
