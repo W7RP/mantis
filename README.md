@@ -2,7 +2,7 @@
 
 An FPGA design that spots obstacles from an event camera and makes a simulated drone brake or dodge. Written in SystemVerilog for an Artix-7 (xc7a35t) and tested in closed loop with Gazebo.
 
-Status: Phase 2 (event recordings) under review; no RTL yet. See `STATUS.md`. Goals and non-goals in one minute: the top of `docs/SPEC.md`.
+Status: Phase 4 (RTL core) under review: the detector in RTL, bit-exact with the Python model on the dev recordings; no command path yet. See `STATUS.md`. Goals and non-goals in one minute: the top of `docs/SPEC.md`.
 
 Everything here runs in simulation or synthesis only. It has never run on an FPGA or a real drone.
 
@@ -24,6 +24,11 @@ In WSL:
     make -C tb/smoke
     pytest
 
+RTL lint and tests (the `mantis_top` tests need the recordings and `source scripts/sim_env.sh`):
+
+    scripts/lint.sh
+    scripts/test_rtl.sh
+
 Event recordings (Phase 2), in WSL:
 
     git submodule update --init
@@ -37,6 +42,7 @@ Event recordings (Phase 2), in WSL:
 On Windows, from the repo root:
 
     vivado -mode batch -source fpga/synth.tcl -tclargs smoke_counter rtl/smoke/smoke_counter.sv
+    vivado -mode batch -source fpga/synth.tcl -tclargs mantis_top fpga/mantis_top.f
 
 ## Layout
 
