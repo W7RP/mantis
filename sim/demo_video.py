@@ -35,6 +35,7 @@ ON_BGR = (0, 255, 0)
 OFF_BGR = (255, 0, 255)
 STATE_BGR = {"START": (160, 160, 160), "CRUISE": (80, 200, 80), "BRAKE": (40, 40, 230), "FAULT": (0, 160, 255)}
 SPEED_WINDOW_STEPS = 10
+TOP_X, TOP_Y, TOP_W, TOP_H = 330, 26, 300, 80
 
 
 def fsm_states(run: dict) -> list[str]:
@@ -49,6 +50,30 @@ def fsm_states(run: dict) -> list[str]:
         else:
             out.append("BRAKE" if cruised else "START")
     return out
+
+
+def _top_view(canvas: np.ndarray, s, xs: np.ndarray, ys: np.ndarray) -> None:
+    """Ground-truth map seen from above, for the viewer: path so far, the X3
+    footprint now, and the obstacles. The chase camera alone hides the gap."""
+    import cv2
+
+    x0, y0, w, h = TOP_X, TOP_Y, TOP_W, TOP_H
+    x_lo = -1.0
+    x_hi = max([o.x_m for o in s.obstacles], default=20.0) + 2.0
+    scale = w / (x_hi - x_lo)
+    cv2.rectangle(canvas, (x0, y0), (x0 + w, y0 + h), (30, 30, 30), -1)
+
+    def px(x: float, y: float) -> tuple[int, int]:
+        return int(x0 + (x - x_lo) * scale), int(y0 + h / 2 - y * scale)
+
+    for o in s.obstacles:
+        cv2.circle(canvas, px(o.x_m, o.y_m), max(2, int(o.half_width_m * scale)), (255, 255, 255), -1)
+    pts = np.array([px(x, y) for x, y in zip(xs[::20], ys[::20])], np.int32)
+    if len(pts) > 1:
+        cv2.polylines(canvas, [pts.reshape(-1, 1, 2)], False, (0, 200, 255), 1, cv2.LINE_AA)
+    cv2.circle(canvas, px(xs[-1], ys[-1]), max(2, int(X3_FOOTPRINT_RADIUS_M * scale)), (0, 140, 255), 1, cv2.LINE_AA)
+    cv2.putText(canvas, "top view, ground truth", (x0 + 4, y0 + 12), cv2.FONT_HERSHEY_SIMPLEX, 0.38,
+                (220, 220, 220), 1, cv2.LINE_AA)
 
 
 def _writer(path: Path, size: tuple[int, int]):
@@ -91,6 +116,8 @@ def render(run_dir: Path, out: Path) -> tuple[str, int]:
             ci = int(np.searchsorted(cap["chase_t_ns"], tau, side="right")) - 1
             if ci >= 0:
                 canvas[:CHASE_H, :CHASE_W] = cv2.cvtColor(cap["chase"][ci], cv2.COLOR_RGB2BGR)[:CHASE_H, :CHASE_W]
+
+            _top_view(canvas, s, run["x_m"][: k + 1], run["y_m"][: k + 1])
 
             fi = int(np.searchsorted(cap["camera_t_ns"], tau, side="right")) - 1
             gray = cap["camera"][max(fi, 0)][..., 0].astype(np.float32) * 0.5

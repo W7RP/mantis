@@ -135,12 +135,22 @@ An `Event` is `x`, `y` (uint32), `t_ns` (int64, sim time) and `polarity` (bool, 
 `sim.recording.sensor_stream` turns a recording into what `mantis_top` receives: events with the 32-bit `t_us` clock (zero at the run start plus the scenario's `t_offset_us`), heartbeats every 2 ms, gyro samples in Q4.12 optical frame with the SPEC noise and bias, and background events, all seeded by the run seed. It also lists batches whose event message was lost. It never contains ground truth or the true gyro bias. `load_run` refuses a recording whose config or world no longer matches the code.
 
 ## Closed-loop timing (lockstep)
-1. Step Gazebo by one camera period (2 ms at 500 Hz).
-2. The bridge sends that batch to the verilated model, releasing each event and gyro sample in the cycle that matches its timestamp, then pulses the heartbeat.
-3. Run the matching number of clock cycles (200,000 at 100 MHz).
-4. Apply the newest command, then step again.
+1. Step Gazebo by one camera period (2 ms at 500 Hz) with `WorldControl.multi_step` while it stays paused; wait for odometry at the new time (`sim/lockstep.py`).
+2. The runner (`sim/closed_loop.py`) calls the bridge's `~/step` service with that time. The bridge waits until the frame's event batch and the IMU samples up to it have arrived (a batch still missing after 2 s of wall time counts as lost; its heartbeat is still sent).
+3. The bridge adds the sensor models, and releases each event and gyro sample in the cycle of its timestamp (cycle 0 is the run start, 100 cycles per µs), one per cycle, then the heartbeat in the last cycle of its microsecond: the "realtime" schedule of the R3 and R5 tests (`sim/bridge/src/release_schedule.cpp`). It runs the model to that heartbeat cycle: 200,000 cycles per step.
+4. The runner applies the command the model holds at that cycle, then steps again.
 
-This keeps the hardware's timing honest while allowing the simulation to run slower than real time. Gazebo renders on the CPU (llvmpipe) in WSL2, which lockstep tolerates.
+Gazebo does not advance while the RTL runs, so the RTL's timing does not depend on PC speed. A decision comes at most 56 cycles after its heartbeat in the dev replays, after the step's last cycle, so it is in force from the next step: the command reaches the drone up to 2 ms later than the hardware would make it, which errs on the slow side. Twist setpoints and step requests travel on different gz-transport channels with no ordering between them, so a setpoint may take effect one physics step (1 ms) late.
+
+| Part | Where | Reads |
+|---|---|---|
+| Bridge | `sim/bridge` (C++, `mantis_bridge` package): verilated `mantis_top`, sensor models, release schedule, fault injection, baseline detector | event batches, IMU; never odometry |
+| Runner and flight adapter | `sim/closed_loop.py`, `sim/lockstep.py`, `sim/flight_driver.py` | odometry (as an autopilot's estimate, decision 17) |
+| Scoring | `sim/score_closed_loop.py` | odometry and scenario geometry |
+
+Sensor models in the bridge: gyro white noise 0.005 rad/s and a per-run bias drawn with 0.005 rad/s from the run seed; background events at the scenario's rate per pixel; both seeded by the run seed. S7 faults are injected at the bridge input: from the fault time a stopped camera sends no events and no heartbeats, a stopped gyro no samples. The baseline detector (`--detector baseline`) runs in the bridge on mantis_top's counters (events accepted minus filtered per step, over 10 ticks, against 1.0 million per second, outside the rotation gate); it latches BRAKE through the same rule as `control_fsm`, whose own detector is then disabled by setting `count_threshold` to its maximum.
+
+Each run slot has its own ROS domain and each Gazebo its own gz-transport partition, so several runs share the PC.
 
 The drone uses Gazebo's multicopter velocity control, not a full flight stack.
 
