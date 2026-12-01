@@ -135,7 +135,8 @@ void RtlModel::tick(const Release* r) {
   }
   if (top_->cmd_valid) {
     changes_.push_back(CommandChange{next_cycle_, static_cast<uint8_t>((top_->cmd_data >> 32) & 0x7u),
-                                     static_cast<uint32_t>(top_->cmd_data & 0xFFFF'FFFFu)});
+                                     static_cast<uint32_t>(top_->cmd_data & 0xFFFF'FFFFu), last_hb_cycle_,
+                                     last_gyro_cycle_});
   }
   top_->clk = 0;
   top_->eval();

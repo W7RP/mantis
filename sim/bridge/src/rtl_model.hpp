@@ -49,6 +49,9 @@ struct CommandChange {
   int64_t cycle;
   uint8_t action;
   uint32_t t_us;
+  // Cycles of the newest heartbeat and gyro sample at the change (-1: none yet).
+  int64_t heartbeat_cycle;
+  int64_t gyro_cycle;
 };
 
 enum Action : uint8_t { kCruise = 0, kBrake = 1 };
@@ -75,8 +78,6 @@ class RtlModel {
   bool gyro_timeout() const;
   Counters counters() const;
   const std::optional<Decision>& last_decision() const { return last_decision_; }
-  int64_t last_heartbeat_cycle() const { return last_hb_cycle_; }
-  int64_t last_gyro_cycle() const { return last_gyro_cycle_; }
 
  private:
   void tick(const Release* r);

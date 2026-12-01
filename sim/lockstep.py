@@ -37,14 +37,23 @@ NS_PER_S = 1_000_000_000
 STEP_NS = 2_000_000  # one camera frame at 500 Hz
 STARTUP_TIMEOUT_S = 60.0
 ODOM_TIMEOUT_S = 10.0
-SERVICE_TIMEOUT_MS = 5000
+SERVICE_TIMEOUT_MS = 30_000
+
+
+_plants_started = 0
 
 
 def isolate(slot: int) -> None:
-    """Give this process (and the ones it starts) its own gz-transport
-    partition and ROS domain, so several runs can share the PC."""
-    os.environ["GZ_PARTITION"] = f"mantis_{os.getpid()}_{slot}"
+    """Give this process (and the ones it starts) its own ROS domain, so
+    several runs can share the PC. Each Plant also gets its own gz-transport
+    partition, so a Gazebo still shutting down cannot answer for the next one."""
     os.environ["ROS_DOMAIN_ID"] = str(10 + slot)
+
+
+def _new_partition() -> None:
+    global _plants_started
+    _plants_started += 1
+    os.environ["GZ_PARTITION"] = f"mantis_{os.getpid()}_{_plants_started}"
 
 
 def _imu_bridge_config(path: Path) -> None:
@@ -74,6 +83,7 @@ class Plant:
         from gz.msgs10.twist_pb2 import Twist
         from gz.transport13 import Node
 
+        _new_partition()
         self._out = out_dir
         self._procs: dict[str, subprocess.Popen] = {}
         bridge_yaml = out_dir / "imu_bridge.yaml"
@@ -137,6 +147,10 @@ class Plant:
         ok, rep = self._node.request(f"/world/{WORLD_NAME}/control", req, WorldControl, Boolean, SERVICE_TIMEOUT_MS)
         return bool(ok and rep.data)
 
+    def _log_tail(self) -> str:
+        log = self._out / "gazebo.log"
+        return log.read_text(errors="replace")[-2000:] if log.exists() else ""
+
     def send(self, c: Command) -> None:
         msg = self._twist_type()
         msg.linear.x = c.vx_body_mps
@@ -149,7 +163,7 @@ class Plant:
         """Advance exactly one camera period and return the odometry at the new time."""
         target = self.t_ns + STEP_NS
         if not self._control(multi_step=round(STEP_NS / (PHYSICS_STEP_S * NS_PER_S))):
-            raise RuntimeError("Gazebo refused the step")
+            raise RuntimeError(f"Gazebo refused the step to {target} ns; gazebo.log ends:\n{self._log_tail()}")
         with self._cv:
             if not self._cv.wait_for(lambda: self._state is not None and self._state.t_ns >= target, ODOM_TIMEOUT_S):
                 raise TimeoutError(f"no odometry for t = {target} ns")

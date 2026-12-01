@@ -15,8 +15,8 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import json
+import shutil
 import sys
-import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -115,8 +115,10 @@ def main(argv: list[str] | None = None) -> int:
     isolate(args.slot)
     for speed in args.speeds:
         for seed in args.seeds:
-            with tempfile.TemporaryDirectory(prefix="brake_", dir=REPO_ROOT / "build") as tmp:
-                row = fly(speed, seed, Path(tmp))
+            run_dir = REPO_ROOT / "build" / "brake" / f"v{speed:.1f}_{seed}"
+            shutil.rmtree(run_dir, ignore_errors=True)
+            run_dir.mkdir(parents=True)
+            row = fly(speed, seed, run_dir)
             print(json.dumps(row), flush=True)
             if args.json:
                 with args.json.open("a") as f:
