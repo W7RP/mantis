@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -191,7 +192,13 @@ def score(run_dir: Path) -> RunScore:
 
 
 def _f(v, fmt: str) -> str:
-    return "-" if v is None or (isinstance(v, float) and math.isinf(v)) else format(v, fmt)
+    """Format a number, or '-' for none and yes/no for a flag, at the width fmt gives."""
+    width = re.match(r">?(\d*)", fmt).group(1)
+    if v is None or (isinstance(v, float) and math.isinf(v)):
+        return format("-", f">{width}")
+    if isinstance(v, (bool, np.bool_)):
+        return format("yes" if v else "no", f">{width}")
+    return format(v, fmt)
 
 
 def _pct(k: int, n: int) -> str:
@@ -209,7 +216,7 @@ def report(scores: list[RunScore]) -> None:
     for r in scores:
         print(f"{r.name:30s} {r.detector:8s} {_f(r.brake_s, '7.3f')} {_f(r.speed_mps, '6.2f')} "
               f"{_f(r.lead_s, '6.2f')} {_f(r.required_s, '6.2f')} {_f(r.hit, '>4')} {r.false_actions:5d} "
-              f"{r.min_clearance_m:7.2f} {str(r.collision):>4s} {_f(r.stop_s, '6.2f')} "
+              f"{r.min_clearance_m:7.2f} {_f(r.collision, '>4')} {_f(r.stop_s, '6.2f')} "
               f"{_f(r.stop_distance_m, '8.2f')} {_f(r.stayed_stopped, '>6')} {_f(r.stopped_for_s, '6.2f')} "
               f"{_f(r.moved_after_stop_m, '7.3f')} {_f(r.rate_before_evps, '11.0f')} {_f(r.rate_end_evps, '8.0f')} "
               f"{_f(r.fault_to_brake_s, '14.3f')} {_f(r.r9_latency_cycles, '7d')} {r.lost_batches:4d} {r.dropped:4d}")
