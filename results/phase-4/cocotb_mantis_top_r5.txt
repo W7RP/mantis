@@ -1,0 +1,35 @@
+command: make -C tb/mantis_top COCOTB_TEST_FILTER=test_decision_latency_within_bound
+commit: 085964d7bec9c9663cf96fec8c5e5795e14ac489
+date: 2026-12-01T00:26:34Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+make: Entering directory '/home/jdarr/projects/mantis/tb/mantis_top'
+rm -f results.xml
+/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:73: Using PLUSARGS is deprecated, please use COCOTB_PLUSARGS instead.
+rm -f results.xml
+COCOTB_TEST_MODULES=test_mantis_top COCOTB_TESTCASE= COCOTB_TEST_FILTER=test_decision_latency_within_bound COCOTB_TOPLEVEL=mantis_top_tb TOPLEVEL_LANG=verilog       \
+         sim_build/Vtop  --assert -Wno-fatal -O3 --timing +stimdir=/home/jdarr/projects/mantis/build/tb_mantis_top  
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /home/jdarr/projects/mantis/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796084795
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.036 2025-04-27
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_mantis_top.test_decision_latency_within_bound (1/1)
+                                                            R5: heartbeat to decision, at the R3 rate, while the alarm rises and clears.
+
+R5 LATENCY events/s 2.69e+06 alarm rises 28 clears 28 decisions 2222 max latency 12 cycles
+r5 synthetic (real time)         events 11968462 dropped      0 | kept    43692 tau    43692 decisions  2222 alarm ticks  236 | compared    133299 mismatches 0 | max latency    12 cycles
+4447561925.00ns INFO     cocotb.regression                  test_mantis_top.test_decision_latency_within_bound passed
+4447561925.00ns INFO     cocotb.regression                  ************************************************************************************************************
+                                                        ** TEST                                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ************************************************************************************************************
+                                                        ** test_mantis_top.test_decision_latency_within_bound   PASS   4447561925.00         316.06   14072098.60  **
+                                                        ************************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                                4447561925.00         316.06   14072084.90  **
+                                                        ************************************************************************************************************
+- :0: Verilog $finish
+make: Leaving directory '/home/jdarr/projects/mantis/tb/mantis_top'
+--- exit status 0
