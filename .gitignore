@@ -4,7 +4,7 @@ install/
 log/
 sim_build/
 __pycache__/
-results.xml
+results*.xml
 *.vcd
 *.fst
 *.jou

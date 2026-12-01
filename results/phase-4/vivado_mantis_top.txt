@@ -1,0 +1,35 @@
+command: vivado -mode batch -nojournal -log build\vivado_mantis_top.log -source fpga/synth.tcl -tclargs mantis_top fpga/mantis_top.f
+commit: d07e2ed (Windows clone, pulled from origin/phase-4-rtl)
+date: 2026-11-30 (reports stamped Mon Nov 30 18:51 2026, local time)
+tools: Vivado v2024.2 (win64) Build 5239630; part xc7a35ticsg324-1L; out-of-context, 10.000 ns clock (fpga/clock.xdc)
+---
+Copied unedited from build/vivado/mantis_top/ and build/vivado_console.txt:
+  vivado_mantis_top_timing.rpt, _utilization.rpt, _utilization_hier.rpt, _drc.rpt,
+  _methodology.rpt, _console.txt
+
+Summary (from those files):
+  setup WNS 0.473 ns, TNS 0.000 ns, 0 failing of 4498 endpoints
+  hold  WHS 0.085 ns, THS 0.000 ns, 0 failing of 4498 endpoints
+  Slice LUTs 1593 of 20800 (7.66 %), of which LUT as memory 70
+  Slice registers 1552 of 41600 (3.73 %)
+  Block RAM tiles 18 of 50 (36 %): each map 8 RAMB36 + 1 RAMB18 (8.5 tiles,
+    against 8 estimated in results/phase-3/cost.txt), event FIFO 1 RAMB36
+    (vivado_mantis_top_utilization_hier.rpt)
+  DSPs 2 of 90
+  Synthesis: 0 errors, 0 critical warnings
+
+Warnings, with reasons (none waived in the constraints):
+  Synth 8-7129: ego_comp_en, gyro_valid and gyro_data have no load in ego_comp.
+    Expected: ego_comp is a pass-through until Phase 6.
+  DRC CFGBVS-1: no CFGBVS/CONFIG_VOLTAGE. Out-of-context run with no I/O
+    placement; set when a full-chip build with pins exists.
+  Methodology TIMING-18 (525): no input or output delays. Out-of-context run;
+    the ports connect to the bridge model, not to pins. Real I/O timing is unknown.
+  Methodology SYNTH-6 (18 checks): "timing of a RAM block might be sub-optimal"
+    on the map and FIFO RAMs, because the RAM output register is not used. Timing still closes; using the output register would add a cycle
+    to every map read.
+
+Not covered: no I/O constraints, no full-chip implementation, no power report.
+The earlier run on 7e66820 missed timing (WNS -1.180 ns, path from the event
+FIFO through the merge into the map's time arithmetic); b9a4e1f fixed that.
+That run's reports were overwritten and are not kept.

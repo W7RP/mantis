@@ -43,6 +43,36 @@ def test_fixed_model_follows_the_float_model_on_a_clean_approach():
     assert abs(first(float_alarm) - first(fixed_alarm)) <= 2
 
 
+def test_config_refuses_a_window_the_rtl_would_clamp():
+    import pytest
+
+    base = FixedConfig.from_float(QUIET, TtcParams(Roi(8, 128), 250_000, 0.1, 1.5, 10, 10))
+    from dataclasses import replace
+
+    for bad in (0, 33):
+        with pytest.raises(ValueError):
+            replace(base, window_ticks=bad)
+
+
+def test_event_stamped_at_a_heartbeat_counts_in_the_tick_it_closes():
+    c = FixedConfig.from_float(QUIET, TtcParams(Roi(8, 128), 250_000, 0.1, 1.5, 10, 10))
+    _, trace = run_fixed(make_inputs([1000, 2000, 2001], [40, 41, 42], [40, 40, 40], duration_us=6000), c)
+    assert list(trace.keep) == [False, True, True]
+    assert list(trace.tick) == [0, 1]
+
+
+def test_gyro_sample_at_a_heartbeat_gates_the_tick_it_closes():
+    from dataclasses import replace
+
+    c = FixedConfig.from_float(QUIET, TtcParams(Roi(8, 128), 250_000, 0.1, 1.5, 10, 10))
+    inp = make_inputs([100], [5], [5], duration_us=10_000)
+    gyro = inp.gyro_q4_12.copy()
+    on_hb = int(np.flatnonzero(inp.gyro_t_us == 4000)[0])
+    gyro[on_hb, 2] = -(c.gate_q4_12 + 1)
+    _, trace = run_fixed(replace(inp, gyro_q4_12=gyro), c)
+    assert list(trace.gate) == [False, True, False, False, False]
+
+
 def test_fixed_filter_treats_a_swept_entry_as_invalid():
     from model.fixed import MAP_UNIT_US, STALE_UNITS
 

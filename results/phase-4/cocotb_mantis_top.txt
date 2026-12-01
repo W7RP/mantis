@@ -1,0 +1,110 @@
+command: bash scripts/test_rtl.sh mantis_top
+commit: 6e1f21d0541c4bd72ab14fc06ac749b569a90fa6
+date: 2026-11-30T23:53:05Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+===== make -C tb/mantis_top 
+make: Entering directory '/home/jdarr/projects/mantis/tb/mantis_top'
+rm -f results.xml
+/usr/local/bin/verilator -cc --exe -Mdir sim_build --top-module mantis_top_tb --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/libs -L/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator" --assert -Wno-fatal -O3 --timing /home/jdarr/projects/mantis/rtl/common/mantis_pkg.sv /home/jdarr/projects/mantis/rtl/common/sync_fifo.sv /home/jdarr/projects/mantis/rtl/event_fifo.sv /home/jdarr/projects/mantis/rtl/tick_sync.sv /home/jdarr/projects/mantis/rtl/common/stream_reg.sv /home/jdarr/projects/mantis/rtl/pixel_age_map.sv /home/jdarr/projects/mantis/rtl/noise_filter.sv /home/jdarr/projects/mantis/rtl/ego_comp.sv /home/jdarr/projects/mantis/rtl/region_motion.sv /home/jdarr/projects/mantis/rtl/looming_detect.sv /home/jdarr/projects/mantis/rtl/mantis_top.sv /home/jdarr/projects/mantis/tb/mantis_top/mantis_top_tb.sv /home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+- V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
+- Verilator: Built from 0.459 MB sources in 13 modules, into 0.747 MB in 10 C++ files needing 0.001 MB
+- Verilator: Walltime 0.040 s (elab=0.003, cvt=0.026, bld=0.000); cpu 0.041 s on 1 threads; alloced 13.531 MB
+make -C sim_build  -f Vtop.mk
+make[1]: Entering directory '/home/jdarr/projects/mantis/tb/mantis_top/sim_build'
+ccache g++  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -Os  -c -o verilator.o /home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+ccache g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -c -o verilated.o /usr/local/share/verilator/include/verilated.cpp
+ccache g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -c -o verilated_dpi.o /usr/local/share/verilator/include/verilated_dpi.cpp
+ccache g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -c -o verilated_vpi.o /usr/local/share/verilator/include/verilated_vpi.cpp
+ccache g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -c -o verilated_timing.o /usr/local/share/verilator/include/verilated_timing.cpp
+ccache g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -c -o verilated_threads.o /usr/local/share/verilator/include/verilated_threads.cpp
+python3 /usr/local/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__DepSet_h84412442__0.cpp Vtop___024root__DepSet_heccd7ead__0.cpp Vtop__Dpi.cpp Vtop___024root__Slow.cpp Vtop___024root__DepSet_h84412442__0__Slow.cpp Vtop___024root__DepSet_heccd7ead__0__Slow.cpp Vtop_mantis_pkg__Slow.cpp Vtop_mantis_pkg__DepSet_hb3bbe0dc__0__Slow.cpp Vtop__Syms.cpp > Vtop__ALL.cpp
+ccache g++ -Os  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable      -fcoroutines -c -o Vtop__ALL.o Vtop__ALL.cpp
+echo "" > Vtop__ALL.verilator_deplist.tmp
+g++    verilator.o verilated.o verilated_dpi.o verilated_vpi.o verilated_timing.o verilated_threads.o Vtop__ALL.a   -Wl,-rpath,/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/libs -L/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator  -pthread -lpthread -latomic   -o Vtop
+rm Vtop__ALL.verilator_deplist.tmp
+make[1]: Leaving directory '/home/jdarr/projects/mantis/tb/mantis_top/sim_build'
+/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:73: Using PLUSARGS is deprecated, please use COCOTB_PLUSARGS instead.
+rm -f results.xml
+COCOTB_TEST_MODULES=test_mantis_top COCOTB_TESTCASE=  COCOTB_TOPLEVEL=mantis_top_tb TOPLEVEL_LANG=verilog       \
+         sim_build/Vtop  --assert -Wno-fatal -O3 --timing +stimdir=/home/jdarr/projects/mantis/build/tb_mantis_top  
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /home/jdarr/projects/mantis/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796082788
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.036 2025-04-27
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_mantis_top.test_matches_fixed_model_on_all_dev_recordings (1/5)
+
+BIT-EXACT SUMMARY
+s1_pole20_v30_1111               events  1330219 dropped      0 | kept   961254 tau   961254 decisions  3289 alarm ticks  390 | compared   2887052 mismatches 0 | max latency    51 cycles
+s1_pole30_v20_1101               events  1256292 dropped      0 | kept   890338 tau   890338 decisions  4031 alarm ticks  370 | compared   2675046 mismatches 0 | max latency    47 cycles
+s1_pole30_v30_wrap_1131          events  1401435 dropped      0 | kept  1047007 tau  1047007 decisions  3097 alarm ticks  417 | compared   3144119 mismatches 0 | max latency    55 cycles
+s1_pole40_v40_1121               events  1829256 dropped      0 | kept  1408047 tau  1408047 decisions  2963 alarm ticks  470 | compared   4227105 mismatches 0 | max latency    42 cycles
+s2_box_left_v20_1201             events  1586683 dropped      0 | kept  1179831 tau  1179831 decisions  3996 alarm ticks  220 | compared   3543490 mismatches 0 | max latency    37 cycles
+s2_box_right_v30_1211            events  1780338 dropped      0 | kept  1359310 tau  1359310 decisions  3259 alarm ticks  347 | compared   4081190 mismatches 0 | max latency    52 cycles
+s2_pole40_left_v30_1221          events  1628319 dropped      0 | kept  1274643 tau  1274643 decisions  3099 alarm ticks  187 | compared   3827029 mismatches 0 | max latency    38 cycles
+s3_box_right_v20_1311            events  1654403 dropped      0 | kept  1004493 tau  1004493 decisions  5250 alarm ticks    0 | compared   3018730 mismatches 0 | max latency    33 cycles
+s3_pole20_right_v40_1321         events  2032852 dropped      0 | kept  1520153 tau  1520153 decisions  4250 alarm ticks    0 | compared   4564710 mismatches 0 | max latency    44 cycles
+s3_pole30_left_v30_1301          events  1462375 dropped      0 | kept   972132 tau   972132 decisions  4500 alarm ticks    0 | compared   2920897 mismatches 0 | max latency    32 cycles
+s4_constant_v20_1411             events  2024276 dropped      0 | kept  1194904 tau  1194904 decisions  7500 alarm ticks    0 | compared   3592213 mismatches 0 | max latency    38 cycles
+s4_sine_pole_aside_v30_1421      events  3562438 dropped      0 | kept  2460154 tau  2460154 decisions  7500 alarm ticks    0 | compared   7387963 mismatches 0 | max latency    35 cycles
+s4_sine_v20_1401                 events  2563969 dropped      0 | kept  1656420 tau  1656420 decisions  7500 alarm ticks    0 | compared   4976761 mismatches 0 | max latency    37 cycles
+s5_sine_box_v20_1531             events  4316263 dropped      0 | kept  3544475 tau  3544475 decisions  3997 alarm ticks   51 | compared  10637423 mismatches 0 | max latency    46 cycles
+s5_sine_pole20_v40_1521          events  2108813 dropped      0 | kept  1661667 tau  1661667 decisions  2977 alarm ticks    0 | compared   4987979 mismatches 0 | max latency    36 cycles
+s5_sine_pole30_v20_1501          events  2420804 dropped      0 | kept  1872150 tau  1872150 decisions  4022 alarm ticks    0 | compared   5620473 mismatches 0 | max latency    39 cycles
+s5_sine_pole40_v30_1511          events  2296497 dropped      0 | kept  1796309 tau  1796309 decisions  3270 alarm ticks   14 | compared   5392198 mismatches 0 | max latency    45 cycles
+s6_cluttered_none_v20_1621       events  1373286 dropped      0 | kept   755951 tau   755951 decisions  7500 alarm ticks    0 | compared   2275354 mismatches 0 | max latency    29 cycles
+s6_cluttered_pole_v30_1611       events  1541972 dropped      0 | kept  1129878 tau  1129878 decisions  3277 alarm ticks  372 | compared   3392912 mismatches 0 | max latency    41 cycles
+s6_lowcontrast_pole_v20_1601     events   972634 dropped      0 | kept   632548 tau   632548 decisions  4021 alarm ticks  217 | compared   1901666 mismatches 0 | max latency    35 cycles
+s7_camera_stop_v20_1701          events   883017 dropped      0 | kept   550592 tau   550592 decisions  4000 alarm ticks    0 | compared   1655777 mismatches 0 | max latency    31 cycles
+s7_gyro_stop_v30_1711            events  1215725 dropped      0 | kept   803918 tau   803918 decisions  4000 alarm ticks    0 | compared   2415755 mismatches 0 | max latency    51 cycles
+TOTAL (ALL) recordings 22 compared 89125842 mismatches 0 dropped 0
+13249134795.00ns INFO     cocotb.regression                  test_mantis_top.test_matches_fixed_model_on_all_dev_recordings passed
+13249134795.00ns INFO     cocotb.regression                  running test_mantis_top.test_no_drops_at_p99_rate (2/5)
+                                                            R3: replay the busiest dev recording in real time; dropped stays 0.
+
+R3 REAL-TIME REPLAY
+s5_sine_box_v20_1531 (real time) events  4316263 dropped      0 | kept  3544475 tau  3544475 decisions  3997 alarm ticks   51 | compared  10637423 mismatches 0 | max latency    12 cycles
+21246300675.00ns INFO     cocotb.regression                  test_mantis_top.test_no_drops_at_p99_rate passed
+21246300675.00ns INFO     cocotb.regression                  running test_mantis_top.test_dropped_equals_offered_minus_accepted (3/5)
+                                                            R4: release each batch's events back to back so the FIFO overflows.
+
+R4 BURST offered 30921 accepted 29944 dropped 977
+21348472975.00ns INFO     cocotb.regression                  test_mantis_top.test_dropped_equals_offered_minus_accepted passed
+21348472975.00ns INFO     cocotb.regression                  running test_mantis_top.test_counts_hold_when_streaming_starts_during_the_map_clear (4/5)
+                                                            The busiest recording's first 60 ms, in real time, starting right after
+
+START DURING CLEAR offered 9489 accepted 9489 dropped 0 decisions 29
+21411471035.00ns INFO     cocotb.regression                  test_mantis_top.test_counts_hold_when_streaming_starts_during_the_map_clear passed
+21411471035.00ns INFO     cocotb.regression                  running test_mantis_top.test_decision_latency_within_bound (5/5)
+                                                            R5: heartbeat to decision, at the R3 rate, while the alarm rises and clears.
+
+R5 LATENCY events/s 2.69e+06 alarm rises 28 clears 28 decisions 2222 max latency 3251 cycles
+r5 synthetic (real time)         events 11967392 dropped      0 | kept    43668 tau    43668 decisions  2222 alarm ticks  244 | compared    133227 mismatches 0 | max latency  3251 cycles
+25858636915.00ns WARNING  cocotb.regression                  test_mantis_top.test_decision_latency_within_bound failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/jdarr/projects/mantis/tb/mantis_top/test_mantis_top.py", line 218, in test_decision_latency_within_bound
+                                                            assert max(out.latency) <= R5_MAX_CYCLES
+                                                        AssertionError: assert 3251 <= 2000
+                                                         +  where 3251 = max([12, 12, 12, 12, 12, 12, ...])
+                                                         +    where [12, 12, 12, 12, 12, 12, ...] = Output(kept=[31474, 31506, 30966, 35062, 31986, 32018, 30970, 35066, 32498, 32530, 30974, 35070, 33010, 33042, 30978, ...12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12], counters=62138251900869725692613458168002425915566, cycles=2585863691).latency
+25858636915.00ns INFO     cocotb.regression                  *************************************************************************************************************************************
+                                                        ** TEST                                                                         STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************************************************
+                                                        ** test_mantis_top.test_matches_fixed_model_on_all_dev_recordings                PASS   13249134795.00        1047.58   12647413.36  **
+                                                        ** test_mantis_top.test_no_drops_at_p99_rate                                     PASS   7997165880.00         526.89   15178042.33  **
+                                                        ** test_mantis_top.test_dropped_equals_offered_minus_accepted                    PASS   102172300.00           7.78   13126776.71  **
+                                                        ** test_mantis_top.test_counts_hold_when_streaming_starts_during_the_map_clear   PASS    62998060.00           5.26   11977284.80  **
+                                                        ** test_mantis_top.test_decision_latency_within_bound                            FAIL   4447165880.00         316.17   14065955.23  **
+                                                        *************************************************************************************************************************************
+                                                        ** TESTS=5 PASS=4 FAIL=1 SKIP=0                                                         25858636915.00        1903.68   13583505.23  **
+                                                        *************************************************************************************************************************************
+- :0: Verilog $finish
+make: *** [/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:74: results.xml] Error 1
+make: Leaving directory '/home/jdarr/projects/mantis/tb/mantis_top'
+===== summary
+FAIL  tb/mantis_top 
+--- exit status 1

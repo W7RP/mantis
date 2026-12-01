@@ -1,0 +1,369 @@
+command: bash scripts/test_rtl.sh smoke event_fifo tick_sync pixel_age_map noise_filter ego_comp region_motion looming_detect
+commit: 6e1f21d0541c4bd72ab14fc06ac749b569a90fa6
+date: 2026-11-30T23:50:55Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+===== make -C tb/smoke 
+make: Entering directory '/home/jdarr/projects/mantis/tb/smoke'
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_smoke COCOTB_TESTCASE=  COCOTB_TOPLEVEL=smoke_counter TOPLEVEL_LANG=verilog       \
+         sim_build/Vtop     
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /home/jdarr/projects/mantis/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796082655
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.036 2025-04-27
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_smoke.counts_only_when_enabled (1/1)
+    95.00ns INFO     cocotb.regression                  test_smoke.counts_only_when_enabled passed
+    95.00ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_smoke.counts_only_when_enabled   PASS          95.00           0.00     298723.35  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                        95.00           0.00     164447.78  **
+                                                        *********************************************************************************************
+- :0: Verilog $finish
+make: Leaving directory '/home/jdarr/projects/mantis/tb/smoke'
+===== make -C tb/event_fifo 
+make: Entering directory '/home/jdarr/projects/mantis/tb/event_fifo'
+rm -f results_d16_c32.xml
+rm -f results_d16_c32.xml
+COCOTB_TEST_MODULES=test_event_fifo COCOTB_TESTCASE=  COCOTB_TOPLEVEL=event_fifo TOPLEVEL_LANG=verilog       \
+         sim_build/d16_c32/Vtop  --assert -Wno-fatal -GDEPTH=16 -GCNT_W=32   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /home/jdarr/projects/mantis/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796082656
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.036 2025-04-27
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_event_fifo.test_passes_events_in_order_with_gaps_and_back_pressure (1/4)
+ 30735.00ns INFO     cocotb.regression                  test_event_fifo.test_passes_events_in_order_with_gaps_and_back_pressure passed
+ 30735.00ns INFO     cocotb.regression                  running test_event_fifo.test_drops_and_counts_when_full (2/4)
+ 31890.00ns INFO     cocotb.regression                  test_event_fifo.test_drops_and_counts_when_full passed
+ 31890.00ns INFO     cocotb.regression                  skipping test_event_fifo.test_drop_counter_saturates (3/4)
+ 31890.00ns INFO     cocotb.regression                  running test_event_fifo.test_reset_mid_stream_empties_and_clears_counters (4/4)
+ 44645.00ns INFO     cocotb.regression                  test_event_fifo.test_reset_mid_stream_empties_and_clears_counters passed
+ 44645.00ns INFO     cocotb.regression                  *********************************************************************************************************************************
+                                                        ** TEST                                                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************************************************
+                                                        ** test_event_fifo.test_passes_events_in_order_with_gaps_and_back_pressure   PASS       30735.00           0.05     670725.81  **
+                                                        ** test_event_fifo.test_drops_and_counts_when_full                           PASS        1155.00           0.00     700285.63  **
+                                                        ** test_event_fifo.test_drop_counter_saturates                               SKIP           0.00           0.00          -.--  **
+                                                        ** test_event_fifo.test_reset_mid_stream_empties_and_clears_counters         PASS       12755.00           0.02     675352.84  **
+                                                        *********************************************************************************************************************************
+                                                        ** TESTS=4 PASS=3 FAIL=0 SKIP=1                                                         44645.00           0.07     666333.31  **
+                                                        *********************************************************************************************************************************
+- :0: Verilog $finish
+make: Leaving directory '/home/jdarr/projects/mantis/tb/event_fifo'
+===== make -C tb/event_fifo CNT_W=4
+make: Entering directory '/home/jdarr/projects/mantis/tb/event_fifo'
+rm -f results_d16_c4.xml
+rm -f results_d16_c4.xml
+COCOTB_TEST_MODULES=test_event_fifo COCOTB_TESTCASE=  COCOTB_TOPLEVEL=event_fifo TOPLEVEL_LANG=verilog       \
+         sim_build/d16_c4/Vtop  --assert -Wno-fatal -GDEPTH=16 -GCNT_W=4   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /home/jdarr/projects/mantis/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796082657
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.036 2025-04-27
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  skipping test_event_fifo.test_passes_events_in_order_with_gaps_and_back_pressure (1/4)
+     0.00ns INFO     cocotb.regression                  skipping test_event_fifo.test_drops_and_counts_when_full (2/4)
+     0.00ns INFO     cocotb.regression                  running test_event_fifo.test_drop_counter_saturates (3/4)
+   665.00ns INFO     cocotb.regression                  test_event_fifo.test_drop_counter_saturates passed
+   665.00ns INFO     cocotb.regression                  skipping test_event_fifo.test_reset_mid_stream_empties_and_clears_counters (4/4)
+   665.00ns INFO     cocotb.regression                  *********************************************************************************************************************************
+                                                        ** TEST                                                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************************************************
+                                                        ** test_event_fifo.test_passes_events_in_order_with_gaps_and_back_pressure   SKIP           0.00           0.00          -.--  **
+                                                        ** test_event_fifo.test_drops_and_counts_when_full                           SKIP           0.00           0.00          -.--  **
+                                                        ** test_event_fifo.test_drop_counter_saturates                               PASS         665.00           0.00     503911.95  **
+                                                        ** test_event_fifo.test_reset_mid_stream_empties_and_clears_counters         SKIP           0.00           0.00          -.--  **
+                                                        *********************************************************************************************************************************
+                                                        ** TESTS=4 PASS=1 FAIL=0 SKIP=3                                                           665.00           0.00     391864.31  **
+                                                        *********************************************************************************************************************************
+- :0: Verilog $finish
+make: Leaving directory '/home/jdarr/projects/mantis/tb/event_fifo'
+===== make -C tb/tick_sync 
+make: Entering directory '/home/jdarr/projects/mantis/tb/tick_sync'
+rm -f results_delay0.xml
+rm -f results_delay0.xml
+COCOTB_TEST_MODULES=test_tick_sync COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tick_sync_tb TOPLEVEL_LANG=verilog       \
+         sim_build/delay0/Vtop  --assert -Wno-fatal -GEXTRA_EVENT_DELAY=0   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /home/jdarr/projects/mantis/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796082658
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.036 2025-04-27
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_tick_sync.test_events_and_markers_keep_arrival_order (1/4)
+ 64015.00ns INFO     cocotb.regression                  test_tick_sync.test_events_and_markers_keep_arrival_order passed
+ 64015.00ns INFO     cocotb.regression                  running test_tick_sync.test_sample_in_the_heartbeat_cycle_belongs_to_the_closing_tick (2/4)
+ 64560.00ns INFO     cocotb.regression                  test_tick_sync.test_sample_in_the_heartbeat_cycle_belongs_to_the_closing_tick passed
+ 64560.00ns INFO     cocotb.regression                  running test_tick_sync.test_empty_ticks_still_close_and_heartbeats_are_counted (3/4)
+ 71575.00ns INFO     cocotb.regression                  test_tick_sync.test_empty_ticks_still_close_and_heartbeats_are_counted passed
+ 71575.00ns INFO     cocotb.regression                  running test_tick_sync.test_reset_mid_stream_restarts_ticks_cleanly (4/4)
+110610.00ns INFO     cocotb.regression                  test_tick_sync.test_reset_mid_stream_restarts_ticks_cleanly passed
+110610.00ns INFO     cocotb.regression                  ***************************************************************************************************************************************
+                                                        ** TEST                                                                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************************************************
+                                                        ** test_tick_sync.test_events_and_markers_keep_arrival_order                       PASS       64015.00           0.12     512982.32  **
+                                                        ** test_tick_sync.test_sample_in_the_heartbeat_cycle_belongs_to_the_closing_tick   PASS         545.00           0.00     909532.40  **
+                                                        ** test_tick_sync.test_empty_ticks_still_close_and_heartbeats_are_counted          PASS        7015.00           0.01     624279.11  **
+                                                        ** test_tick_sync.test_reset_mid_stream_restarts_ticks_cleanly                     PASS       39035.00           0.07     543184.50  **
+                                                        ***************************************************************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                                              110610.00           0.21     528281.23  **
+                                                        ***************************************************************************************************************************************
+- :0: Verilog $finish
+make: Leaving directory '/home/jdarr/projects/mantis/tb/tick_sync'
+===== make -C tb/tick_sync DELAY=1
+make: Entering directory '/home/jdarr/projects/mantis/tb/tick_sync'
+rm -f results_delay1.xml
+rm -f results_delay1.xml
+COCOTB_TEST_MODULES=test_tick_sync COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tick_sync_tb TOPLEVEL_LANG=verilog       \
+         sim_build/delay1/Vtop  --assert -Wno-fatal -GEXTRA_EVENT_DELAY=1   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /home/jdarr/projects/mantis/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796082659
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.036 2025-04-27
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_tick_sync.test_events_and_markers_keep_arrival_order (1/4)
+ 64015.00ns INFO     cocotb.regression                  test_tick_sync.test_events_and_markers_keep_arrival_order passed
+ 64015.00ns INFO     cocotb.regression                  running test_tick_sync.test_sample_in_the_heartbeat_cycle_belongs_to_the_closing_tick (2/4)
+ 64560.00ns INFO     cocotb.regression                  test_tick_sync.test_sample_in_the_heartbeat_cycle_belongs_to_the_closing_tick passed
+ 64560.00ns INFO     cocotb.regression                  running test_tick_sync.test_empty_ticks_still_close_and_heartbeats_are_counted (3/4)
+ 71575.00ns INFO     cocotb.regression                  test_tick_sync.test_empty_ticks_still_close_and_heartbeats_are_counted passed
+ 71575.00ns INFO     cocotb.regression                  running test_tick_sync.test_reset_mid_stream_restarts_ticks_cleanly (4/4)
+110610.00ns INFO     cocotb.regression                  test_tick_sync.test_reset_mid_stream_restarts_ticks_cleanly passed
+110610.00ns INFO     cocotb.regression                  ***************************************************************************************************************************************
+                                                        ** TEST                                                                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************************************************
+                                                        ** test_tick_sync.test_events_and_markers_keep_arrival_order                       PASS       64015.00           0.12     540220.48  **
+                                                        ** test_tick_sync.test_sample_in_the_heartbeat_cycle_belongs_to_the_closing_tick   PASS         545.00           0.00     852755.03  **
+                                                        ** test_tick_sync.test_empty_ticks_still_close_and_heartbeats_are_counted          PASS        7015.00           0.02     394961.99  **
+                                                        ** test_tick_sync.test_reset_mid_stream_restarts_ticks_cleanly                     PASS       39035.00           0.08     510670.37  **
+                                                        ***************************************************************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                                              110610.00           0.21     514729.71  **
+                                                        ***************************************************************************************************************************************
+- :0: Verilog $finish
+make: Leaving directory '/home/jdarr/projects/mantis/tb/tick_sync'
+===== make -C tb/pixel_age_map K=8
+make: Entering directory '/home/jdarr/projects/mantis/tb/pixel_age_map'
+rm -f results_k8.xml
+rm -f results_k8.xml
+COCOTB_TEST_MODULES=test_pixel_age_map COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pixel_age_map TOPLEVEL_LANG=verilog       \
+         sim_build/k8/Vtop  --assert -Wno-fatal -GK=8   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /home/jdarr/projects/mantis/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796082660
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.036 2025-04-27
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_pixel_age_map.test_ages_match_the_ideal_map_with_gaps_and_back_pressure (1/4)
+987695.00ns INFO     cocotb.regression                  test_pixel_age_map.test_ages_match_the_ideal_map_with_gaps_and_back_pressure passed
+987695.00ns INFO     cocotb.regression                  running test_pixel_age_map.test_long_silences_and_the_32_bit_wrap_read_exactly (2/4)
+3237480.00ns INFO     cocotb.regression                  test_pixel_age_map.test_long_silences_and_the_32_bit_wrap_read_exactly passed
+3237480.00ns INFO     cocotb.regression                  running test_pixel_age_map.test_marker_time_alone_keeps_the_sweeper_going (3/4)
+                                                            Events stop but tick markers carry gyro time on: a stamp older than one
+13910585.00ns INFO     cocotb.regression                  test_pixel_age_map.test_marker_time_alone_keeps_the_sweeper_going passed
+13910585.00ns INFO     cocotb.regression                  running test_pixel_age_map.test_reset_mid_stream_clears_the_map (4/4)
+14259530.00ns INFO     cocotb.regression                  test_pixel_age_map.test_reset_mid_stream_clears_the_map passed
+14259530.00ns INFO     cocotb.regression                  **************************************************************************************************************************************
+                                                        ** TEST                                                                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************************************************
+                                                        ** test_pixel_age_map.test_ages_match_the_ideal_map_with_gaps_and_back_pressure   PASS      987695.00           1.05     941115.16  **
+                                                        ** test_pixel_age_map.test_long_silences_and_the_32_bit_wrap_read_exactly         PASS     2249785.00           2.32     971770.22  **
+                                                        ** test_pixel_age_map.test_marker_time_alone_keeps_the_sweeper_going              PASS    10673105.00          10.89     980045.49  **
+                                                        ** test_pixel_age_map.test_reset_mid_stream_clears_the_map                        PASS      348945.00           0.35     988193.16  **
+                                                        **************************************************************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                                           14259530.00          14.61     976067.50  **
+                                                        **************************************************************************************************************************************
+- :0: Verilog $finish
+make: Leaving directory '/home/jdarr/projects/mantis/tb/pixel_age_map'
+===== make -C tb/pixel_age_map K=4
+make: Entering directory '/home/jdarr/projects/mantis/tb/pixel_age_map'
+rm -f results_k4.xml
+rm -f results_k4.xml
+COCOTB_TEST_MODULES=test_pixel_age_map COCOTB_TESTCASE=  COCOTB_TOPLEVEL=pixel_age_map TOPLEVEL_LANG=verilog       \
+         sim_build/k4/Vtop  --assert -Wno-fatal -GK=4   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /home/jdarr/projects/mantis/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796082677
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.036 2025-04-27
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_pixel_age_map.test_ages_match_the_ideal_map_with_gaps_and_back_pressure (1/4)
+880105.00ns INFO     cocotb.regression                  test_pixel_age_map.test_ages_match_the_ideal_map_with_gaps_and_back_pressure passed
+880105.00ns INFO     cocotb.regression                  running test_pixel_age_map.test_long_silences_and_the_32_bit_wrap_read_exactly (2/4)
+3089210.00ns INFO     cocotb.regression                  test_pixel_age_map.test_long_silences_and_the_32_bit_wrap_read_exactly passed
+3089210.00ns INFO     cocotb.regression                  running test_pixel_age_map.test_marker_time_alone_keeps_the_sweeper_going (3/4)
+                                                            Events stop but tick markers carry gyro time on: a stamp older than one
+13762235.00ns INFO     cocotb.regression                  test_pixel_age_map.test_marker_time_alone_keeps_the_sweeper_going passed
+13762235.00ns INFO     cocotb.regression                  running test_pixel_age_map.test_reset_mid_stream_clears_the_map (4/4)
+14109080.00ns INFO     cocotb.regression                  test_pixel_age_map.test_reset_mid_stream_clears_the_map passed
+14109080.00ns INFO     cocotb.regression                  **************************************************************************************************************************************
+                                                        ** TEST                                                                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************************************************
+                                                        ** test_pixel_age_map.test_ages_match_the_ideal_map_with_gaps_and_back_pressure   PASS      880105.00           0.92     959199.08  **
+                                                        ** test_pixel_age_map.test_long_silences_and_the_32_bit_wrap_read_exactly         PASS     2209105.00           2.23     991816.93  **
+                                                        ** test_pixel_age_map.test_marker_time_alone_keeps_the_sweeper_going              PASS    10673025.00          10.76     992372.42  **
+                                                        ** test_pixel_age_map.test_reset_mid_stream_clears_the_map                        PASS      346845.00           0.35     999098.28  **
+                                                        **************************************************************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                                           14109080.00          14.25     990247.05  **
+                                                        **************************************************************************************************************************************
+- :0: Verilog $finish
+make: Leaving directory '/home/jdarr/projects/mantis/tb/pixel_age_map'
+===== make -C tb/noise_filter 
+make: Entering directory '/home/jdarr/projects/mantis/tb/noise_filter'
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_noise_filter COCOTB_TESTCASE=  COCOTB_TOPLEVEL=noise_filter TOPLEVEL_LANG=verilog       \
+         sim_build/Vtop  --assert -Wno-fatal   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /home/jdarr/projects/mantis/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796082692
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.036 2025-04-27
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_noise_filter.test_keeps_exactly_the_events_the_model_keeps (1/3)
+23690715.00ns INFO     cocotb.regression                  test_noise_filter.test_keeps_exactly_the_events_the_model_keeps passed
+23690715.00ns INFO     cocotb.regression                  running test_noise_filter.test_keeps_exactly_the_model_events_across_the_32_bit_wrap (2/3)
+46892070.00ns INFO     cocotb.regression                  test_noise_filter.test_keeps_exactly_the_model_events_across_the_32_bit_wrap passed
+46892070.00ns INFO     cocotb.regression                  running test_noise_filter.test_reset_mid_stream_forgets_every_neighbour (3/3)
+47223785.00ns INFO     cocotb.regression                  test_noise_filter.test_reset_mid_stream_forgets_every_neighbour passed
+47223785.00ns INFO     cocotb.regression                  **************************************************************************************************************************************
+                                                        ** TEST                                                                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************************************************
+                                                        ** test_noise_filter.test_keeps_exactly_the_events_the_model_keeps                PASS    23690715.00          23.52    1007379.21  **
+                                                        ** test_noise_filter.test_keeps_exactly_the_model_events_across_the_32_bit_wrap   PASS    23201355.00          23.36     993241.76  **
+                                                        ** test_noise_filter.test_reset_mid_stream_forgets_every_neighbour                PASS      331715.00           0.32    1051983.65  **
+                                                        **************************************************************************************************************************************
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                                                           47223785.00          47.19    1000663.40  **
+                                                        **************************************************************************************************************************************
+- :0: Verilog $finish
+make: Leaving directory '/home/jdarr/projects/mantis/tb/noise_filter'
+===== make -C tb/ego_comp 
+make: Entering directory '/home/jdarr/projects/mantis/tb/ego_comp'
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_ego_comp COCOTB_TESTCASE=  COCOTB_TOPLEVEL=ego_comp TOPLEVEL_LANG=verilog       \
+         sim_build/Vtop  --assert -Wno-fatal   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /home/jdarr/projects/mantis/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796082743
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.036 2025-04-27
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_ego_comp.test_passes_items_unchanged_with_compensation_off_and_on (1/2)
+ 89105.00ns INFO     cocotb.regression                  test_ego_comp.test_passes_items_unchanged_with_compensation_off_and_on passed
+ 89105.00ns INFO     cocotb.regression                  running test_ego_comp.test_reset_mid_stream_empties_the_register (2/2)
+ 94100.00ns INFO     cocotb.regression                  test_ego_comp.test_reset_mid_stream_empties_the_register passed
+ 94100.00ns INFO     cocotb.regression                  ********************************************************************************************************************************
+                                                        ** TEST                                                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************************************************
+                                                        ** test_ego_comp.test_passes_items_unchanged_with_compensation_off_and_on   PASS       89105.00           0.17     520447.58  **
+                                                        ** test_ego_comp.test_reset_mid_stream_empties_the_register                 PASS        4995.00           0.01     543321.25  **
+                                                        ********************************************************************************************************************************
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                                                        94100.00           0.18     520288.69  **
+                                                        ********************************************************************************************************************************
+- :0: Verilog $finish
+make: Leaving directory '/home/jdarr/projects/mantis/tb/ego_comp'
+===== make -C tb/region_motion 
+make: Entering directory '/home/jdarr/projects/mantis/tb/region_motion'
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_region_motion COCOTB_TESTCASE=  COCOTB_TOPLEVEL=region_motion TOPLEVEL_LANG=verilog       \
+         sim_build/Vtop  --assert -Wno-fatal   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /home/jdarr/projects/mantis/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796082744
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.036 2025-04-27
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_region_motion.test_tau_and_tick_counts_match_the_model (1/4)
+9317265.00ns INFO     cocotb.regression                  test_region_motion.test_tau_and_tick_counts_match_the_model passed
+9317265.00ns INFO     cocotb.regression                  running test_region_motion.test_tau_and_tick_counts_match_the_model_across_the_32_bit_wrap (2/4)
+23070120.00ns INFO     cocotb.regression                  test_region_motion.test_tau_and_tick_counts_match_the_model_across_the_32_bit_wrap passed
+23070120.00ns INFO     cocotb.regression                  running test_region_motion.test_empty_ticks_report_zero_counts (3/4)
+23398475.00ns INFO     cocotb.regression                  test_region_motion.test_empty_ticks_report_zero_counts passed
+23398475.00ns INFO     cocotb.regression                  running test_region_motion.test_reset_mid_stream_clears_counts (4/4)
+35209970.00ns INFO     cocotb.regression                  test_region_motion.test_reset_mid_stream_clears_counts passed
+35209970.00ns INFO     cocotb.regression                  ********************************************************************************************************************************************
+                                                        ** TEST                                                                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************************************************************
+                                                        ** test_region_motion.test_tau_and_tick_counts_match_the_model                          PASS     9317265.00          10.37     898487.03  **
+                                                        ** test_region_motion.test_tau_and_tick_counts_match_the_model_across_the_32_bit_wrap   PASS    13752855.00          14.95     920092.21  **
+                                                        ** test_region_motion.test_empty_ticks_report_zero_counts                               PASS      328355.00           0.32    1028524.25  **
+                                                        ** test_region_motion.test_reset_mid_stream_clears_counts                               PASS    11811495.00          12.57     939843.31  **
+                                                        ********************************************************************************************************************************************
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                                                 35209970.00          38.20     921606.66  **
+                                                        ********************************************************************************************************************************************
+- :0: Verilog $finish
+make: Leaving directory '/home/jdarr/projects/mantis/tb/region_motion'
+===== make -C tb/looming_detect 
+make: Entering directory '/home/jdarr/projects/mantis/tb/looming_detect'
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_looming_detect COCOTB_TESTCASE=  COCOTB_TOPLEVEL=looming_detect TOPLEVEL_LANG=verilog       \
+         sim_build/Vtop  --assert -Wno-fatal   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /home/jdarr/projects/mantis/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796082784
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/jdarr/projects/mantis/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.036 2025-04-27
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_looming_detect.test_decisions_match_the_model_for_the_chosen_config (1/3)
+ 15735.00ns INFO     cocotb.regression                  test_looming_detect.test_decisions_match_the_model_for_the_chosen_config passed
+ 15735.00ns INFO     cocotb.regression                  running test_looming_detect.test_decisions_match_the_model_at_window_and_hold_limits (2/3)
+ 79090.00ns INFO     cocotb.regression                  test_looming_detect.test_decisions_match_the_model_at_window_and_hold_limits passed
+ 79090.00ns INFO     cocotb.regression                  running test_looming_detect.test_window_out_of_range_is_clamped (3/3)
+110665.00ns INFO     cocotb.regression                  test_looming_detect.test_window_out_of_range_is_clamped passed
+110665.00ns INFO     cocotb.regression                  **************************************************************************************************************************************
+                                                        ** TEST                                                                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************************************************
+                                                        ** test_looming_detect.test_decisions_match_the_model_for_the_chosen_config       PASS       15735.00           0.02     752394.97  **
+                                                        ** test_looming_detect.test_decisions_match_the_model_at_window_and_hold_limits   PASS       63355.00           0.08     764855.31  **
+                                                        ** test_looming_detect.test_window_out_of_range_is_clamped                        PASS       31575.00           0.04     785138.35  **
+                                                        **************************************************************************************************************************************
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                                                             110665.00           0.14     765269.69  **
+                                                        **************************************************************************************************************************************
+- :0: Verilog $finish
+make: Leaving directory '/home/jdarr/projects/mantis/tb/looming_detect'
+===== summary
+PASS  tb/smoke 
+PASS  tb/event_fifo 
+PASS  tb/event_fifo CNT_W=4
+PASS  tb/tick_sync 
+PASS  tb/tick_sync DELAY=1
+PASS  tb/pixel_age_map K=8
+PASS  tb/pixel_age_map K=4
+PASS  tb/noise_filter 
+PASS  tb/ego_comp 
+PASS  tb/region_motion 
+PASS  tb/looming_detect 
+--- exit status 0
