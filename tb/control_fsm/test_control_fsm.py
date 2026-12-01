@@ -276,6 +276,9 @@ async def test_matches_reference_on_random_streams(dut):
     rng = make_rng(dut)
     await start(dut, IDLE)
     ref = Reference(TIMEOUT)
+    # start() releases reset at a falling edge, so one idle rising edge comes
+    # before the loop's first one.
+    ref.edge(0, 0, 0, 0, 0)
     checked = 0
     seen_states = {ref.state}
     for segment in range(200):
