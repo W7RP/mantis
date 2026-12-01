@@ -39,7 +39,6 @@ STARTUP_TIMEOUT_S = 60.0
 ODOM_TIMEOUT_S = 10.0
 SERVICE_TIMEOUT_MS = 30_000
 STEP_ATTEMPTS = 3
-RETRY_CHECK_S = 1.0
 
 
 _plants_started = 0
@@ -101,6 +100,7 @@ class Plant:
         self._lock = threading.Lock()
         self._cv = threading.Condition(self._lock)
         self._state: State | None = None
+        self._max_t_ns = 0
         if not self._node.subscribe(Odometry, TRUTH_TOPIC, self._on_odometry):
             raise RuntimeError(f"cannot subscribe to {TRUTH_TOPIC}")
         self.camera = Frames([], [])
@@ -118,6 +118,7 @@ class Plant:
         p, q = msg.pose.position, msg.pose.orientation
         with self._cv:
             self._state = State(t_ns, p.x, p.y, p.z, yaw_from_quaternion(q.w, q.x, q.y, q.z))
+            self._max_t_ns = max(self._max_t_ns, t_ns)
             self._cv.notify_all()
 
     def _on_image(self, msg, frames: Frames) -> None:
@@ -166,18 +167,21 @@ class Plant:
         """Advance exactly one camera period and return the odometry at the new time."""
         target = self.t_ns + STEP_NS
         steps = round(STEP_NS / (PHYSICS_STEP_S * NS_PER_S))
+        with self._lock:
+            if self._max_t_ns > self.t_ns:
+                raise RuntimeError(f"the world ran ahead to {self._max_t_ns} ns while paused at {self.t_ns} ns")
         for _ in range(STEP_ATTEMPTS):
             if self._control(multi_step=steps):
                 break
-            # gz-transport occasionally fails a request (about once in 10,000
-            # steps here). If Gazebo stepped anyway, odometry shows it; only a
-            # step that did not happen is asked for again, so none is doubled.
+            # gz-transport occasionally fails a request (13 times in one
+            # 5,250-step run under load). If Gazebo stepped anyway, odometry
+            # shows it, so wait as long as for any step before asking again;
+            # a step doubled after all is caught by the check above.
+            self.retries += 1
             with self._cv:
                 if self._cv.wait_for(lambda: self._state is not None and self._state.t_ns >= target,
-                                     RETRY_CHECK_S):
-                    self.retries += 1
+                                     ODOM_TIMEOUT_S):
                     break
-            self.retries += 1
         else:
             raise RuntimeError(f"Gazebo refused the step to {target} ns; gazebo.log ends:\n{self._log_tail()}")
         with self._cv:
