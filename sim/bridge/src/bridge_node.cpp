@@ -108,6 +108,7 @@ class BridgeNode : public rclcpp::Node {
     cfg_.tau_max = static_cast<int32_t>(declare_parameter<int64_t>("cfg.tau_max"));
     cfg_.window_ticks = cfg_param("window_ticks");
     cfg_.count_threshold = cfg_param("count_threshold");
+    cfg_.lever_min = cfg_param("lever_min");
     // With the baseline flying, mantis_top's own detector must never brake;
     // its start-up brake and source timeouts still apply.
     if (detector_ == "baseline") cfg_.count_threshold = kCountThresholdMax;

@@ -62,6 +62,8 @@ class FixedConfig:
     tau_max: int
     window_ticks: int
     count_threshold: int
+    # Half pixels: an axis term counts only where |centred coordinate| >= this (decision 41).
+    lever_min: int = 0
 
     # The RTL holds up to 32 ticks and clamps cfg_t.window_ticks into 1..32
     # (decision 35); the model refuses values it would not reproduce.
@@ -86,6 +88,8 @@ class FixedConfig:
             tau_max=s_to_ttc_units(p.tau_max_s),
             window_ticks=p.window_ticks,
             count_threshold=p.count_threshold,
+            # |x - CENTRE_PX| >= L is |centred(x)| >= 2L, and centred values are integers.
+            lever_min=int(np.ceil(2 * p.lever_min_px)),
         )
 
 
@@ -146,7 +150,10 @@ def run(inp: Inputs, c: FixedConfig) -> tuple[Decisions, FixedTrace]:
     left, right, up, down = (neighbour_age(ts, units_k, dx, dy) for dx, dy in AXIS_NEIGHBOURS)
     gx = np.where(np.minimum(left, right) <= c.age_max, np.where(left <= right, left, -right), 0)
     gy = np.where(np.minimum(up, down) <= c.age_max, np.where(up <= down, up, -down), 0)
-    tau = gx * centred(x) + gy * centred(y)
+    cx, cy = centred(x), centred(y)
+    gx = np.where(np.abs(cx) >= c.lever_min, gx, 0)
+    gy = np.where(np.abs(cy) >= c.lever_min, gy, 0)
+    tau = gx * cx + gy * cy
     looming = (tau >= c.tau_min) & (tau <= c.tau_max)
 
     n = hb_rel.size

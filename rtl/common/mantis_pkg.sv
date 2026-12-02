@@ -98,6 +98,7 @@ package mantis_pkg;
     logic signed [TTC_W-1:0]  tau_max;
     logic [5:0]               window_ticks;     // 1 to WINDOW_TICKS_MAX; others are clamped
     logic [WINDOW_CNT_W-1:0]  count_threshold;
+    logic [CENTRED_W-2:0]     lever_min;        // half pixels; an axis term counts only where |2c - 127| >= this
   } cfg_t;
 
   // Internal stream word: an event, or a tick marker that closes a tick.

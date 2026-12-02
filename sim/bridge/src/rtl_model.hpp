@@ -27,6 +27,7 @@ struct RtlConfig {
   int32_t tau_max = 0;
   uint32_t window_ticks = 0;
   uint32_t count_threshold = 0;
+  uint32_t lever_min = 0;
 };
 
 struct Decision {

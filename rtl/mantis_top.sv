@@ -104,6 +104,7 @@ module mantis_top
     .age_max     (cfg.age_max),
     .tau_min     (cfg.tau_min),
     .tau_max     (cfg.tau_max),
+    .lever_min   (cfg.lever_min),
     .in_valid    (ego_valid),
     .in_ready    (ego_ready),
     .in_data     (ego_data),

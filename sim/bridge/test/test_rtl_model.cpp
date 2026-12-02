@@ -21,7 +21,7 @@ constexpr int64_t kTimeoutCycles = 999'000;
 constexpr int64_t kTbLatency = kTimeoutCycles + 2;
 
 mantis::RtlConfig quiet_config() {
-  // Decision 27's values, with a threshold no stream here can reach.
+  // Decisions 27 and 41 values, with a threshold no stream here can reach.
   mantis::RtlConfig c;
   c.filter_age_max = 156;
   c.gate_q4_12 = 409;
@@ -34,6 +34,7 @@ mantis::RtlConfig quiet_config() {
   c.tau_max = 93750;
   c.window_ticks = 10;
   c.count_threshold = (1u << 21) - 1;
+  c.lever_min = 7;
   return c;
 }
 

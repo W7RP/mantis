@@ -43,7 +43,8 @@ uint64_t mask_to(int64_t value, int width) {
 
 // cfg_t, least significant field first (the reverse of its declaration).
 void pack_cfg(Vmantis_top& top, const RtlConfig& c) {
-  const std::array<std::pair<uint64_t, int>, 12> fields{{
+  const std::array<std::pair<uint64_t, int>, 13> fields{{
+      {c.lever_min, 7},
       {c.count_threshold, 21},
       {c.window_ticks, 6},
       {mask_to(c.tau_max, 22), 22},

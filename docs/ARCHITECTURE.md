@@ -85,7 +85,7 @@ The three inputs are sensor ports with no `ready`. A real camera or gyro cannot 
 
 Camera liveness is the heartbeat, never event arrival: a still camera sends no events, and Phase 2 lost event messages in bursts of up to 18 ms, longer than the timeout. In the closed loop the bridge pulses the heartbeat once per lockstep step, whether or not that frame's event message arrived (decision 40), so a lost message costs events, not a brake. It does not check that Gazebo rendered the frame: the only camera loss modelled is the S7 fault, injected at the bridge. On hardware the heartbeat has to come from the camera itself (its frame or packet clock), which is a hardware-port gap.
 
-**Configuration** (`cfg_t`): `ego_comp_en` and the detector thresholds of decision 27, the fields of `FixedConfig` in `model/fixed_model.py` with the same names (decision 35):
+**Configuration** (`cfg_t`): `ego_comp_en` and the detector thresholds of decisions 27 and 41, the fields of `FixedConfig` in `model/fixed_model.py` with the same names (decision 35):
 
 | Field | Bits | Value for decision 27 | Meaning |
 |---|---|---|---|
@@ -99,6 +99,7 @@ Camera liveness is the heartbeat, never event arrival: a still camera sends no e
 | `tau_min`, `tau_max` | 22 signed each | 6250, 93750 | time to contact in 16 µs units, inclusive |
 | `window_ticks` | 6 | 10 | 1 to 32; 0 acts as 1 and larger values as 32 |
 | `count_threshold` | 21 | 40 | alarm when the corridor count reaches this |
+| `lever_min` | 7 | 7 | half pixels; an axis term of an event's time to contact counts only where `\|2c - 127\| >= lever_min` on that axis (decision 41); 0 turns the check off |
 
 ## Simulation side
 | Part | Job | Reads ground truth |

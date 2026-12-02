@@ -195,6 +195,8 @@ class TtcParams:
     tau_max_s: float = 1.5
     window_ticks: int = 10
     count_threshold: int = 40
+    # An axis term counts only at this distance from the centre or more (decision 41).
+    lever_min_px: float = 0.0
 
 
 def time_gradient_us_per_px(age_us: np.ndarray, age_max_us: float) -> tuple[np.ndarray, np.ndarray]:
@@ -210,20 +212,26 @@ def time_gradient_us_per_px(age_us: np.ndarray, age_max_us: float) -> tuple[np.n
     return gx, gy
 
 
-def event_ttc_s(f: Features, age_max_us: float) -> np.ndarray:
+def event_ttc_s(f: Features, age_max_us: float, lever_min_px: float = 0.0) -> np.ndarray:
     """Time to contact seen by each event, assuming pure forward motion: tau = grad(t) . r.
 
     Under forward translation the flow is r / tau (r from the focus of
     expansion), and the normal flow along the time-surface gradient g has
     magnitude 1/|g|, which gives tau = g . r for any edge direction.
+    An axis whose offset is under lever_min_px adds nothing: there a term is
+    at most age_max_us * offset, too short to stand for any time to contact
+    the alarm needs, so it can only come from motion other than looming.
     """
     gx, gy = time_gradient_us_per_px(f.age_us, age_max_us)
-    return (gx * (f.x - CENTRE_PX) + gy * (f.y - CENTRE_PX)) / US_PER_S
+    rx, ry = f.x - CENTRE_PX, f.y - CENTRE_PX
+    gx = np.where(np.abs(rx) >= lever_min_px, gx, 0.0)
+    gy = np.where(np.abs(ry) >= lever_min_px, gy, 0.0)
+    return (gx * rx + gy * ry) / US_PER_S
 
 
 def ttc_surface(f: Features, p: TtcParams) -> Decisions:
     """Candidate B: alarm when enough corridor events see a short time to contact."""
-    tau = event_ttc_s(f, p.age_max_us)
+    tau = event_ttc_s(f, p.age_max_us, p.lever_min_px)
     looming = (tau >= p.tau_min_s) & (tau <= p.tau_max_s)
     count = window_sum(_per_tick(f, looming & p.roi.mask(f)), p.window_ticks)
     lm, rm = p.roi.side_masks(f)
