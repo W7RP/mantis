@@ -8,6 +8,7 @@ Usage (after `source scripts/sim_env.sh`):
     python -m sim.alarm_trace build/r1/recordings/s1_pole30_v20_1105 --png results/phase-5/r1
     python -m sim.alarm_trace build/r1/capture/rtl/s1_pole30_v20_1105 --png results/phase-5/r1
     python -m sim.alarm_trace build/r1/recordings/s1_* --summary
+    python -m sim.alarm_trace build/r1/recordings/s1_pole30_v20_1102 --early
 
 A path is either an open-loop recording (sim.record) or a closed-loop run flown
 with --capture (sim.closed_loop), which keeps the plugin's events. For a
@@ -74,6 +75,7 @@ SILHOUETTE_ANGLES = 72
 SILHOUETTE_HEIGHT_STEP_M = 0.02
 # Speed over the 20 ms before an instant, as sim.score_closed_loop measures it.
 SPEED_WINDOW_NS = 20_000_000
+EARLY_WINDOW_US = 3_000_000
 
 REGIONS = ("pole", "horizon", "wall", "ground", "sky")
 
@@ -333,12 +335,19 @@ def _rtl_match(src: Source, count: np.ndarray) -> str | None:
             f"max difference {int(diff.max())}")
 
 
-def trace(path: Path, with_frames: bool = True) -> AlarmTrace:
+def trace(path: Path, with_frames: bool = True, early: bool = False) -> AlarmTrace:
+    """With early, trace the highest count more than 3 s before contact
+    (decision 30's window), alarm or not, instead of the first alarm."""
     src = source(path, with_frames)
     c = rtl_config()
     inp = src.inputs
     decisions, tr = run(inp, c)
-    gate = tr.gate if src.rtl_gate is None else src.rtl_gate[: tr.gate.size]
+    gate = tr.gate
+    if src.rtl_gate is not None:
+        # The RTL's last tick has no row after it; leave it ungated.
+        gate = np.zeros(tr.gate.size, bool)
+        n = min(gate.size, src.rtl_gate.size)
+        gate[:n] = src.rtl_gate[:n]
     alarm = (tr.count >= c.count_threshold) & ~gate
     hb = inp.hb_rel_us
     onsets = np.flatnonzero(alarm & ~np.r_[False, alarm[:-1]])
@@ -347,10 +356,16 @@ def trace(path: Path, with_frames: bool = True) -> AlarmTrace:
         lead0, _ = src.lead_speed(src.start_ns)
         contact = None if lead0 is None else round(lead0 * US_PER_S)
     match = _rtl_match(src, tr.count)
-    if onsets.size == 0:
+    picks = onsets
+    if early:
+        if contact is None:
+            raise ValueError(f"{path.name}: --early needs an open-loop recording with a contact")
+        before = np.flatnonzero(~gate & (hb < contact - EARLY_WINDOW_US))
+        picks = before[[int(np.argmax(tr.count[before]))]] if before.size else before
+    if picks.size == 0:
         return AlarmTrace(path.name, src.kind, None, None, None, None, None, tr.count, gate, hb, None, None, None,
                           None, hb[onsets], contact, match)
-    k = int(onsets[0])
+    k = int(picks[0])
     t_ns = src.start_ns + int(hb[k]) * NS_PER_US
     lead, speed = src.lead_speed(t_ns)
 
@@ -380,7 +395,8 @@ def trace(path: Path, with_frames: bool = True) -> AlarmTrace:
         tau_x_s=(gx * cx / US_PER_S)[sel], tau_y_s=(gy * cy / US_PER_S)[sel],
         gx_us=gx[sel], gy_us=gy[sel], region=classify(x[sel], y[sel], mask, hz, top),
     )
-    return AlarmTrace(path.name, src.kind, k, int(hb[k]), lead, cam_ttc, speed, tr.count, gate, hb, events, mask,
+    kind = f"{src.kind}, highest count over 3 s before contact" if early else src.kind
+    return AlarmTrace(path.name, kind, k, int(hb[k]), lead, cam_ttc, speed, tr.count, gate, hb, events, mask,
                       hz, src.frame(t_ns), hb[onsets], contact, match)
 
 
@@ -396,7 +412,8 @@ def summary_line(a: AlarmTrace) -> str:
     pix, top = e.pixels()
     share = " ".join(f"{r} {np.count_nonzero(e.region == r)}" for r in REGIONS)
     y_dom = np.count_nonzero(np.abs(e.tau_y_s) > np.abs(e.tau_x_s))
-    return (f"{a.name:28s} {a.kind}: alarm {a.alarm_rel_us / US_PER_S:.3f} s, lead {_num(a.lead_s, '.2f')} s, "
+    what = f"count {int(a.count[a.tick])} at" if "highest" in a.kind else "alarm"
+    return (f"{a.name:28s} {a.kind}: {what} {a.alarm_rel_us / US_PER_S:.3f} s, lead {_num(a.lead_s, '.2f')} s, "
             f"true camera TTC {_num(a.camera_ttc_s, '.2f')} s, counted {n} events from {pix} pixels "
             f"(most from one pixel {top}); {share}; event tau median {np.median(e.tau_s):.2f} s; "
             f"vertical term larger in {y_dom}/{n}")
@@ -489,12 +506,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("runs", type=Path, nargs="+", help="open-loop recordings or closed-loop capture runs")
     parser.add_argument("--png", type=Path, help="write <name>_<kind>_alarm.png for each run into this folder")
     parser.add_argument("--summary", action="store_true", help="one line per run, no event list")
+    parser.add_argument("--early", action="store_true",
+                        help="trace the highest count more than 3 s before contact instead of the first alarm")
     args = parser.parse_args(argv)
     for path in args.runs:
-        a = trace(path, with_frames=args.png is not None)
+        a = trace(path, with_frames=args.png is not None, early=args.early)
         print(summary_line(a) if args.summary else detail(a))
         if args.png is not None and a.events is not None:
-            tag = "capture" if a.kind.startswith("closed") else "recording"
+            tag = ("capture" if a.kind.startswith("closed") else "recording") + ("_early" if args.early else "")
             plot(a, args.png / f"{a.name}_{tag}_alarm.png")
         sys.stdout.flush()
     return 0
