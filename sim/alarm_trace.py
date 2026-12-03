@@ -222,6 +222,8 @@ def gradients_us(inp: Inputs, keep: np.ndarray, c: FixedConfig) -> tuple[np.ndar
     left, right, up, down = (neighbour_age(ts, units, dx, dy) for dx, dy in AXIS_NEIGHBOURS)
     gx = np.where(np.minimum(left, right) <= c.age_max, np.where(left <= right, left, -right), 0)
     gy = np.where(np.minimum(up, down) <= c.age_max, np.where(up <= down, up, -down), 0)
+    gx = np.where(np.abs(centred(x)) >= c.lever_min, gx, 0)
+    gy = np.where(np.abs(centred(y)) >= c.lever_min, gy, 0)
     return gx * MAP_UNIT_US, gy * MAP_UNIT_US
 
 
@@ -358,8 +360,12 @@ def trace(path: Path, with_frames: bool = True, early: bool = False) -> AlarmTra
     match = _rtl_match(src, tr.count)
     picks = onsets
     if early:
+        if contact is None and onsets.size:
+            # A capture has no contact (the drone stopped): use the first alarm's time plus its lead, at cruise speed.
+            lead_a, _ = src.lead_speed(src.start_ns + int(hb[onsets[0]]) * NS_PER_US)
+            contact = None if lead_a is None else int(hb[onsets[0]]) + round(lead_a * US_PER_S)
         if contact is None:
-            raise ValueError(f"{path.name}: --early needs an open-loop recording with a contact")
+            raise ValueError(f"{path.name}: --early needs a contact or an alarm with a lead")
         before = np.flatnonzero(~gate & (hb < contact - EARLY_WINDOW_US))
         picks = before[[int(np.argmax(tr.count[before]))]] if before.size else before
     if picks.size == 0:
