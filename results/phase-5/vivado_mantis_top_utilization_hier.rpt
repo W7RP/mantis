@@ -1,0 +1,49 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.2 (win64) Build 5239630 Fri Nov 08 22:35:27 MST 2024
+| Date         : Wed Dec  2 20:31:16 2026
+| Host         : Plimpskimp running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file build/vivado/mantis_top/utilization_hier.rpt
+| Design       : mantis_top
+| Device       : xc7a35ticsg324-1L
+| Speed File   : -1L
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------+-------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|         Instance        |             Module            | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------------------+-------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| mantis_top              |                         (top) |       1681 |       1611 |      70 |    0 | 1663 |     17 |      2 |          2 |
+|   (mantis_top)          |                         (top) |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   u_control_fsm         |                   control_fsm |         17 |         17 |       0 |    0 |  111 |      0 |      0 |          0 |
+|   u_ego_comp            |                      ego_comp |          1 |          1 |       0 |    0 |   50 |      0 |      0 |          0 |
+|   u_event_fifo          |                    event_fifo |         51 |         51 |       0 |    0 |   94 |      1 |      0 |          0 |
+|     (u_event_fifo)      |                    event_fifo |         17 |         17 |       0 |    0 |   64 |      0 |      0 |          0 |
+|     u_sync_fifo         |                     sync_fifo |         34 |         34 |       0 |    0 |   30 |      1 |      0 |          0 |
+|   u_looming_detect      |                looming_detect |        208 |        172 |      36 |    0 |  199 |      0 |      0 |          0 |
+|   u_noise_filter        |                  noise_filter |        526 |        526 |       0 |    0 |  427 |      8 |      1 |          0 |
+|     (u_noise_filter)    |                  noise_filter |          9 |          9 |       0 |    0 |   32 |      0 |      0 |          0 |
+|     u_pixel_age_map     |                 pixel_age_map |        517 |        517 |       0 |    0 |  395 |      8 |      1 |          0 |
+|       (u_pixel_age_map) |                 pixel_age_map |        346 |        346 |       0 |    0 |  295 |      8 |      1 |          0 |
+|       u_stream_reg      |                  stream_reg_0 |        171 |        171 |       0 |    0 |  100 |      0 |      0 |          0 |
+|   u_region_motion       |                 region_motion |        593 |        593 |       0 |    0 |  567 |      8 |      1 |          2 |
+|     (u_region_motion)   |                 region_motion |         48 |         48 |       0 |    0 |  238 |      0 |      0 |          2 |
+|     u_pixel_age_map     | pixel_age_map__parameterized0 |        545 |        545 |       0 |    0 |  329 |      8 |      1 |          0 |
+|       (u_pixel_age_map) | pixel_age_map__parameterized0 |        366 |        366 |       0 |    0 |  229 |      8 |      1 |          0 |
+|       u_stream_reg      |                    stream_reg |        179 |        179 |       0 |    0 |  100 |      0 |      0 |          0 |
+|   u_tick_sync           |                     tick_sync |        286 |        252 |      34 |    0 |  215 |      0 |      0 |          0 |
+|     (u_tick_sync)       |                     tick_sync |        130 |        130 |       0 |    0 |  103 |      0 |      0 |          0 |
+|     u_marker_fifo       |     sync_fifo__parameterized0 |        156 |        122 |      34 |    0 |  112 |      0 |      0 |          0 |
++-------------------------+-------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

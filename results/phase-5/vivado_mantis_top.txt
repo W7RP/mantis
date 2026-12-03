@@ -1,0 +1,51 @@
+Command: vivado -mode batch -nojournal -log build\vivado_mantis_top.log -source fpga/synth.tcl -tclargs mantis_top fpga/mantis_top.f
+commit: 7a80d08 (Windows clone, phase-5-brake after the fast-forward from phase-5-r1-fix; rtl/ and fpga/ are the same at 2e1115d)
+date: 2026-12-02 (reports stamped Wed Dec 2 20:31 2026, local time)
+tools: Vivado v2024.2 (win64) Build 5239630; part xc7a35ticsg324-1L; out-of-context, 10.000 ns clock (fpga/clock.xdc)
+design: mantis_top with control_fsm (decision 38) and the lever_min cut in region_motion (decision 41)
+---
+Copied unedited from build/vivado/mantis_top/ and build/vivado_console.txt:
+  vivado_mantis_top_timing.rpt, _utilization.rpt, _utilization_hier.rpt, _drc.rpt,
+  _methodology.rpt, _console.txt
+
+Summary (from those files), with Phase 4 (results/phase-4/vivado_mantis_top.txt, d07e2ed):
+
+                         Phase 4        Phase 5        delta
+  setup WNS              0.473 ns       0.428 ns       -0.045 ns
+  setup TNS              0.000 ns       0.000 ns
+  hold WHS               0.085 ns       0.082 ns       -0.003 ns
+  failing endpoints      0 of 4498      0 of 4658
+  Slice LUTs             1593 (7.66 %)  1681 (8.08 %)  +88
+    LUT as memory        70             70             0
+  Slice registers        1552 (3.73 %)  1663 (4.00 %)  +111
+  Block RAM tiles        18 of 50       18 of 50       0
+  DSPs                   2 of 90        2 of 90        0
+
+Where the change went (vivado_mantis_top_utilization_hier.rpt):
+  control_fsm (new): 17 LUTs, 111 registers (two source timers and the
+    registered command)
+  region_motion: 550 -> 593 LUTs, registers unchanged (567); the lever_min
+    compare and mux before the gradient registers
+  Synthesis: 0 errors, 0 critical warnings
+
+Worst setup path: u_looming_detect/seen_q_reg[2] -> u_looming_detect/out_q_reg[side][0],
+  9.520 ns data path (3.793 ns logic, 5.727 ns route). In Phase 4 it was inside
+  pixel_age_map's stream_reg. Neither path is in control_fsm or the lever_min logic.
+
+Warnings, with reasons (none waived in the constraints); same kinds as Phase 4:
+  Synth 8-7129 (83 in Phase 4; now 100, where Vivado stops printing it): inputs
+    with no load. ego_comp_en, gyro_valid and gyro_data in ego_comp
+    (pass-through until Phase 6), plus the decision fields control_fsm does not
+    use: count, left, right, side and gate (it reads only alarm and newest_t_us
+    in Phase 5).
+  DRC CFGBVS-1: no CFGBVS/CONFIG_VOLTAGE. Out-of-context run with no I/O placement.
+  DRC DPOP-1: the tau multiplier in region_motion has no output register (PREG=0).
+    Timing closes without it; adding it would add a pipeline stage.
+  DRC RTSTAT-10: nets with no routable loads at out-of-context ports (command
+    and decision outputs); they connect to the bridge, not to pins.
+  Methodology TIMING-18 (570): no input or output delays. Out-of-context run.
+  Methodology SYNTH-6 (18): RAM output register not used, as in Phase 4.
+  Route 35-197/35-198, Timing 38-242, DRC 23-814, Constraints 18-8777,
+    Synth 8-7080: out-of-context clock and tool notices, as in Phase 4.
+
+Not covered: no I/O constraints, no full-chip implementation, no power report.
