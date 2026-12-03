@@ -1,6 +1,6 @@
 # Status
 
-**Current phase:** 5 (gate pending approval, R1 met on dev at 19/20, branch `phase-5-brake`)
+**Current phase:** 5 (gate approved, merged)
 
 | Phase | Name | State | Gate approved |
 |---|---|---|---|
@@ -9,7 +9,7 @@
 | 2 | Get events | merged, tagged `phase-2` | |
 | 3 | Python model | merged, tagged `phase-3` | |
 | 4 | RTL core | merged, tagged `phase-4` | 2026-12-01 |
-| 5 | Brake in closed loop | gate pending approval, R1 met on dev (19/20) | |
+| 5 | Brake in closed loop | merged, tagged `phase-5` | 2026-12-02 |
 | 6 | Rotation compensation | not started | |
 | 7 | Dodge | not started | |
 | 8 | Prove and publish | not started | |
@@ -32,6 +32,8 @@ From `results/phase-0/check_pc.txt` (2026-11-29).
 
 ## Log
 (date, what changed, evidence, open problems)
+
+2026-12-02 | 5 | gate approved by Jonathan, including decision 41; merged to main and tagged `phase-5` | results/phase-5/gate.md | as in the entry below; known open item: `tick_sync` test_reset_mid_stream_restarts_ticks_cleanly fails with cocotb seed 1796261647 because the test stimulus sends heartbeats far faster than the 200,000-cycle contract; left as is by Jonathan's decision
 
 2026-12-02 | 5 | gate pending approval, R1 met on dev: decision 41 (`cfg_t.lever_min`, axis terms within 3.5 px of the centre dropped) approved by Jonathan and merged from `phase-5-r1-fix`. The two early alarms were single-pixel bursts at the pole top, not real time to contact. Closed loop, every dev seed with a 4 s hold: S1 19/20 hits (95%), 0 early, 0 collisions; S3 0/15 runs with a false action; S7 10/10 BRAKE within 999,002 cycles. Vivado, out of context at 100 MHz: WNS 0.428 ns (was 0.473), 1,681 LUTs (+88), 1,663 FFs (+111), 18 BRAM tiles, 2 DSPs. Tests rerun: pytest, lint, bridge gtests and bit-exact on 22 recordings pass; one `tick_sync` cocotb test fails with random seed 1796261647 (unchanged since Phase 4, see gate) | results/phase-5/gate.md (R1 with decision 41) | no slack: one more S1 miss fails R1, and the 3.68 m/s config has about a 0.16 s window (1121 was 40 ms short); a single-pixel burst can still count through the far axis (1105 reached 36 of 40 about 4.1 s early); deferred: widening that window, counting a burst once; demo video predates decision 41 (seed 1101 brakes identically with it); `tick_sync` reset test stimulus can overfill the marker queue with some seeds, fix needs a decision
 
