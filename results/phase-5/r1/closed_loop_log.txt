@@ -1,0 +1,52 @@
+command: bash scripts/closed_loop_all.sh rtl sim/scenarios/dev/s1_pole20_v30.toml sim/scenarios/dev/s1_pole30_v20.toml sim/scenarios/dev/s1_pole30_v30_wrap.toml sim/scenarios/dev/s1_pole40_v40.toml sim/scenarios/dev/s3_box_right_v20.toml sim/scenarios/dev/s3_pole20_right_v40.toml sim/scenarios/dev/s3_pole30_left_v30.toml sim/scenarios/dev/s7_camera_stop_v20.toml sim/scenarios/dev/s7_gyro_stop_v30.toml
+commit: e5b5acbe322a72aed4940db4e421ec80f5a2ebe3
+date: 2026-12-02T23:39:40Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+45 runs to fly with 5 slots
+flew build/r1/fix/rtl/s1_pole20_v30_1114
+flew build/r1/fix/rtl/s1_pole20_v30_1113
+flew build/r1/fix/rtl/s1_pole20_v30_1111
+flew build/r1/fix/rtl/s1_pole20_v30_1112
+flew build/r1/fix/rtl/s1_pole20_v30_1115
+flew build/r1/fix/rtl/s1_pole30_v20_1104
+flew build/r1/fix/rtl/s1_pole30_v20_1103
+flew build/r1/fix/rtl/s1_pole30_v20_1101
+flew build/r1/fix/rtl/s1_pole30_v20_1102
+flew build/r1/fix/rtl/s1_pole30_v20_1105
+flew build/r1/fix/rtl/s1_pole30_v30_wrap_1134
+flew build/r1/fix/rtl/s1_pole30_v30_wrap_1133
+flew build/r1/fix/rtl/s1_pole30_v30_wrap_1131
+flew build/r1/fix/rtl/s1_pole30_v30_wrap_1135
+flew build/r1/fix/rtl/s1_pole30_v30_wrap_1132
+flew build/r1/fix/rtl/s1_pole40_v40_1124
+flew build/r1/fix/rtl/s1_pole40_v40_1123
+flew build/r1/fix/rtl/s1_pole40_v40_1121
+flew build/r1/fix/rtl/s1_pole40_v40_1125
+flew build/r1/fix/rtl/s1_pole40_v40_1122
+flew build/r1/fix/rtl/s3_box_right_v20_1314
+flew build/r1/fix/rtl/s3_box_right_v20_1313
+flew build/r1/fix/rtl/s3_box_right_v20_1315
+flew build/r1/fix/rtl/s3_box_right_v20_1311
+flew build/r1/fix/rtl/s3_box_right_v20_1312
+flew build/r1/fix/rtl/s3_pole20_right_v40_1324
+flew build/r1/fix/rtl/s3_pole20_right_v40_1325
+flew build/r1/fix/rtl/s3_pole20_right_v40_1321
+flew build/r1/fix/rtl/s3_pole20_right_v40_1322
+FAIL sim/scenarios/dev/s3_pole30_left_v30.toml seed 1305: no odometry for t = 4000000 ns
+flew build/r1/fix/rtl/s3_pole20_right_v40_1323
+flew build/r1/fix/rtl/s7_camera_stop_v20_1705
+flew build/r1/fix/rtl/s3_pole30_left_v30_1304
+flew build/r1/fix/rtl/s3_pole30_left_v30_1301
+flew build/r1/fix/rtl/s3_pole30_left_v30_1302
+flew build/r1/fix/rtl/s3_pole30_left_v30_1303
+flew build/r1/fix/rtl/s7_gyro_stop_v30_1715
+flew build/r1/fix/rtl/s7_camera_stop_v20_1704
+flew build/r1/fix/rtl/s7_camera_stop_v20_1701
+flew build/r1/fix/rtl/s7_camera_stop_v20_1702
+flew build/r1/fix/rtl/s7_camera_stop_v20_1703
+flew build/r1/fix/rtl/s7_gyro_stop_v30_1714
+flew build/r1/fix/rtl/s7_gyro_stop_v30_1711
+flew build/r1/fix/rtl/s7_gyro_stop_v30_1712
+flew build/r1/fix/rtl/s7_gyro_stop_v30_1713
+--- exit status 1

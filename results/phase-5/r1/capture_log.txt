@@ -1,0 +1,12 @@
+command: python3 -m sim.closed_loop sim/scenarios/dev/s1_pole30_v20.toml --seed {1102,1105} --detector rtl --slot {1,2} --out build/r1/capture --capture
+commit: ca83cb88671731e68438f1da56753efc02a7c692  modified tracked files: 0
+date: 2026-12-02T21:57:17Z
+
+flew build/r1/capture/rtl/s1_pole30_v20_1105
+done 2026-12-02T22:13:37Z
+
+The first 1102 attempt never reached its run start (bridge ready, no 'run start' after 25 min); stopped and removed, flown again alone:
+command: python3 -m sim.closed_loop sim/scenarios/dev/s1_pole30_v20.toml --seed 1102 --detector rtl --slot 1 --out build/r1/capture --capture
+date: 2026-12-02T22:13:45Z
+flew build/r1/capture/rtl/s1_pole30_v20_1102
+done 2026-12-02T22:32:38Z

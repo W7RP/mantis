@@ -1,0 +1,7 @@
+command: python3 -m sim.closed_loop sim/scenarios/dev/s1_pole30_v20.toml --seed 1105 --detector rtl --slot 1 --out build/r1/capture_fix --hold-s 4 --capture
+commit: e5b5acbe322a72aed4940db4e421ec80f5a2ebe3
+date: 2026-12-03T00:40:57Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+flew build/r1/capture_fix/rtl/s1_pole30_v20_1105
+--- exit status 0

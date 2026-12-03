@@ -1,0 +1,29 @@
+command: python3 -m sim.lead_budget build/r1/fix/rtl/s1_pole20_v30_1111 build/r1/fix/rtl/s1_pole20_v30_1112 build/r1/fix/rtl/s1_pole20_v30_1113 build/r1/fix/rtl/s1_pole20_v30_1114 build/r1/fix/rtl/s1_pole20_v30_1115 build/r1/fix/rtl/s1_pole30_v20_1101 build/r1/fix/rtl/s1_pole30_v20_1102 build/r1/fix/rtl/s1_pole30_v20_1103 build/r1/fix/rtl/s1_pole30_v20_1104 build/r1/fix/rtl/s1_pole30_v20_1105 build/r1/fix/rtl/s1_pole30_v30_wrap_1131 build/r1/fix/rtl/s1_pole30_v30_wrap_1132 build/r1/fix/rtl/s1_pole30_v30_wrap_1133 build/r1/fix/rtl/s1_pole30_v30_wrap_1134 build/r1/fix/rtl/s1_pole30_v30_wrap_1135 build/r1/fix/rtl/s1_pole40_v40_1121 build/r1/fix/rtl/s1_pole40_v40_1122 build/r1/fix/rtl/s1_pole40_v40_1123 build/r1/fix/rtl/s1_pole40_v40_1124 build/r1/fix/rtl/s1_pole40_v40_1125
+commit: e5b5acbe322a72aed4940db4e421ec80f5a2ebe3
+date: 2026-12-03T00:38:02Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+run                            lead s need s lead-need s 3 s cap-lead s  verdict
+s1_pole20_v30_1111               1.25   1.12        0.13           1.75  hit
+s1_pole20_v30_1112               1.43   1.12        0.31           1.57  hit
+s1_pole20_v30_1113               1.30   1.12        0.17           1.70  hit
+s1_pole20_v30_1114               1.34   1.12        0.22           1.66  hit
+s1_pole20_v30_1115               1.52   1.12        0.40           1.48  hit
+s1_pole30_v20_1101               1.88   0.96        0.92           1.12  hit
+s1_pole30_v20_1102               1.78   0.96        0.82           1.22  hit
+s1_pole30_v20_1103               1.90   0.96        0.95           1.10  hit
+s1_pole30_v20_1104               1.80   0.96        0.84           1.20  hit
+s1_pole30_v20_1105               1.64   0.96        0.68           1.36  hit
+s1_pole30_v30_wrap_1131          1.35   1.12        0.23           1.65  hit
+s1_pole30_v30_wrap_1132          1.50   1.12        0.38           1.50  hit
+s1_pole30_v30_wrap_1133          1.37   1.12        0.25           1.63  hit
+s1_pole30_v30_wrap_1134          1.42   1.12        0.30           1.58  hit
+s1_pole30_v30_wrap_1135          1.57   1.12        0.44           1.43  hit
+s1_pole40_v40_1121               1.24   1.28       -0.04           1.76  short
+s1_pole40_v40_1122               1.33   1.28        0.05           1.67  hit
+s1_pole40_v40_1123               1.46   1.28        0.17           1.54  hit
+s1_pole40_v40_1124               1.33   1.28        0.05           1.67  hit
+s1_pole40_v40_1125               1.34   1.28        0.05           1.66  hit
+
+hits 19: lead min 1.25 s, median 1.43 s, max 1.90 s; closest a hit came to the 3 s cap: 1.10 s
+--- exit status 0

@@ -1,0 +1,8 @@
+command: bash scripts/closed_loop_all.sh rtl sim/scenarios/dev/s3_pole30_left_v30.toml
+commit: e5b5acbe322a72aed4940db4e421ec80f5a2ebe3
+date: 2026-12-03T00:32:34Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+1 runs to fly with 1 slots
+flew build/r1/fix/rtl/s3_pole30_left_v30_1305
+--- exit status 0

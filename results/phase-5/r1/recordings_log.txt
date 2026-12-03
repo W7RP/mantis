@@ -1,0 +1,42 @@
+command: python3 -m sim.record CONFIG --seed SEED --out build/r1/recordings, for every seed of sim/scenarios/dev/s1_*.toml and s3_*.toml
+commit: ca83cb88671731e68438f1da56753efc02a7c692  dirty: 0 files
+date: 2026-12-02T21:53:06Z
+gz: 8.15.0  python: Python 3.12.3
+
+recorded build/r1/recordings/s1_pole20_v30_1111
+recorded build/r1/recordings/s1_pole20_v30_1112
+recorded build/r1/recordings/s1_pole20_v30_1113
+recorded build/r1/recordings/s1_pole20_v30_1114
+recorded build/r1/recordings/s1_pole20_v30_1115
+recorded build/r1/recordings/s1_pole30_v20_1101
+recorded build/r1/recordings/s1_pole30_v20_1102
+recorded build/r1/recordings/s1_pole30_v20_1103
+recorded build/r1/recordings/s1_pole30_v20_1104
+recorded build/r1/recordings/s1_pole30_v20_1105
+recorded build/r1/recordings/s1_pole30_v30_wrap_1131
+recorded build/r1/recordings/s1_pole30_v30_wrap_1132
+recorded build/r1/recordings/s1_pole30_v30_wrap_1133
+recorded build/r1/recordings/s1_pole30_v30_wrap_1134
+recorded build/r1/recordings/s1_pole30_v30_wrap_1135
+recorded build/r1/recordings/s1_pole40_v40_1121
+recorded build/r1/recordings/s1_pole40_v40_1122
+recorded build/r1/recordings/s1_pole40_v40_1123
+recorded build/r1/recordings/s1_pole40_v40_1124
+recorded build/r1/recordings/s1_pole40_v40_1125
+recorded build/r1/recordings/s3_box_right_v20_1311
+recorded build/r1/recordings/s3_box_right_v20_1312
+recorded build/r1/recordings/s3_box_right_v20_1313
+recorded build/r1/recordings/s3_box_right_v20_1314
+recorded build/r1/recordings/s3_box_right_v20_1315
+recorded build/r1/recordings/s3_pole20_right_v40_1321
+recorded build/r1/recordings/s3_pole20_right_v40_1322
+recorded build/r1/recordings/s3_pole20_right_v40_1323
+recorded build/r1/recordings/s3_pole20_right_v40_1324
+recorded build/r1/recordings/s3_pole20_right_v40_1325
+recorded build/r1/recordings/s3_pole30_left_v30_1301
+gazebo ignored SIGINT; killing it
+recorded build/r1/recordings/s3_pole30_left_v30_1302
+recorded build/r1/recordings/s3_pole30_left_v30_1303
+recorded build/r1/recordings/s3_pole30_left_v30_1304
+recorded build/r1/recordings/s3_pole30_left_v30_1305
+done 2026-12-02T22:03:13Z
