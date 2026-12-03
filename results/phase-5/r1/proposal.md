@@ -2,6 +2,8 @@
 
 Branch `phase-5-r1-fix`, off `phase-5-brake` (ca83cb8). Nothing here is approved, and `phase-5-brake`, `main` and the gate are unchanged. No criterion, scenario, threshold window or pass definition was changed, and no held-out config was flown.
 
+Outcome (2026-12-02): Jonathan approved proposal 1 (decision 41), and the branch was merged into `phase-5-brake`. He deferred proposals 2 and 5; they are listed as open items in docs/DECISIONS.md. Proposals 3 and 4 were not taken up. The text below is unchanged from when it was written.
+
 ## Before and after, closed loop on dev
 
 Same 45 configs and seeds as the primary set, `HOLD_S=4`, 5 slots, RTL detector through the bridge.
