@@ -21,6 +21,7 @@ def cfg_word(c: FixedConfig, ego_comp_en: int = 0) -> int:
         (ego_comp_en, 1), (c.filter_age_max, 16), (c.gate_q4_12, 16), (c.gate_hold_ticks, 8),
         (c.roi_col_min, 7), (c.roi_col_max, 7), (c.roi_row_max, 8), (c.age_max, 16),
         (c.tau_min, 22), (c.tau_max, 22), (c.window_ticks, 6), (c.count_threshold, 21),
+        (c.lever_min, 7),
     ]
     word = 0
     for value, bits in fields:

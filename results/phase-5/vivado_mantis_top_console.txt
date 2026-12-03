@@ -1,0 +1,1287 @@
+﻿
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Wed Dec  2 20:30:04 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source fpga/synth.tcl
+# if {[llength $argv] < 2} { error "usage: -tclargs <top> <file|list.f> ?...?" }
+# set top  [lindex $argv 0]
+# set part xc7a35ticsg324-1L
+# set out  build/vivado/$top
+# file mkdir $out
+# set sources {}
+# foreach f [lrange $argv 1 end] {
+#   if {[string match -nocase *.f $f]} {
+#     set fh [open $f r]
+#     foreach line [split [read $fh] "\n"] {
+#       set line [string trim $line]
+#       if {$line ne "" && ![string match "#*" $line]} { lappend sources $line }
+#     }
+#     close $fh
+#   } else {
+#     lappend sources $f
+#   }
+# }
+# foreach f $sources {
+#   if {[string match -nocase *.vhd $f] || [string match -nocase *.vhdl $f]} {
+#     read_vhdl -vhdl2008 $f
+#   } else {
+#     read_verilog -sv $f
+#   }
+# }
+# read_xdc -mode out_of_context fpga/clock.xdc
+# synth_design -top $top -part $part -mode out_of_context
+Command: synth_design -top mantis_top -part xc7a35ticsg324-1L -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35ti'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35ti'
+INFO: [Device 21-403] Loading part xc7a35ticsg324-1L
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 38812
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 957.297 ; gain = 466.426
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'mantis_top' [Z:/Projects/mantis/rtl/mantis_top.sv:5]
+INFO: [Synth 8-6157] synthesizing module 'event_fifo' [Z:/Projects/mantis/rtl/event_fifo.sv:6]
+	Parameter DEPTH bound to: 32'b00000000000000000000001000000000 
+INFO: [Synth 8-6157] synthesizing module 'sync_fifo' [Z:/Projects/mantis/rtl/common/sync_fifo.sv:7]
+	Parameter WIDTH bound to: 32'b00000000000000000000000000110000 
+	Parameter DEPTH bound to: 32'b00000000000000000000001000000000 
+INFO: [Synth 8-6155] done synthesizing module 'sync_fifo' (0#1) [Z:/Projects/mantis/rtl/common/sync_fifo.sv:7]
+INFO: [Synth 8-6155] done synthesizing module 'event_fifo' (0#1) [Z:/Projects/mantis/rtl/event_fifo.sv:6]
+INFO: [Synth 8-6157] synthesizing module 'tick_sync' [Z:/Projects/mantis/rtl/tick_sync.sv:10]
+INFO: [Synth 8-6157] synthesizing module 'sync_fifo__parameterized0' [Z:/Projects/mantis/rtl/common/sync_fifo.sv:7]
+	Parameter WIDTH bound to: 32'b00000000000000000000000000110010 
+	Parameter DEPTH bound to: 32'b00000000000000000000000000001000 
+INFO: [Synth 8-6155] done synthesizing module 'sync_fifo__parameterized0' (0#1) [Z:/Projects/mantis/rtl/common/sync_fifo.sv:7]
+INFO: [Synth 8-6155] done synthesizing module 'tick_sync' (0#1) [Z:/Projects/mantis/rtl/tick_sync.sv:10]
+INFO: [Synth 8-6157] synthesizing module 'noise_filter' [Z:/Projects/mantis/rtl/noise_filter.sv:6]
+INFO: [Synth 8-6157] synthesizing module 'pixel_age_map' [Z:/Projects/mantis/rtl/pixel_age_map.sv:17]
+	Parameter K bound to: 32'b00000000000000000000000000001000 
+INFO: [Synth 8-6157] synthesizing module 'stream_reg' [Z:/Projects/mantis/rtl/common/stream_reg.sv:6]
+	Parameter WIDTH bound to: 32'b00000000000000000000000000110011 
+INFO: [Synth 8-6155] done synthesizing module 'stream_reg' (0#1) [Z:/Projects/mantis/rtl/common/stream_reg.sv:6]
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [Z:/Projects/mantis/rtl/pixel_age_map.sv:186]
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [Z:/Projects/mantis/rtl/pixel_age_map.sv:218]
+INFO: [Synth 8-6155] done synthesizing module 'pixel_age_map' (0#1) [Z:/Projects/mantis/rtl/pixel_age_map.sv:17]
+INFO: [Synth 8-6155] done synthesizing module 'noise_filter' (0#1) [Z:/Projects/mantis/rtl/noise_filter.sv:6]
+INFO: [Synth 8-6157] synthesizing module 'ego_comp' [Z:/Projects/mantis/rtl/ego_comp.sv:6]
+INFO: [Synth 8-6155] done synthesizing module 'ego_comp' (0#1) [Z:/Projects/mantis/rtl/ego_comp.sv:6]
+INFO: [Synth 8-6157] synthesizing module 'region_motion' [Z:/Projects/mantis/rtl/region_motion.sv:12]
+INFO: [Synth 8-6157] synthesizing module 'pixel_age_map__parameterized0' [Z:/Projects/mantis/rtl/pixel_age_map.sv:17]
+	Parameter K bound to: 32'b00000000000000000000000000000100 
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [Z:/Projects/mantis/rtl/pixel_age_map.sv:186]
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [Z:/Projects/mantis/rtl/pixel_age_map.sv:218]
+INFO: [Synth 8-6155] done synthesizing module 'pixel_age_map__parameterized0' (0#1) [Z:/Projects/mantis/rtl/pixel_age_map.sv:17]
+INFO: [Synth 8-6155] done synthesizing module 'region_motion' (0#1) [Z:/Projects/mantis/rtl/region_motion.sv:12]
+INFO: [Synth 8-6157] synthesizing module 'looming_detect' [Z:/Projects/mantis/rtl/looming_detect.sv:6]
+INFO: [Synth 8-6155] done synthesizing module 'looming_detect' (0#1) [Z:/Projects/mantis/rtl/looming_detect.sv:6]
+INFO: [Synth 8-6157] synthesizing module 'control_fsm' [Z:/Projects/mantis/rtl/control_fsm.sv:11]
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [Z:/Projects/mantis/rtl/control_fsm.sv:66]
+INFO: [Synth 8-6155] done synthesizing module 'control_fsm' (0#1) [Z:/Projects/mantis/rtl/control_fsm.sv:11]
+INFO: [Synth 8-6155] done synthesizing module 'mantis_top' (0#1) [Z:/Projects/mantis/rtl/mantis_top.sv:5]
+WARNING: [Synth 8-7129] Port dec_data[side][1] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[side][0] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[gate] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][20] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][19] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][18] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][17] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][16] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][15] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][14] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][13] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][12] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][11] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][10] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][9] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][8] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][7] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][6] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][5] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][4] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][3] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][2] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][1] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[count][0] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][20] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][19] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][18] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][17] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][16] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][15] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][14] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][13] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][12] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][11] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][10] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][9] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][8] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][7] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][6] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][5] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][4] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][3] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][2] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][1] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[left][0] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][20] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][19] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][18] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][17] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][16] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][15] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][14] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][13] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][12] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][11] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][10] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][9] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][8] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][7] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][6] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][5] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][4] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][3] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][2] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][1] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dec_data[right][0] in module control_fsm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ego_comp_en in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_valid in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][31] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][30] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][29] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][28] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][27] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][26] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][25] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][24] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][23] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][22] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][21] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][20] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][19] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][18] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][17] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][16] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][15] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][14] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][13] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][12] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][11] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][10] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][9] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][8] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][7] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][6] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][5] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][4] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][3] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][2] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][1] in module ego_comp is either unconnected or has no load
+WARNING: [Synth 8-7129] Port gyro_data[t_us][0] in module ego_comp is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 1078.281 ; gain = 587.410
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 1078.281 ; gain = 587.410
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 1078.281 ; gain = 587.410
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.036 . Memory (MB): peak = 1078.281 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [Z:/Projects/mantis/fpga/clock.xdc]
+Finished Parsing XDC File [Z:/Projects/mantis/fpga/clock.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1172.898 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.020 . Memory (MB): peak = 1172.898 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:08 ; elapsed = 00:00:10 . Memory (MB): peak = 1172.898 ; gain = 682.027
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a35ticsg324-1L
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:08 ; elapsed = 00:00:10 . Memory (MB): peak = 1172.898 ; gain = 682.027
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:08 ; elapsed = 00:00:10 . Memory (MB): peak = 1172.898 ; gain = 682.027
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_q_reg' in module 'control_fsm'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                ST_START |                               00 |                              000
+               ST_CRUISE |                               01 |                              001
+                ST_BRAKE |                               10 |                              010
+                ST_FAULT |                               11 |                              011
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_q_reg' using encoding 'sequential' in module 'control_fsm'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 1172.898 ; gain = 682.027
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   27 Bit       Adders := 2     
+	   3 Input   27 Bit       Adders := 2     
+	   4 Input   21 Bit       Adders := 3     
+	   2 Input   17 Bit       Adders := 7     
+	   2 Input   16 Bit       Adders := 1     
+	   3 Input   16 Bit       Adders := 4     
+	   2 Input   14 Bit       Adders := 2     
+	   2 Input   11 Bit       Adders := 2     
+	   4 Input   10 Bit       Adders := 1     
+	   3 Input   10 Bit       Adders := 2     
+	   2 Input    9 Bit       Adders := 3     
+	   2 Input    8 Bit       Adders := 7     
+	   2 Input    6 Bit       Adders := 1     
+	   2 Input    5 Bit       Adders := 3     
+	   4 Input    4 Bit       Adders := 2     
+	   2 Input    4 Bit       Adders := 1     
+	   2 Input    3 Bit       Adders := 3     
++---Registers : 
+	               51 Bit    Registers := 4     
+	               50 Bit    Registers := 2     
+	               48 Bit    Registers := 2     
+	               32 Bit    Registers := 11    
+	               27 Bit    Registers := 6     
+	               21 Bit    Registers := 6     
+	               17 Bit    Registers := 2     
+	               16 Bit    Registers := 17    
+	               14 Bit    Registers := 4     
+	               10 Bit    Registers := 1     
+	                9 Bit    Registers := 2     
+	                8 Bit    Registers := 3     
+	                7 Bit    Registers := 6     
+	                6 Bit    Registers := 1     
+	                5 Bit    Registers := 1     
+	                4 Bit    Registers := 3     
+	                3 Bit    Registers := 4     
+	                2 Bit    Registers := 1     
+	                1 Bit    Registers := 56    
++---RAMs : 
+	             272K Bit	(16384 X 17 bit)          RAMs := 2     
+	              24K Bit	(512 X 48 bit)          RAMs := 1     
+	              512 Bit	(32 X 16 bit)          RAMs := 3     
+	              400 Bit	(8 X 50 bit)          RAMs := 1     
++---Muxes : 
+	   2 Input   51 Bit        Muxes := 2     
+	   2 Input   32 Bit        Muxes := 6     
+	   6 Input   27 Bit        Muxes := 4     
+	   2 Input   27 Bit        Muxes := 6     
+	   2 Input   17 Bit        Muxes := 13    
+	   3 Input   17 Bit        Muxes := 2     
+	   6 Input   16 Bit        Muxes := 2     
+	   2 Input   16 Bit        Muxes := 35    
+	   6 Input   14 Bit        Muxes := 2     
+	   2 Input   14 Bit        Muxes := 10    
+	   3 Input   14 Bit        Muxes := 4     
+	   2 Input    8 Bit        Muxes := 1     
+	   2 Input    7 Bit        Muxes := 6     
+	   2 Input    6 Bit        Muxes := 1     
+	   6 Input    4 Bit        Muxes := 1     
+	   8 Input    3 Bit        Muxes := 2     
+	   3 Input    3 Bit        Muxes := 2     
+	   6 Input    3 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 7     
+	   4 Input    3 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 12    
+	   3 Input    2 Bit        Muxes := 2     
+	   4 Input    2 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 60    
+	   6 Input    1 Bit        Muxes := 14    
+	   3 Input    1 Bit        Muxes := 6     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 90 (col length:60)
+BRAMs: 100 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+DSP Report: Generating DSP px_q_reg, operation Mode is: (A2*B2)'.
+DSP Report: register cx_q_reg is absorbed into DSP px_q_reg.
+DSP Report: register gx_q_reg is absorbed into DSP px_q_reg.
+DSP Report: register px_q_reg is absorbed into DSP px_q_reg.
+DSP Report: operator px_q0 is absorbed into DSP px_q_reg.
+DSP Report: Generating DSP tau, operation Mode is: PCIN+(A2*B2)'.
+DSP Report: register cy_q_reg is absorbed into DSP tau.
+DSP Report: register gy_q_reg is absorbed into DSP tau.
+DSP Report: register py_q_reg is absorbed into DSP tau.
+DSP Report: operator tau is absorbed into DSP tau.
+DSP Report: operator py_q0 is absorbed into DSP tau.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 1174.359 ; gain = 683.488
+---------------------------------------------------------------------------------
+ Sort Area is  px_q_reg_0 : 0 0 : 912 1903 : Used 1 time 0
+ Sort Area is  px_q_reg_0 : 0 1 : 991 1903 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Preliminary Mapping Report (see note below)
++----------------+----------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name     | RTL Object                       | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++----------------+----------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|mantis_top      | u_event_fifo/u_sync_fifo/mem_reg | 512 x 48(READ_FIRST)   | W |   | 512 x 48(WRITE_FIRST)  |   | R | Port A and B     | 0      | 1      | 
+|u_noise_filter  | u_pixel_age_map/mem_reg          | 16 K x 17(READ_FIRST)  | W |   | 16 K x 17(WRITE_FIRST) |   | R | Port A and B     | 1      | 8      | 
+|u_region_motion | u_pixel_age_map/mem_reg          | 16 K x 17(READ_FIRST)  | W |   | 16 K x 17(WRITE_FIRST) |   | R | Port A and B     | 1      | 8      | 
++----------------+----------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++------------+-----------------------------------+-----------+----------------------+-------------+
+|Module Name | RTL Object                        | Inference | Size (Depth x Width) | Primitives  | 
++------------+-----------------------------------+-----------+----------------------+-------------+
+|mantis_top  | u_tick_sync/u_marker_fifo/mem_reg | Implied   | 8 x 50               | RAM32M x 9  | 
+|mantis_top  | u_looming_detect/hist_roi_q_reg   | Implied   | 32 x 16              | RAM32M x 3  | 
+|mantis_top  | u_looming_detect/hist_right_q_reg | Implied   | 32 x 16              | RAM32M x 3  | 
+|mantis_top  | u_looming_detect/hist_left_q_reg  | Implied   | 32 x 16              | RAM32M x 3  | 
++------------+-----------------------------------+-----------+----------------------+-------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++--------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name   | DSP Mapping   | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++--------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|region_motion | (A2*B2)'      | 17     | 8      | -      | -      | 25     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|region_motion | PCIN+(A2*B2)' | 17     | 8      | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 0    | 
++--------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:20 ; elapsed = 00:00:21 . Memory (MB): peak = 1316.867 ; gain = 825.996
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:21 ; elapsed = 00:00:23 . Memory (MB): peak = 1406.980 ; gain = 916.109
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++----------------+----------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name     | RTL Object                       | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++----------------+----------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|mantis_top      | u_event_fifo/u_sync_fifo/mem_reg | 512 x 48(READ_FIRST)   | W |   | 512 x 48(WRITE_FIRST)  |   | R | Port A and B     | 0      | 1      | 
+|u_noise_filter  | u_pixel_age_map/mem_reg          | 16 K x 17(READ_FIRST)  | W |   | 16 K x 17(WRITE_FIRST) |   | R | Port A and B     | 1      | 8      | 
+|u_region_motion | u_pixel_age_map/mem_reg          | 16 K x 17(READ_FIRST)  | W |   | 16 K x 17(WRITE_FIRST) |   | R | Port A and B     | 1      | 8      | 
++----------------+----------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+
+Distributed RAM: Final Mapping Report
++------------+-----------------------------------+-----------+----------------------+-------------+
+|Module Name | RTL Object                        | Inference | Size (Depth x Width) | Primitives  | 
++------------+-----------------------------------+-----------+----------------------+-------------+
+|mantis_top  | u_tick_sync/u_marker_fifo/mem_reg | Implied   | 8 x 50               | RAM32M x 9  | 
+|mantis_top  | u_looming_detect/hist_roi_q_reg   | Implied   | 32 x 16              | RAM32M x 3  | 
+|mantis_top  | u_looming_detect/hist_right_q_reg | Implied   | 32 x 16              | RAM32M x 3  | 
+|mantis_top  | u_looming_detect/hist_left_q_reg  | Implied   | 32 x 16              | RAM32M x 3  | 
++------------+-----------------------------------+-----------+----------------------+-------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance u_noise_filter/u_pixel_age_map/mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_noise_filter/u_pixel_age_map/mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_noise_filter/u_pixel_age_map/mem_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_noise_filter/u_pixel_age_map/mem_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_noise_filter/u_pixel_age_map/mem_reg_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_noise_filter/u_pixel_age_map/mem_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_noise_filter/u_pixel_age_map/mem_reg_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_noise_filter/u_pixel_age_map/mem_reg_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_noise_filter/u_pixel_age_map/mem_reg_8 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_region_motion/u_pixel_age_map/mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_region_motion/u_pixel_age_map/mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_region_motion/u_pixel_age_map/mem_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_region_motion/u_pixel_age_map/mem_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_region_motion/u_pixel_age_map/mem_reg_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_region_motion/u_pixel_age_map/mem_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_region_motion/u_pixel_age_map/mem_reg_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_region_motion/u_pixel_age_map/mem_reg_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_region_motion/u_pixel_age_map/mem_reg_8 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:22 ; elapsed = 00:00:24 . Memory (MB): peak = 1406.980 ; gain = 916.109
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:25 ; elapsed = 00:00:27 . Memory (MB): peak = 1563.742 ; gain = 1072.871
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:25 ; elapsed = 00:00:27 . Memory (MB): peak = 1563.742 ; gain = 1072.871
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:25 ; elapsed = 00:00:27 . Memory (MB): peak = 1563.742 ; gain = 1072.871
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:25 ; elapsed = 00:00:27 . Memory (MB): peak = 1563.742 ; gain = 1072.871
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:25 ; elapsed = 00:00:27 . Memory (MB): peak = 1566.898 ; gain = 1076.027
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:25 ; elapsed = 00:00:27 . Memory (MB): peak = 1566.898 ; gain = 1076.027
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++--------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name   | DSP Mapping   | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++--------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|region_motion | (A'*B')'      | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|region_motion | PCIN+(A'*B')' | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 0    | 
++--------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |CARRY4   |   250|
+|2     |DSP48E1  |     2|
+|4     |LUT1     |   107|
+|5     |LUT2     |   280|
+|6     |LUT3     |   200|
+|7     |LUT4     |   492|
+|8     |LUT5     |   363|
+|9     |LUT6     |   524|
+|10    |RAM32M   |    17|
+|11    |RAM32X1D |     2|
+|12    |RAMB18E1 |     2|
+|13    |RAMB36E1 |    17|
+|15    |FDRE     |  1662|
+|16    |FDSE     |     1|
++------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:25 ; elapsed = 00:00:27 . Memory (MB): peak = 1566.898 ; gain = 1076.027
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 2 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:20 ; elapsed = 00:00:25 . Memory (MB): peak = 1566.898 ; gain = 981.410
+Synthesis Optimization Complete : Time (s): cpu = 00:00:25 ; elapsed = 00:00:27 . Memory (MB): peak = 1566.898 ; gain = 1076.027
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.041 . Memory (MB): peak = 1576.086 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 290 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [Z:/Projects/mantis/fpga/clock.xdc]
+Finished Parsing XDC File [Z:/Projects/mantis/fpga/clock.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1579.789 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 19 instances were transformed.
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 17 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 2 instances
+
+Synth Design complete | Checksum: a42ca7b5
+INFO: [Common 17-83] Releasing license: Synthesis
+66 Infos, 101 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:28 ; elapsed = 00:00:36 . Memory (MB): peak = 1579.789 ; gain = 1282.621
+# report_utilization -file $out/utilization_synth.rpt
+# opt_design
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a35ti'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a35ti'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 2 threads
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.725 . Memory (MB): peak = 1579.789 ; gain = 0.000
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: 1c9adcb79
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1694.355 ; gain = 114.566
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: 1c9adcb79
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 2071.828 ; gain = 0.000
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 1c9adcb79
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 2071.828 ; gain = 0.000
+Phase 1 Initialization | Checksum: 1c9adcb79
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 2071.828 ; gain = 0.000
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Timer Update
+Phase 2.1 Timer Update | Checksum: 1c9adcb79
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.052 . Memory (MB): peak = 2071.828 ; gain = 0.000
+
+Phase 2.2 Timing Data Collection
+Phase 2.2 Timing Data Collection | Checksum: 1c9adcb79
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.065 . Memory (MB): peak = 2071.828 ; gain = 0.000
+Phase 2 Timer Update And Timing Data Collection | Checksum: 1c9adcb79
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.065 . Memory (MB): peak = 2071.828 ; gain = 0.000
+
+Phase 3 Retarget
+INFO: [Opt 31-1851] Number of loadless carry chains removed were: 0
+INFO: [Opt 31-1834] Total Chains To Be Transformed Were: 0 AND Number of Transformed insts Created are: 0
+INFO: [Opt 31-1566] Pulled 3 inverters resulting in an inversion of 9 pins
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 101992f7a
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.106 . Memory (MB): peak = 2071.828 ; gain = 0.000
+Retarget | Checksum: 101992f7a
+INFO: [Opt 31-389] Phase Retarget created 0 cells and removed 3 cells
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 4 Constant propagation | Checksum: 101992f7a
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.119 . Memory (MB): peak = 2071.828 ; gain = 0.000
+Constant propagation | Checksum: 101992f7a
+INFO: [Opt 31-389] Phase Constant propagation created 0 cells and removed 0 cells
+
+Phase 5 Sweep
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2071.828 ; gain = 0.000
+Phase 5 Sweep | Checksum: 14eecec97
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.147 . Memory (MB): peak = 2071.828 ; gain = 0.000
+Sweep | Checksum: 14eecec97
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 4 cells
+
+Phase 6 BUFG optimization
+Phase 6 BUFG optimization | Checksum: 14eecec97
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.174 . Memory (MB): peak = 2071.828 ; gain = 0.000
+BUFG optimization | Checksum: 14eecec97
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 14eecec97
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.178 . Memory (MB): peak = 2071.828 ; gain = 0.000
+Shift Register Optimization | Checksum: 14eecec97
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 8 Post Processing Netlist
+Phase 8 Post Processing Netlist | Checksum: 14eecec97
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.184 . Memory (MB): peak = 2071.828 ; gain = 0.000
+Post Processing Netlist | Checksum: 14eecec97
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+
+Phase 9 Finalization
+
+Phase 9.1 Finalizing Design Cores and Updating Shapes
+Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: 2738950fc
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.275 . Memory (MB): peak = 2071.828 ; gain = 0.000
+
+Phase 9.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.012 . Memory (MB): peak = 2071.828 ; gain = 0.000
+Phase 9.2 Verifying Netlist Connectivity | Checksum: 2738950fc
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.287 . Memory (MB): peak = 2071.828 ; gain = 0.000
+Phase 9 Finalization | Checksum: 2738950fc
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.288 . Memory (MB): peak = 2071.828 ; gain = 0.000
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |               0  |               3  |                                              0  |
+|  Constant propagation         |               0  |               0  |                                              0  |
+|  Sweep                        |               0  |               4  |                                              0  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                              0  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 2738950fc
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.290 . Memory (MB): peak = 2071.828 ; gain = 0.000
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+INFO: [Pwropt 34-9] Applying IDT optimizations ...
+INFO: [Pwropt 34-10] Applying ODC optimizations ...
+
+
+Starting PowerOpt Patch Enables Task
+INFO: [Pwropt 34-162] WRITE_MODE attribute of 0 BRAM(s) out of a total of 19 has been updated to save power. Run report_power_opt to get a complete listing of the BRAMs updated.
+INFO: [Pwropt 34-201] Structural ODC has moved 0 WE to EN ports
+Number of BRAM Ports augmented: 1 newly gated: 0 Total Ports: 38
+Ending PowerOpt Patch Enables Task | Checksum: 2511fff28
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.049 . Memory (MB): peak = 2082.457 ; gain = 0.000
+Ending Power Optimization Task | Checksum: 2511fff28
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 2082.457 ; gain = 10.629
+
+Starting Final Cleanup Task
+Ending Final Cleanup Task | Checksum: 2511fff28
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Starting Netlist Obfuscation Task
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2082.457 ; gain = 0.000
+Ending Netlist Obfuscation Task | Checksum: 291cf5e92
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2082.457 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+26 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 2082.457 ; gain = 502.668
+# place_design
+Command: place_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a35ti'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a35ti'
+INFO: [Common 17-83] Releasing license: Implementation
+INFO: [DRC 23-27] Running DRC with 2 threads
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 2 threads
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 2 CPUs
+
+Starting Placer Task
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2082.457 ; gain = 0.000
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 193a087e1
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.007 . Memory (MB): peak = 2082.457 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: 15af6f8e1
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.290 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: 16c12446b
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.738 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: 16c12446b
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.745 . Memory (MB): peak = 2082.457 ; gain = 0.000
+Phase 1 Placer Initialization | Checksum: 16c12446b
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.769 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 2 Global Placement
+
+Phase 2.1 Floorplanning
+Phase 2.1 Floorplanning | Checksum: 191ae9ce3
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.896 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 2.2 Update Timing before SLR Path Opt
+Phase 2.2 Update Timing before SLR Path Opt | Checksum: 1dc2392c2
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.981 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 2.3 Post-Processing in Floorplanning
+Phase 2.3 Post-Processing in Floorplanning | Checksum: 1dc2392c2
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.986 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 2.4 Global Place Phase1
+Phase 2.4 Global Place Phase1 | Checksum: 2d2dd1216
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:02 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 2.5 Global Place Phase2
+
+Phase 2.5.1 UpdateTiming Before Physical Synthesis
+Phase 2.5.1 UpdateTiming Before Physical Synthesis | Checksum: 291f31042
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:02 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 2.5.2 Physical Synthesis In Placer
+INFO: [Physopt 32-1035] Found 0 LUTNM shape to break, 80 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1044] Break lutnm for timing: one critical 0, two critical 0, total 0, new lutff created 0
+INFO: [Physopt 32-1138] End 1 Pass. Optimized 29 nets or LUTs. Breaked 0 LUT, combined 29 existing LUTs and moved 0 existing LUT
+INFO: [Physopt 32-65] No nets found for high-fanout optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-670] No setup violation found.  DSP Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register to Pipeline Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  Shift Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  BRAM Register Optimization was not performed.
+INFO: [Physopt 32-670] No setup violation found.  URAM Register Optimization was not performed.
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT Combining                                    |            0  |             29  |                    29  |           0  |           1  |  00:00:00  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  DSP Register                                     |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |            0  |             29  |                    29  |           0  |           4  |  00:00:00  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.5.2 Physical Synthesis In Placer | Checksum: 2a7a0981d
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 2082.457 ; gain = 0.000
+Phase 2.5 Global Place Phase2 | Checksum: 2b8fdd3fe
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 2082.457 ; gain = 0.000
+Phase 2 Global Placement | Checksum: 2b8fdd3fe
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 25e1f89e7
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 20c091088
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:03 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 3.3 Area Swap Optimization
+Phase 3.3 Area Swap Optimization | Checksum: 245acccaa
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:03 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 3.4 Pipeline Register Optimization
+Phase 3.4 Pipeline Register Optimization | Checksum: 1f6b6ff0f
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:03 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 3.5 Fast Optimization
+Phase 3.5 Fast Optimization | Checksum: 271cf1f1e
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:03 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 3.6 Small Shape Detail Placement
+Phase 3.6 Small Shape Detail Placement | Checksum: 1e636d975
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:04 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 3.7 Re-assign LUT pins
+Phase 3.7 Re-assign LUT pins | Checksum: 29846675f
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:04 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 3.8 Pipeline Register Optimization
+Phase 3.8 Pipeline Register Optimization | Checksum: 283b57abf
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:04 . Memory (MB): peak = 2082.457 ; gain = 0.000
+Phase 3 Detail Placement | Checksum: 283b57abf
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:04 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 4 Post Placement Optimization and Clean-Up
+
+Phase 4.1 Post Commit Optimization
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 4.1.1 Post Placement Optimization
+Post Placement Optimization Initialization | Checksum: 247bcf916
+
+Phase 4.1.1.1 BUFG Insertion
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 2 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=0.193 | TNS=0.000 |
+Phase 1 Physical Synthesis Initialization | Checksum: 1e8444d5e
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.076 . Memory (MB): peak = 2082.457 ; gain = 0.000
+INFO: [Place 46-56] BUFG insertion identified 0 candidate nets. Inserted BUFG: 0, Replicated BUFG Driver: 0, Skipped due to Placement/Routing Conflicts: 0, Skipped due to Timing Degradation: 0, Skipped due to netlist editing failed: 0.
+Ending Physical Synthesis Task | Checksum: 303ceaf94
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.090 . Memory (MB): peak = 2082.457 ; gain = 0.000
+Phase 4.1.1.1 BUFG Insertion | Checksum: 247bcf916
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 4.1.1.2 Post Placement Timing Optimization
+INFO: [Place 30-746] Post Placement Timing Summary WNS=0.543. For the most accurate timing information please run report_timing.
+Phase 4.1.1.2 Post Placement Timing Optimization | Checksum: 22de0aeeb
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 2082.457 ; gain = 0.000
+Phase 4.1 Post Commit Optimization | Checksum: 22de0aeeb
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 4.2 Post Placement Cleanup
+Phase 4.2 Post Placement Cleanup | Checksum: 22de0aeeb
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 4.3 Placer Reporting
+
+Phase 4.3.1 Print Estimated Congestion
+INFO: [Place 30-612] Post-Placement Estimated Congestion 
+ ____________________________________________________
+|           | Global Congestion | Short Congestion  |
+| Direction | Region Size       | Region Size       |
+|___________|___________________|___________________|
+|      North|                1x1|                1x1|
+|___________|___________________|___________________|
+|      South|                1x1|                1x1|
+|___________|___________________|___________________|
+|       East|                1x1|                1x1|
+|___________|___________________|___________________|
+|       West|                1x1|                1x1|
+|___________|___________________|___________________|
+
+Phase 4.3.1 Print Estimated Congestion | Checksum: 22de0aeeb
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 2082.457 ; gain = 0.000
+Phase 4.3 Placer Reporting | Checksum: 22de0aeeb
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 4.4 Final Placement Cleanup
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 2082.457 ; gain = 0.000
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: 25eb222d4
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 2082.457 ; gain = 0.000
+Ending Placer Task | Checksum: 2577b0d32
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 2082.457 ; gain = 0.000
+29 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:00:09 ; elapsed = 00:00:06 . Memory (MB): peak = 2082.457 ; gain = 0.000
+# route_design
+Command: route_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a35ti'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a35ti'
+
+
+Starting Routing Task
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 2 CPUs
+
+Phase 1 Build RT Design
+Checksum: PlaceDB: de2fe678 ConstDB: 0 ShapeSum: d8c9ca63 RouteDB: a0815c57
+WARNING: [Route 35-197] Clock port "clk" does not have an associated HD.CLK_SRC. Without this constraint, timing analysis may not be accurate and upstream checks cannot be done to ensure correct clock placement.
+WARNING: [Route 35-198] Port "rst" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "rst". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "hb_valid" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "hb_valid". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_hold_ticks][2]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_hold_ticks][2]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_hold_ticks][3]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_hold_ticks][3]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wy][15]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wy][15]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wy][14]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wy][14]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wy][13]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wy][13]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_hold_ticks][1]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_hold_ticks][1]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_hold_ticks][4]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_hold_ticks][4]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_hold_ticks][5]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_hold_ticks][5]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_hold_ticks][0]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_hold_ticks][0]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_hold_ticks][6]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_hold_ticks][6]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_q4_12][15]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_q4_12][15]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_q4_12][14]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_q4_12][14]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wy][12]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wy][12]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_q4_12][12]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_q4_12][12]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wy][10]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wy][10]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_q4_12][10]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_q4_12][10]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wy][8]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wy][8]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_q4_12][8]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_q4_12][8]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wy][11]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wy][11]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wy][9]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wy][9]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_q4_12][9]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_q4_12][9]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_q4_12][13]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_q4_12][13]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_q4_12][11]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_q4_12][11]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_hold_ticks][7]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_hold_ticks][7]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_q4_12][7]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_q4_12][7]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wy][7]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wy][7]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_q4_12][5]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_q4_12][5]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wy][5]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wy][5]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wy][0]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wy][0]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_q4_12][0]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_q4_12][0]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_q4_12][1]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_q4_12][1]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wy][1]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wy][1]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wy][6]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wy][6]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_q4_12][6]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_q4_12][6]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wy][4]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wy][4]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_q4_12][4]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_q4_12][4]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wy][2]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wy][2]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_q4_12][2]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_q4_12][2]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[gate_q4_12][3]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[gate_q4_12][3]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wy][3]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wy][3]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wz][13]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wz][13]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wz][15]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wz][15]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wz][9]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wz][9]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_valid" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_valid". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wx][13]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wx][13]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wx][15]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wx][15]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wx][11]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wx][11]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wx][9]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wx][9]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wz][14]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wz][14]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wx][14]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wx][14]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wx][10]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wx][10]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wx][8]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wx][8]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[window_ticks][5]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[window_ticks][5]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[window_ticks][4]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[window_ticks][4]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[window_ticks][3]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[window_ticks][3]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[window_ticks][2]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[window_ticks][2]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[window_ticks][0]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[window_ticks][0]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[window_ticks][1]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[window_ticks][1]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wz][2]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wz][2]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wz][12]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wz][12]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wz][11]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wz][11]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wz][10]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wz][10]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wz][8]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wz][8]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wx][12]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wx][12]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wx][2]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wx][2]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wz][5]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wz][5]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wz][3]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wz][3]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wz][0]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wz][0]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wz][1]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wz][1]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wz][7]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wz][7]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wz][6]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wz][6]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wz][4]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wz][4]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wx][6]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wx][6]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wx][4]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wx][4]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wx][1]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wx][1]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wx][0]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wx][0]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wx][7]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wx][7]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wx][5]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wx][5]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[t_us][31]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[t_us][31]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[t_us][2]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[t_us][2]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[t_us][0]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[t_us][0]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "gyro_data[wx][3]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "gyro_data[wx][3]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[count_threshold][20]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[count_threshold][20]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[count_threshold][18]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[count_threshold][18]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[count_threshold][19]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[count_threshold][19]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[count_threshold][16]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[count_threshold][16]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[count_threshold][17]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[count_threshold][17]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[count_threshold][14]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[count_threshold][14]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[count_threshold][15]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[count_threshold][15]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[count_threshold][12]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[count_threshold][12]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[count_threshold][13]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[count_threshold][13]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[count_threshold][10]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[count_threshold][10]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[count_threshold][11]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[count_threshold][11]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[count_threshold][8]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[count_threshold][8]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[count_threshold][9]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[count_threshold][9]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[tau_max][21]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[tau_max][21]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[tau_min][21]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[tau_min][21]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+WARNING: [Route 35-198] Port "cfg[count_threshold][6]" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal "cfg[count_threshold][6]". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported.
+INFO: [Common 17-14] Message 'Route 35-198' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+WARNING: [Constraints 18-8777] Unable to split tiles. All required files are not available.
+Post Restoration Checksum: NetGraph: 20e226f2 | NumContArr: 981aa294 | Constraints: c2a8fa9d | Timing: c2a8fa9d
+Phase 1 Build RT Design | Checksum: 23e4ebec0
+
+Time (s): cpu = 00:00:11 ; elapsed = 00:00:10 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: 23e4ebec0
+
+Time (s): cpu = 00:00:11 ; elapsed = 00:00:10 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 2.2 Pre Route Cleanup
+Phase 2.2 Pre Route Cleanup | Checksum: 23e4ebec0
+
+Time (s): cpu = 00:00:11 ; elapsed = 00:00:10 . Memory (MB): peak = 2082.457 ; gain = 0.000
+ Number of Nodes with overlaps = 0
+
+Phase 2.3 Update Timing
+Phase 2.3 Update Timing | Checksum: 28cd080b3
+
+Time (s): cpu = 00:00:12 ; elapsed = 00:00:11 . Memory (MB): peak = 2082.457 ; gain = 0.000
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.604  | TNS=0.000  | WHS=0.095  | THS=0.000  |
+
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0 %
+  Global Horizontal Routing Utilization  = 0 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 2973
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 2972
+  Number of Partially Routed Nets     = 1
+  Number of Node Overlaps             = 0
+
+Phase 2 Router Initialization | Checksum: 2b527bdc7
+
+Time (s): cpu = 00:00:12 ; elapsed = 00:00:11 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 3 Global Routing
+Phase 3 Global Routing | Checksum: 2b527bdc7
+
+Time (s): cpu = 00:00:12 ; elapsed = 00:00:11 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 4 Initial Routing
+
+Phase 4.1 Initial Net Routing Pass
+Phase 4.1 Initial Net Routing Pass | Checksum: 1b0206450
+
+Time (s): cpu = 00:00:13 ; elapsed = 00:00:11 . Memory (MB): peak = 2082.457 ; gain = 0.000
+Phase 4 Initial Routing | Checksum: 1b0206450
+
+Time (s): cpu = 00:00:13 ; elapsed = 00:00:11 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 5 Rip-up And Reroute
+
+Phase 5.1 Global Iteration 0
+ Number of Nodes with overlaps = 383
+ Number of Nodes with overlaps = 60
+ Number of Nodes with overlaps = 12
+ Number of Nodes with overlaps = 3
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.425  | TNS=0.000  | WHS=N/A    | THS=N/A    |
+
+Phase 5.1 Global Iteration 0 | Checksum: 1b7bbd669
+
+Time (s): cpu = 00:00:14 ; elapsed = 00:00:13 . Memory (MB): peak = 2082.457 ; gain = 0.000
+Phase 5 Rip-up And Reroute | Checksum: 1b7bbd669
+
+Time (s): cpu = 00:00:14 ; elapsed = 00:00:13 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 6 Delay and Skew Optimization
+
+Phase 6.1 Delay CleanUp
+Phase 6.1 Delay CleanUp | Checksum: 1b7bbd669
+
+Time (s): cpu = 00:00:14 ; elapsed = 00:00:13 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 6.2 Clock Skew Optimization
+Phase 6.2 Clock Skew Optimization | Checksum: 1b7bbd669
+
+Time (s): cpu = 00:00:14 ; elapsed = 00:00:13 . Memory (MB): peak = 2082.457 ; gain = 0.000
+Phase 6 Delay and Skew Optimization | Checksum: 1b7bbd669
+
+Time (s): cpu = 00:00:14 ; elapsed = 00:00:13 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 7 Post Hold Fix
+
+Phase 7.1 Hold Fix Iter
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.425  | TNS=0.000  | WHS=0.081  | THS=0.000  |
+
+Phase 7.1 Hold Fix Iter | Checksum: 27a1c7a2a
+
+Time (s): cpu = 00:00:14 ; elapsed = 00:00:13 . Memory (MB): peak = 2082.457 ; gain = 0.000
+Phase 7 Post Hold Fix | Checksum: 27a1c7a2a
+
+Time (s): cpu = 00:00:14 ; elapsed = 00:00:13 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 8 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0.733158 %
+  Global Horizontal Routing Utilization  = 1.03488 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 8 Route finalize | Checksum: 27a1c7a2a
+
+Time (s): cpu = 00:00:14 ; elapsed = 00:00:13 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 9 Verifying routed nets
+
+ Verification completed successfully
+Phase 9 Verifying routed nets | Checksum: 27a1c7a2a
+
+Time (s): cpu = 00:00:14 ; elapsed = 00:00:13 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 10 Depositing Routes
+Phase 10 Depositing Routes | Checksum: 2825414a6
+
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:13 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 11 Post Process Routing
+Phase 11 Post Process Routing | Checksum: 2825414a6
+
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:13 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Phase 12 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=0.425  | TNS=0.000  | WHS=0.081  | THS=0.000  |
+
+INFO: [Route 35-327] The final timing numbers are based on the router estimated timing analysis. For a complete and accurate timing signoff, please run report_timing_summary.
+Phase 12 Post Router Timing | Checksum: 2825414a6
+
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:13 . Memory (MB): peak = 2082.457 ; gain = 0.000
+Total Elapsed time in route_design: 12.873 secs
+
+Phase 13 Post-Route Event Processing
+Phase 13 Post-Route Event Processing | Checksum: 27bfdc470
+
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:13 . Memory (MB): peak = 2082.457 ; gain = 0.000
+INFO: [Route 35-16] Router Completed Successfully
+Ending Routing Task | Checksum: 27bfdc470
+
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:13 . Memory (MB): peak = 2082.457 ; gain = 0.000
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Implementation
+10 Infos, 102 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:00:15 ; elapsed = 00:00:13 . Memory (MB): peak = 2082.457 ; gain = 0.000
+# report_utilization                -file $out/utilization.rpt
+# report_utilization -hierarchical  -file $out/utilization_hier.rpt
+# report_timing_summary -max_paths 10 -file $out/timing.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1L, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+# report_drc            -file $out/drc.rpt
+Command: report_drc -file build/vivado/mantis_top/drc.rpt
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2024.2/data/ip'.
+INFO: [DRC 23-27] Running DRC with 2 threads
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file Z:/Projects/mantis/build/vivado/mantis_top/drc.rpt.
+report_drc completed successfully
+# report_methodology    -file $out/methodology.rpt
+Command: report_methodology -file build/vivado/mantis_top/methodology.rpt
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-133] Running Methodology with 2 threads
+WARNING: [DRC 23-814] Not all possible (connectivity based) DRCs may have been run because this design is seen as Out of Context.
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file Z:/Projects/mantis/build/vivado/mantis_top/methodology.rpt.
+report_methodology completed successfully
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+# set wns [get_property SLACK [get_timing_paths -max_paths 1 -nworst 1 -setup]]
+# set whs [get_property SLACK [get_timing_paths -max_paths 1 -nworst 1 -hold]]
+# puts "Summary $top: setup WNS $wns ns, hold WHS $whs ns"
+Summary mantis_top: setup WNS 0.428 ns, hold WHS 0.082 ns
+# puts "Reports written to $out"
+Reports written to build/vivado/mantis_top
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 20:31:21 2026...

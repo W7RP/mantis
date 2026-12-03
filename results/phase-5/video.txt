@@ -1,0 +1,60 @@
+command: bash -c python3 -m sim.demo_video sim/runs/demo/rtl/s1_pole30_v20_1101 --out results/phase-5/phase5_demo_s1_pole30_v20_1101.mp4 && python3 -m sim.score_closed_loop sim/runs/demo/rtl/s1_pole30_v20_1101 && cat sim/runs/demo/rtl/s1_pole30_v20_1101/meta.json && sha256sum results/phase-5/phase5_demo_s1_pole30_v20_1101.mp4 && ls -l results/phase-5/phase5_demo_s1_pole30_v20_1101.mp4
+commit: 87604ef68ddb3dc4ac66707c2e6780b442a5cafb (uncommitted changes)
+date: 2026-12-01T05:07:46Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+wrote results/phase-5/phase5_demo_s1_pole30_v20_1101.mp4 (avc1, 388 frames at 25 fps, 15.5 s)
+lead margin 0.3 s; d_brake(v) from sim/braking.py; footprint 0.356 m; stopped < 0.05 m/s; faded: last 1.0 s has < 0.1 x the event rate of the 1.0 s before the brake and no alarm; stayed stopped: BRAKE held, moved < 0.25 m, >= 2.0 s, faded
+clear m: least footprint-to-surface clearance in the run; stop c m: centre to surface at the stop; stop f m: footprint to surface at the stop
+
+run                            det      brake s  v m/s lead s need s  hit false clear m coll stop s stop c m stop f m faded stayed held s moved m ev/s before ev/s end fault->brake s  R9 cyc lost gyro irr drop retry
+s1_pole30_v20_1101             rtl        6.180   1.84   1.88   0.96  yes     0    2.25   no   7.87     2.62     2.26   yes    yes   7.63   0.015       57539        1              -       -    0        0    0     9
+
+== rtl
+S1 (R1): hits 1/1 (100%); collisions 0/1 (0%); lead min 1.88 s; stayed stopped 1/1 (100%); least footprint clearance at the stop 2.26 m
+lost event batches 0, steps with irregular gyro samples 0, dropped events 0, step retries 9, runs 1
+{
+  "scenario": "s1_pole30_v20",
+  "config": "sim/scenarios/dev/s1_pole30_v20.toml",
+  "config_sha256": "40da66fece8d9578ff6acb2fc3d5894a562e60be7da2eef7aff79e4170c3bdf5",
+  "seed": 1101,
+  "detector": "rtl",
+  "run_start_ns": 2000000000,
+  "scenario_end_ns": 12500000000,
+  "run_end_ns": 17500000000,
+  "hold_s": 5.0,
+  "cam_stop_ns": -1,
+  "gyro_stop_ns": -1,
+  "start_xy_m": [
+    -0.02797918759466255,
+    -0.03212543888293536
+  ],
+  "cfg": {
+    "filter_age_max": 156,
+    "gate_q4_12": 409,
+    "gate_hold_ticks": 25,
+    "roi_col_min": 56,
+    "roi_col_max": 71,
+    "roi_row_max": 68,
+    "age_max": 7812,
+    "tau_min": 6250,
+    "tau_max": 93750,
+    "window_ticks": 10,
+    "count_threshold": 40
+  },
+  "baseline": {
+    "window_ticks": 10,
+    "rate_threshold_evps": 1000000.0
+  },
+  "wall_s": 631.1,
+  "step_retries": 9,
+  "repo_commit": "87604ef68ddb3dc4ac66707c2e6780b442a5cafb",
+  "repo_dirty": true,
+  "plugin_commit": "2652ef36415041efdf8ea85ebc457ad9ec781cb9",
+  "gz_sim": "8.15.0",
+  "renderer": "d3d12",
+  "flown_utc": "2026-12-01T05:07:46+00:00"
+}
+8ab168dd1472ff2603c57f0e4667533445d5c4e93b0e3aec639a6b53c6ed2df8  results/phase-5/phase5_demo_s1_pole30_v20_1101.mp4
+-rw-r--r-- 1 jdarr jdarr 2838025 Dec  1 00:11 results/phase-5/phase5_demo_s1_pole30_v20_1101.mp4
+--- exit status 0

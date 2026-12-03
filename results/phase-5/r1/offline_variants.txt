@@ -1,0 +1,52 @@
+command: python3 -m model.variants build/r1/recordings/s1_pole20_v30_1111 build/r1/recordings/s1_pole20_v30_1112 build/r1/recordings/s1_pole20_v30_1113 build/r1/recordings/s1_pole20_v30_1114 build/r1/recordings/s1_pole20_v30_1115 build/r1/recordings/s1_pole30_v20_1101 build/r1/recordings/s1_pole30_v20_1102 build/r1/recordings/s1_pole30_v20_1103 build/r1/recordings/s1_pole30_v20_1104 build/r1/recordings/s1_pole30_v20_1105 build/r1/recordings/s1_pole30_v30_wrap_1131 build/r1/recordings/s1_pole30_v30_wrap_1132 build/r1/recordings/s1_pole30_v30_wrap_1133 build/r1/recordings/s1_pole30_v30_wrap_1134 build/r1/recordings/s1_pole30_v30_wrap_1135 build/r1/recordings/s1_pole40_v40_1121 build/r1/recordings/s1_pole40_v40_1122 build/r1/recordings/s1_pole40_v40_1123 build/r1/recordings/s1_pole40_v40_1124 build/r1/recordings/s1_pole40_v40_1125 build/r1/recordings/s3_box_right_v20_1311 build/r1/recordings/s3_box_right_v20_1312 build/r1/recordings/s3_box_right_v20_1313 build/r1/recordings/s3_box_right_v20_1314 build/r1/recordings/s3_box_right_v20_1315 build/r1/recordings/s3_pole20_right_v40_1321 build/r1/recordings/s3_pole20_right_v40_1322 build/r1/recordings/s3_pole20_right_v40_1323 build/r1/recordings/s3_pole20_right_v40_1324 build/r1/recordings/s3_pole20_right_v40_1325 build/r1/recordings/s3_pole30_left_v30_1301 build/r1/recordings/s3_pole30_left_v30_1302 build/r1/recordings/s3_pole30_left_v30_1303 build/r1/recordings/s3_pole30_left_v30_1304 build/r1/recordings/s3_pole30_left_v30_1305 sim/recordings/s2_box_left_v20_1201 sim/recordings/s2_box_right_v30_1211 sim/recordings/s2_pole40_left_v30_1221 sim/recordings/s4_constant_v20_1411 sim/recordings/s4_sine_pole_aside_v30_1421 sim/recordings/s4_sine_v20_1401 sim/recordings/s5_sine_box_v20_1531 sim/recordings/s5_sine_pole20_v40_1521 sim/recordings/s5_sine_pole30_v20_1501 sim/recordings/s5_sine_pole40_v30_1511 sim/recordings/s6_cluttered_none_v20_1621 sim/recordings/s6_cluttered_pole_v30_1611 sim/recordings/s6_lowcontrast_pole_v20_1601 sim/recordings/s7_camera_stop_v20_1701 sim/recordings/s7_gyro_stop_v30_1711
+commit: e5b5acbe322a72aed4940db4e421ec80f5a2ebe3
+date: 2026-12-02T22:48:31Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+50 recordings: S1 20, S2 3, S3 15, S4 3, S5 4, S6 3, S7 2
+C in half pixels (7 = 3.5 px, decision 41); R in 32 us map units; first alarm per run
+
+lever C refr R  thr |  S1 hit early short least lead-need s | S2+S5 hit early | runs without contact that alarm
+      0      0   30 |  18/20      2     0             0.053 |    3/7        0 | 0 
+      0      0   35 |  19/20      1     0             0.053 |    3/7        0 | 0 
+      0      0   40 |  19/20      1     0             0.049 |    3/7        0 | 0 
+      0      4   30 |  20/20      0     0             0.007 |    3/7        0 | 0 
+      0      4   35 |  19/20      0     1            -0.021 |    3/7        0 | 0 
+      0      4   40 |  19/20      0     1            -0.021 |    3/7        0 | 0 
+      2      0   30 |  18/20      2     0             0.053 |    3/7        0 | 0 
+      2      0   35 |  19/20      1     0             0.053 |    3/7        0 | 0 
+      2      0   40 |  19/20      1     0             0.049 |    3/7        0 | 0 
+      2      4   30 |  20/20      0     0             0.007 |    3/7        0 | 0 
+      2      4   35 |  19/20      0     1            -0.021 |    3/7        0 | 0 
+      2      4   40 |  19/20      0     1            -0.021 |    3/7        0 | 0 
+      3      0   30 |  18/20      2     0             0.053 |    3/7        0 | 0 
+      3      0   35 |  19/20      1     0             0.053 |    3/7        0 | 0 
+      3      0   40 |  19/20      1     0             0.049 |    3/7        0 | 0 
+      3      4   30 |  20/20      0     0             0.007 |    3/7        0 | 0 
+      3      4   35 |  19/20      0     1            -0.021 |    3/7        0 | 0 
+      3      4   40 |  19/20      0     1            -0.021 |    3/7        0 | 0 
+      4      0   30 |  20/20      0     0             0.053 |    3/7        0 | 0 
+      4      0   35 |  20/20      0     0             0.053 |    3/7        0 | 0 
+      4      0   40 |  20/20      0     0             0.049 |    3/7        0 | 0 
+      4      4   30 |  20/20      0     0             0.007 |    3/7        0 | 0 
+      4      4   35 |  19/20      0     1            -0.021 |    3/7        0 | 0 
+      4      4   40 |  19/20      0     1            -0.021 |    3/7        0 | 0 
+      5      0   30 |  20/20      0     0             0.053 |    3/7        0 | 0 
+      5      0   35 |  20/20      0     0             0.053 |    3/7        0 | 0 
+      5      0   40 |  20/20      0     0             0.049 |    3/7        0 | 0 
+      5      4   30 |  20/20      0     0             0.007 |    3/7        0 | 0 
+      5      4   35 |  19/20      0     1            -0.021 |    3/7        0 | 0 
+      5      4   40 |  19/20      0     1            -0.021 |    3/7        0 | 0 
+      6      0   30 |  20/20      0     0             0.053 |    3/7        0 | 0 
+      6      0   35 |  20/20      0     0             0.049 |    3/7        0 | 0 
+      6      0   40 |  20/20      0     0             0.043 |    3/7        0 | 0 
+      6      4   30 |  19/20      0     1            -0.021 |    3/7        0 | 0 
+      6      4   35 |  19/20      0     1            -0.069 |    3/7        0 | 0 
+      6      4   40 |  17/20      0     3            -0.073 |    3/7        0 | 0 
+      7      0   30 |  20/20      0     0             0.053 |    3/7        0 | 0 
+      7      0   35 |  20/20      0     0             0.049 |    3/7        0 | 0 
+      7      0   40 |  20/20      0     0             0.043 |    3/7        0 | 0 
+      7      4   30 |  19/20      0     1            -0.021 |    3/7        0 | 0 
+      7      4   35 |  19/20      0     1            -0.069 |    3/7        0 | 0 
+      7      4   40 |  17/20      0     3            -0.073 |    3/7        0 | 0 
+--- exit status 0

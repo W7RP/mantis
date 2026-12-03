@@ -1,0 +1,71 @@
+command: bash scripts/lint.sh
+commit: 2e1115d19c666d58da8172e56ad5a15b19a8ea9c
+date: 2026-12-03T01:33:56Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+== mantis_top (whole design)
+- V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
+- Verilator: Built from 0.448 MB sources in 14 modules, into 0.217 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.025 s (elab=0.004, cvt=0.014, bld=0.000); cpu 0.025 s on 1 threads; alloced 11.840 MB
+clean
+== stream_reg
+- V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
+- Verilator: Built from 0.448 MB sources in 14 modules, into 0.014 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.007 s (elab=0.001, cvt=0.001, bld=0.000); cpu 0.007 s on 1 threads; alloced 11.191 MB
+clean
+== sync_fifo
+- V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
+- Verilator: Built from 0.448 MB sources in 14 modules, into 0.020 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.008 s (elab=0.001, cvt=0.001, bld=0.000); cpu 0.008 s on 1 threads; alloced 11.191 MB
+clean
+== control_fsm
+- V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
+- Verilator: Built from 0.448 MB sources in 14 modules, into 0.025 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.009 s (elab=0.001, cvt=0.002, bld=0.000); cpu 0.009 s on 1 threads; alloced 11.188 MB
+clean
+== ego_comp
+- V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
+- Verilator: Built from 0.448 MB sources in 14 modules, into 0.016 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.008 s (elab=0.001, cvt=0.001, bld=0.000); cpu 0.008 s on 1 threads; alloced 11.188 MB
+clean
+== event_fifo
+- V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
+- Verilator: Built from 0.448 MB sources in 14 modules, into 0.023 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.009 s (elab=0.001, cvt=0.002, bld=0.000); cpu 0.009 s on 1 threads; alloced 11.188 MB
+clean
+== looming_detect
+- V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
+- Verilator: Built from 0.448 MB sources in 14 modules, into 0.038 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.009 s (elab=0.001, cvt=0.002, bld=0.000); cpu 0.009 s on 1 threads; alloced 11.184 MB
+clean
+== mantis_top
+- V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
+- Verilator: Built from 0.448 MB sources in 14 modules, into 0.217 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.025 s (elab=0.004, cvt=0.014, bld=0.000); cpu 0.025 s on 1 threads; alloced 11.848 MB
+clean
+== noise_filter
+- V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
+- Verilator: Built from 0.448 MB sources in 14 modules, into 0.067 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.013 s (elab=0.002, cvt=0.004, bld=0.000); cpu 0.013 s on 1 threads; alloced 11.078 MB
+clean
+== pixel_age_map
+- V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
+- Verilator: Built from 0.448 MB sources in 14 modules, into 0.053 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.011 s (elab=0.002, cvt=0.004, bld=0.000); cpu 0.011 s on 1 threads; alloced 11.188 MB
+clean
+== region_motion
+- V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
+- Verilator: Built from 0.448 MB sources in 14 modules, into 0.082 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.014 s (elab=0.002, cvt=0.006, bld=0.000); cpu 0.014 s on 1 threads; alloced 11.293 MB
+clean
+== smoke_counter
+- V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
+- Verilator: Built from 0.448 MB sources in 14 modules, into 0.009 MB in 4 C++ files needing 0.000 MB
+- Verilator: Walltime 0.007 s (elab=0.001, cvt=0.001, bld=0.000); cpu 0.007 s on 1 threads; alloced 11.188 MB
+clean
+== tick_sync
+- V e r i l a t i o n   R e p o r t: Verilator 5.036 2025-04-27 rev v5.036
+- Verilator: Built from 0.448 MB sources in 14 modules, into 0.040 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.010 s (elab=0.001, cvt=0.003, bld=0.000); cpu 0.010 s on 1 threads; alloced 11.184 MB
+clean
+--- exit status 0

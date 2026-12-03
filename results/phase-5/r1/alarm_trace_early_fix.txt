@@ -1,0 +1,235 @@
+command: python3 -m sim.alarm_trace build/r1/recordings/s1_pole20_v30_1111 build/r1/recordings/s1_pole20_v30_1112 build/r1/recordings/s1_pole20_v30_1113 build/r1/recordings/s1_pole20_v30_1114 build/r1/recordings/s1_pole20_v30_1115 build/r1/recordings/s1_pole30_v20_1101 build/r1/recordings/s1_pole30_v20_1102 build/r1/recordings/s1_pole30_v20_1103 build/r1/recordings/s1_pole30_v20_1104 build/r1/recordings/s1_pole30_v20_1105 build/r1/recordings/s1_pole30_v30_wrap_1131 build/r1/recordings/s1_pole30_v30_wrap_1132 build/r1/recordings/s1_pole30_v30_wrap_1133 build/r1/recordings/s1_pole30_v30_wrap_1134 build/r1/recordings/s1_pole30_v30_wrap_1135 build/r1/recordings/s1_pole40_v40_1121 build/r1/recordings/s1_pole40_v40_1122 build/r1/recordings/s1_pole40_v40_1123 build/r1/recordings/s1_pole40_v40_1124 build/r1/recordings/s1_pole40_v40_1125 --early
+commit: e5b5acbe322a72aed4940db4e421ec80f5a2ebe3
+date: 2026-12-03T00:38:33Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+s1_pole20_v30_1111           open loop, highest count over 3 s before contact: count 4 at 2.068 s, lead 4.51 s, true camera TTC 4.60 s, counted 4 events from 2 pixels (most from one pixel 3); pole 0 horizon 0 wall 1 ground 0 sky 3; event tau median 0.49 s; vertical term larger in 4/4
+  alarm tick 1033, alarm onsets in the run (s): [5.2, 5.232, 5.37, 5.396, 5.422, 5.428, 5.446, 5.51, 5.582, 5.674, 5.728, 5.78, 5.834, 5.87, 6.298]
+  speed 2.75 m/s; wall foot straight ahead at row 60.7
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   2.056263  68  55  wall     0.386   -0.602    0.988 -133792 -116288
+   2.066633  59  49  sky      0.598    0.120    0.478  -26720  -32960
+   2.067469  59  49  sky      0.488   -0.002    0.490     448  -33792
+   2.067994  59  49  sky      0.500    0.002    0.497    -480  -34304
+
+s1_pole20_v30_1112           open loop, highest count over 3 s before contact: count 5 at 2.110 s, lead 4.45 s, true camera TTC 4.54 s, counted 5 events from 5 pixels (most from one pixel 1); pole 1 horizon 2 wall 1 ground 0 sky 1; event tau median 0.25 s; vertical term larger in 0/5
+  alarm tick 1054, alarm onsets in the run (s): [5.298, 5.38, 5.384, 5.42, 5.426, 5.434, 5.648, 5.74, 5.768, 5.798, 5.844, 5.854, 5.91, 6.07, 6.104, 6.166, 6.192, 6.214, 6.256, 6.436]
+  speed 2.75 m/s; wall foot straight ahead at row 61.0
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   2.090650  70  61  horizon  0.193    0.193   -0.192   29632   76832
+   2.091425  66  60  pole     0.105    0.195    0.105   77856  -29920
+   2.100447  56  49  sky      0.246    0.246   -0.000  -32864       0
+   2.103898  69  57  wall     0.710    0.446    0.265   81056  -40704
+   2.108179  70  60  horizon  0.671    0.613    0.058   94336  -16640
+
+s1_pole20_v30_1113           open loop, highest count over 3 s before contact: count 4 at 2.092 s, lead 4.46 s, true camera TTC 4.55 s, counted 4 events from 3 pixels (most from one pixel 2); pole 0 horizon 3 wall 1 ground 0 sky 0; event tau median 0.28 s; vertical term larger in 2/4
+  alarm tick 1045, alarm onsets in the run (s): [4.988, 5.304, 5.316, 5.38, 5.618, 5.71, 5.722, 5.758, 5.846, 6.19, 6.358, 6.472, 6.504]
+  speed 2.75 m/s; wall foot straight ahead at row 60.9
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   2.075272  68  54  wall     1.003    0.750    0.253  166720  -26592
+   2.090439  68  61  horizon  0.128    0.128   -0.146   28448   58464
+   2.090825  69  60  horizon  0.425    0.324    0.102   58848  -29088
+   2.091040  68  61  horizon  0.131    0.131   -0.148   29056   59072
+
+s1_pole20_v30_1114           open loop, highest count over 3 s before contact: count 5 at 1.354 s, lead 5.20 s, true camera TTC 6.63 s, counted 5 events from 3 pixels (most from one pixel 3); pole 0 horizon 3 wall 1 ground 1 sky 0; event tau median 0.43 s; vertical term larger in 4/5
+  alarm tick 676, alarm onsets in the run (s): [5.32, 5.332, 5.348, 5.438, 5.452, 5.458, 5.474, 5.686, 5.736, 5.78, 5.826, 5.868, 6.228, 6.254, 6.262]
+  speed 2.18 m/s; wall foot straight ahead at row 45.3
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   1.340519  65  58  ground   0.190    0.000    0.190       0  -34496
+   1.342179  59  44  horizon  0.401   -0.000    0.401       0  -20576
+   1.343446  59  44  horizon  0.426   -0.000    0.426       0  -21824
+   1.345579  58  35  wall     1.221    1.221   -0.000 -221920       0
+   1.353844  59  44  horizon  0.628   -0.000    0.628       0  -32224
+
+s1_pole20_v30_1115           open loop, highest count over 3 s before contact: count 8 at 1.066 s, lead 5.49 s, true camera TTC 8.87 s, counted 8 events from 6 pixels (most from one pixel 2); pole 0 horizon 1 wall 1 ground 6 sky 0; event tau median 0.18 s; vertical term larger in 3/8
+  alarm tick 532, alarm onsets in the run (s): [5.274, 5.302, 5.328, 5.444, 5.494, 5.652, 5.706, 5.788, 5.792, 5.82, 5.826, 5.876, 5.908, 6.278]
+  speed 1.69 m/s; wall foot straight ahead at row 44.0
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   1.048698  68  67  ground   0.143    0.000    0.143       0   40800
+   1.049510  71  67  ground   1.438    1.017    0.420  135648  120064
+   1.052247  69  39  wall     0.345    0.345   -0.000   62656       0
+   1.055524  67  63  ground   0.137    0.137   -0.000   39008       0
+   1.056232  71  67  ground   0.426   -0.018    0.444   -2336  126784
+   1.057098  68  67  ground   0.172    0.000    0.172       0   49216
+   1.060712  58  44  horizon  0.181    0.181   -0.000  -32992       0
+   1.065264  67  62  ground   0.161    0.161    0.015   46048   -9728
+
+s1_pole30_v20_1101           open loop, highest count over 3 s before contact: count 4 at 1.748 s, lead 6.31 s, true camera TTC 6.56 s, counted 4 events from 2 pixels (most from one pixel 2); pole 2 horizon 0 wall 0 ground 0 sky 2; event tau median 0.46 s; vertical term larger in 1/4
+  alarm tick 873, alarm onsets in the run (s): [6.364, 6.412, 6.416, 6.436, 6.458, 6.47, 6.518, 6.646, 6.65, 6.74, 6.754, 6.766, 6.878, 6.936, 7.004, 7.01, 7.07, 7.108, 7.116, 7.172, 7.204, 7.234, 7.946, 7.986, 8.014]
+  speed 1.80 m/s; wall foot straight ahead at row 62.2
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   1.743244  71  51  sky      1.218    1.000    0.218  133280  -17472
+   1.743970  71  51  sky      0.230    0.002    0.228     256  -18208
+   1.746506  60  51  pole     0.464    0.464   -0.000 -132608       0
+   1.746884  60  51  pole     0.465    0.465   -0.000 -132992       0
+
+s1_pole30_v20_1102           open loop, highest count over 3 s before contact: count 6 at 0.656 s, lead 7.39 s, true camera TTC 15.09 s, counted 6 events from 6 pixels (most from one pixel 1); pole 0 horizon 0 wall 1 ground 5 sky 0; event tau median 0.67 s; vertical term larger in 4/6
+  alarm tick 327, alarm onsets in the run (s): [6.318, 6.446, 6.512, 6.616, 6.74, 6.872, 6.966, 7.022, 7.13, 7.184, 7.222, 7.272, 7.29, 7.302, 7.336, 7.416, 7.43, 7.454, 7.598, 7.64, 7.648, 7.706]
+  speed 0.90 m/s; wall foot straight ahead at row 39.5
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   0.638923  56  60  ground   0.653   -0.000    0.653       0 -186496
+   0.643812  68  55  ground   0.775    0.775   -0.000  172128       0
+   0.647905  63  67  ground   0.678   -0.000    0.678       0  193632
+   0.650281  57  60  ground   0.537   -0.074    0.611   11360 -174624
+   0.652461  71  28  wall     0.405    1.234   -0.829  164576   23360
+   0.654419  70  55  ground   1.151    0.000    1.151       0 -135456
+
+s1_pole30_v20_1103           open loop, highest count over 3 s before contact: count 4 at 1.630 s, lead 6.42 s, true camera TTC 6.70 s, counted 4 events from 2 pixels (most from one pixel 3); pole 1 horizon 3 wall 0 ground 0 sky 0; event tau median 0.79 s; vertical term larger in 0/4
+  alarm tick 814, alarm onsets in the run (s): [6.318, 6.324, 6.384, 6.388, 6.408, 6.414, 6.446, 6.53, 6.59, 6.63, 6.696, 6.756, 6.808, 6.82, 6.836, 6.926, 7.026, 7.062, 7.116, 7.14, 7.23, 7.27, 7.294, 7.3, 7.444, 7.548, 7.586]
+  speed 1.79 m/s; wall foot straight ahead at row 62.2
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   1.624727  67  62  pole     0.360    0.360   -0.225  102816  149728
+   1.628602  56  62  horizon  0.792    0.792   -0.277 -105600  184608
+   1.629323  56  62  horizon  0.798    0.798   -0.278 -106336  185344
+   1.629985  56  62  horizon  0.803    0.803   -0.279 -107008  186016
+
+s1_pole30_v20_1104           open loop, highest count over 3 s before contact: count 3 at 0.636 s, lead 7.39 s, true camera TTC 15.84 s, counted 3 events from 3 pixels (most from one pixel 1); pole 0 horizon 0 wall 1 ground 2 sky 0; event tau median 0.97 s; vertical term larger in 0/3
+  alarm tick 317, alarm onsets in the run (s): [6.228, 6.236, 6.382, 6.394, 6.466, 6.548, 6.744, 6.832, 6.882, 6.976, 7.048, 7.104, 7.108, 7.17, 7.18, 7.948]
+  speed 0.85 m/s; wall foot straight ahead at row 39.3
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   0.627567  67  65  ground   0.521    0.521    0.251  148928  167424
+   0.630255  69  66  ground   0.996    0.996    0.002  181024     832
+   0.634803  71  28  wall     0.972    1.102   -0.131  146976    3680
+
+s1_pole30_v20_1105           open loop, highest count over 3 s before contact: count 8 at 2.506 s, lead 5.52 s, true camera TTC 5.63 s, counted 8 events from 1 pixels (most from one pixel 8); pole 8 horizon 0 wall 0 ground 0 sky 0; event tau median 0.65 s; vertical term larger in 8/8
+  alarm tick 1252, alarm onsets in the run (s): [6.24, 6.28, 6.286, 6.392, 6.412, 6.418, 6.452, 6.514, 6.728, 6.87, 6.988, 7.078, 7.186, 7.226, 7.26, 7.296, 7.328, 7.352, 7.48, 7.582, 7.608, 7.626]
+  speed 1.84 m/s; wall foot straight ahead at row 63.2
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   2.504049  62  52  pole     0.645   -0.000    0.645     160  -56128
+   2.504262  62  52  pole     0.648   -0.001    0.648     384  -56352
+   2.504485  62  52  pole     0.651   -0.001    0.651     608  -56576
+   2.504720  62  52  pole     0.653   -0.001    0.653     832  -56800
+   2.504987  62  52  pole     0.656   -0.002    0.656    1088  -57056
+   2.505224  62  52  pole     0.659   -0.002    0.659    1344  -57312
+   2.505503  62  52  pole     0.662   -0.002    0.662    1600  -57568
+   2.505734  62  52  pole     0.665   -0.003    0.665    1856  -57824
+
+s1_pole30_v30_wrap_1131      open loop, highest count over 3 s before contact: count 3 at 1.050 s, lead 5.14 s, true camera TTC 8.43 s, counted 3 events from 3 pixels (most from one pixel 1); pole 0 horizon 0 wall 0 ground 3 sky 0; event tau median 0.38 s; vertical term larger in 1/3
+  alarm tick 524, alarm onsets in the run (s): [4.844, 4.886, 4.914, 4.922, 4.956, 5.044, 5.054, 5.294, 5.382, 5.69, 6.182]
+  speed 1.66 m/s; wall foot straight ahead at row 43.9
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   1.032215  56  64  ground   0.142    0.142   -0.107  -18912 -213120
+   1.040761  70  67  ground   1.165    0.729    0.437  112096  124736
+   1.049955  69  67  ground   0.383   -0.051    0.433   -9216  123808
+
+s1_pole30_v30_wrap_1132      open loop, highest count over 3 s before contact: count 5 at 2.152 s, lead 4.02 s, true camera TTC 4.11 s, counted 5 events from 1 pixels (most from one pixel 5); pole 5 horizon 0 wall 0 ground 0 sky 0; event tau median 0.45 s; vertical term larger in 5/5
+  alarm tick 1075, alarm onsets in the run (s): [4.666, 4.78, 4.784, 4.834, 4.932, 4.948, 5.558, 6.164]
+  speed 2.75 m/s; wall foot straight ahead at row 61.2
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   2.150407  65  50  pole     0.439   -0.000    0.439     -96  -32544
+   2.150739  65  50  pole     0.444   -0.000    0.444     -96  -32864
+   2.151016  65  50  pole     0.448   -0.000    0.448    -160  -33152
+   2.151427  65  50  pole     0.453   -0.000    0.453     -96  -33568
+   2.151751  65  50  pole     0.457   -0.000    0.457     -96  -33888
+
+s1_pole30_v30_wrap_1133      open loop, highest count over 3 s before contact: count 8 at 0.652 s, lead 5.53 s, true camera TTC 16.50 s, counted 8 events from 7 pixels (most from one pixel 2); pole 0 horizon 1 wall 0 ground 7 sky 0; event tau median 0.73 s; vertical term larger in 5/8
+  alarm tick 325, alarm onsets in the run (s): [4.87, 4.88, 4.94, 5.01, 5.3, 5.504, 5.544, 5.558, 6.102, 6.13]
+  speed 0.88 m/s; wall foot straight ahead at row 38.6
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   0.632200  68  57  ground   0.292   -0.605    0.898 -134496 -138080
+   0.634917  70  61  ground   0.426    0.426    0.165   65504  -65824
+   0.636433  64  67  ground   0.706   -0.013    0.706  -26176  201856
+   0.640949  57  64  ground   0.996    0.996    0.056 -153184  112224
+   0.645227  56  63  ground   0.874    0.874    0.093 -116512 -186656
+   0.648567  64  67  ground   0.749   -0.019    0.749  -38304  213984
+   0.649727  70  37  horizon  1.182    0.228    0.954   35008  -36000
+   0.651596  71  61  ground   0.125    0.125    0.410   16672 -164096
+
+s1_pole30_v30_wrap_1134      open loop, highest count over 3 s before contact: count 4 at 1.080 s, lead 5.11 s, true camera TTC 8.14 s, counted 4 events from 4 pixels (most from one pixel 1); pole 1 horizon 0 wall 0 ground 3 sky 0; event tau median 0.22 s; vertical term larger in 2/4
+  alarm tick 539, alarm onsets in the run (s): [4.838, 4.92, 5.502, 5.524, 5.53, 5.676, 5.758, 6.054]
+  speed 1.72 m/s; wall foot straight ahead at row 44.1
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   1.061788  66  43  pole     0.715    0.221    0.715   88288  -34880
+   1.063810  58  63  ground   0.187    0.187   -0.069  -34016  137152
+   1.065490  70  66  ground   0.255    0.255   -0.244   39200  -97696
+   1.079328  68  67  ground   0.118   -0.045    0.163   -9984   46688
+
+s1_pole30_v30_wrap_1135      open loop, highest count over 3 s before contact: count 3 at 1.274 s, lead 4.90 s, true camera TTC 6.63 s, counted 3 events from 3 pixels (most from one pixel 1); pole 1 horizon 1 wall 1 ground 0 sky 0; event tau median 0.51 s; vertical term larger in 0/3
+  alarm tick 636, alarm onsets in the run (s): [4.488, 4.492, 4.496, 4.796, 4.8, 4.842, 4.882, 4.898, 4.952, 4.956, 5.012, 5.256, 5.474, 5.506, 5.544, 5.57, 5.622, 5.644, 5.858, 6.032, 6.062]
+  speed 2.04 m/s; wall foot straight ahead at row 44.8
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   1.255435  69  39  wall     0.506    0.459    0.047   83456   -1920
+   1.266704  60  45  pole     0.368    0.368   -0.000 -105056       0
+   1.272780  69  43  horizon  1.209    1.209   -0.000  219808       0
+
+s1_pole40_v40_1121           open loop, highest count over 3 s before contact: count 8 at 1.686 s, lead 4.24 s, true camera TTC 5.73 s, counted 8 events from 3 pixels (most from one pixel 6); pole 0 horizon 0 wall 8 ground 0 sky 0; event tau median 0.81 s; vertical term larger in 7/8
+  alarm tick 842, alarm onsets in the run (s): [4.044, 4.622, 4.664, 4.694, 4.706, 4.722, 4.782, 4.808, 5.21, 5.486, 5.568, 5.626, 5.642, 5.696, 5.744]
+  speed 2.71 m/s; wall foot straight ahead at row 44.6
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   1.680146  60  33  wall     1.400   -0.400    1.800  114208  -59008
+   1.684241  68  33  wall     0.516    0.516   -0.000  114592       0
+   1.684322  71  33  wall     0.788    0.001    0.787     192  -25792
+   1.684703  71  33  wall     0.798    0.000    0.797      64  -26144
+   1.685050  71  33  wall     0.808    0.000    0.808       0  -26496
+   1.685308  71  33  wall     0.816    0.000    0.816       0  -26752
+   1.685695  71  33  wall     0.829    0.001    0.828     128  -27136
+   1.685960  71  33  wall     0.837    0.000    0.836      32  -27424
+
+s1_pole40_v40_1122           open loop, highest count over 3 s before contact: count 8 at 0.574 s, lead 5.35 s, true camera TTC 25.16 s, counted 8 events from 6 pixels (most from one pixel 3); pole 0 horizon 5 wall 0 ground 3 sky 0; event tau median 0.69 s; vertical term larger in 6/8
+  alarm tick 286, alarm onsets in the run (s): [4.598, 4.602, 4.606, 4.626, 4.66, 4.694, 4.774, 4.796, 4.828, 5.198, 5.272, 5.31, 5.556, 5.592, 5.662]
+  speed 0.70 m/s; wall foot straight ahead at row 37.2
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   0.560782  57  37  horizon  1.091    0.163    0.929  -25024  -35040
+   0.561345  57  37  horizon  0.946    0.002    0.944    -384  -35616
+   0.561431  56  37  horizon  0.971    0.000    0.970     -64  -36608
+   0.561981  57  37  horizon  0.961    0.001    0.960    -160  -36224
+   0.563527  58  36  horizon  0.368    0.320    0.048  -58272   -1728
+   0.563612  64  56  ground   0.441   -0.030    0.441  -60544  -58848
+   0.572803  64  59  ground   0.420   -0.016    0.420  -32416  -93312
+   0.573211  66  60  ground   0.107   -0.369    0.107 -147776  -30528
+
+s1_pole40_v40_1123           open loop, highest count over 3 s before contact: count 7 at 2.042 s, lead 3.89 s, true camera TTC 4.45 s, counted 7 events from 6 pixels (most from one pixel 2); pole 0 horizon 0 wall 1 ground 6 sky 0; event tau median 0.59 s; vertical term larger in 5/7
+  alarm tick 1020, alarm onsets in the run (s): [4.574, 4.588, 4.644, 4.656, 4.72, 4.784, 5.42, 5.446, 5.454, 5.914]
+  speed 3.25 m/s; wall foot straight ahead at row 44.8
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   2.022568  68  67  ground   0.603   -0.110    0.713  -24480  203744
+   2.028230  68  65  ground   0.112    0.112   -0.314   24800 -209408
+   2.030481  69  63  ground   1.142    1.142   -0.000  207680       0
+   2.039626  68  67  ground   0.586   -0.187    0.773  -41536  220800
+   2.040640  67  58  ground   0.446    0.099    0.347   28416  -63072
+   2.040939  68  59  ground   0.285    0.285   -0.000   63360       0
+   2.041810  58  42  wall     0.950   -0.000    0.950       0  -44192
+
+s1_pole40_v40_1124           open loop, highest count over 3 s before contact: count 19 at 0.580 s, lead 5.34 s, true camera TTC 24.68 s, counted 19 events from 8 pixels (most from one pixel 6); pole 0 horizon 15 wall 0 ground 4 sky 0; event tau median 0.95 s; vertical term larger in 16/19
+  alarm tick 289, alarm onsets in the run (s): [4.55, 4.592, 4.65, 4.654, 4.674, 4.738, 5.414, 5.87, 5.912]
+  speed 0.71 m/s; wall foot straight ahead at row 37.2
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   0.560251  58  37  horizon  1.215    0.288    0.927  -52320  -34976
+   0.560486  59  37  horizon  0.932   -0.001    0.933     256  -35200
+   0.560507  58  37  horizon  0.934   -0.000    0.934       0  -35232
+   0.560694  68  60  ground   0.101   -0.048    0.149  -10624  -42464
+   0.560744  57  37  horizon  1.402    0.002    1.400    -256  -52832
+   0.560832  59  37  horizon  0.941   -0.002    0.942     352  -35552
+   0.560935  58  37  horizon  0.946    0.001    0.946     -96  -35680
+   0.561190  59  37  horizon  0.950   -0.001    0.951     256  -35904
+   0.561261  58  37  horizon  0.954    0.000    0.954     -64  -36000
+   0.561364  57  37  horizon  1.417    0.001    1.416     -96  -53440
+   0.561469  59  37  horizon  0.957   -0.001    0.958     192  -36160
+   0.561658  58  37  horizon  0.965    0.001    0.964    -192  -36384
+   0.561851  59  37  horizon  0.968   -0.001    0.968     192  -36544
+   0.561940  58  37  horizon  0.972    0.001    0.972     -96  -36672
+   0.561997  59  37  horizon  0.972   -0.000    0.973      64  -36704
+   0.564919  57  60  ground   0.924    0.619    0.305  -95200  -87264
+   0.567594  58  61  ground   0.332    0.332    0.149  -60416  -59648
+   0.568709  71  37  horizon  0.565   -1.044    1.610 -139264  -60736
+   0.570313  68  62  ground   0.417    0.417   -0.078   92704   52096
+
+s1_pole40_v40_1125           open loop, highest count over 3 s before contact: count 13 at 0.576 s, lead 5.34 s, true camera TTC 24.98 s, counted 13 events from 4 pixels (most from one pixel 5); pole 0 horizon 12 wall 0 ground 1 sky 0; event tau median 1.44 s; vertical term larger in 12/13
+  alarm tick 287, alarm onsets in the run (s): [4.582, 4.62, 4.704, 5.196, 5.238, 5.412, 5.488, 5.708]
+  speed 0.70 m/s; wall foot straight ahead at row 37.2
+  t_rel s     x   y  region   tau s  tau_x s  tau_y s   gx us   gy us
+   0.560868  59  37  horizon  1.094   -0.330    1.424   73376  -53728
+   0.561035  58  37  horizon  1.443    0.001    1.442    -160  -54432
+   0.561188  59  37  horizon  1.432   -0.001    1.432     160  -54048
+   0.561237  58  37  horizon  1.448    0.000    1.448     -32  -54624
+   0.561492  59  37  horizon  1.439   -0.001    1.440     256  -54336
+   0.561500  58  37  horizon  1.454   -0.000    1.454       0  -54880
+   0.561700  59  37  horizon  1.445   -0.001    1.446     224  -54560
+   0.561827  58  37  horizon  1.464    0.001    1.464    -128  -55232
+   0.561929  59  37  horizon  1.451   -0.000    1.452      96  -54784
+   0.562870  68  37  horizon  0.929    0.000    0.929       0  -35040
+   0.563365  68  37  horizon  0.942    0.000    0.942       0  -35552
+   0.563645  68  37  horizon  0.949    0.000    0.949       0  -35808
+   0.573599  68  62  ground   1.091    1.091    0.082  242496  -54848
+
+--- exit status 0

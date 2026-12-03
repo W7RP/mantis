@@ -1,7 +1,7 @@
 `default_nettype none
 
-// Event camera and gyro in, one detector decision per camera heartbeat out
-// (docs/ARCHITECTURE.md). The command path and source timeouts join in Phase 5.
+// Event camera and gyro in; one detector decision per camera heartbeat and the
+// flight command out (docs/ARCHITECTURE.md).
 module mantis_top
   import mantis_pkg::*;
 (
@@ -21,7 +21,11 @@ module mantis_top
   output logic        dec_valid,
   output decision_t   dec_data,
 
-  output counters_t   counters
+  output logic        cmd_valid,
+  output cmd_t        cmd_data,
+
+  output counters_t   counters,
+  output fault_t      fault
 );
   localparam int unsigned FIFO_DEPTH = 512;
 
@@ -100,6 +104,7 @@ module mantis_top
     .age_max     (cfg.age_max),
     .tau_min     (cfg.tau_min),
     .tau_max     (cfg.tau_max),
+    .lever_min   (cfg.lever_min),
     .in_valid    (ego_valid),
     .in_ready    (ego_ready),
     .in_data     (ego_data),
@@ -108,7 +113,7 @@ module mantis_top
     .out_data    (tc_data)
   );
 
-  // The decision port has no ready: Phase 5's control_fsm takes one per tick.
+  // The decision port has no ready: control_fsm takes one per tick.
   looming_detect u_looming_detect (
     .clk,
     .rst,
@@ -122,6 +127,18 @@ module mantis_top
     .out_ready       (1'b1),
     .out_data        (dec_data),
     .alarms          (counters.alarms)
+  );
+
+  control_fsm u_control_fsm (
+    .clk,
+    .rst,
+    .hb_valid,
+    .gyro_valid,
+    .dec_valid,
+    .dec_data,
+    .cmd_valid,
+    .cmd_data,
+    .fault
   );
 
 endmodule

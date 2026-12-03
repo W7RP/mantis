@@ -1,0 +1,56 @@
+command: python3 -m sim.alarm_trace build/r1/recordings/s1_pole20_v30_1111 build/r1/recordings/s1_pole20_v30_1112 build/r1/recordings/s1_pole20_v30_1113 build/r1/recordings/s1_pole20_v30_1114 build/r1/recordings/s1_pole20_v30_1115 build/r1/recordings/s1_pole30_v20_1101 build/r1/recordings/s1_pole30_v20_1102 build/r1/recordings/s1_pole30_v20_1103 build/r1/recordings/s1_pole30_v20_1104 build/r1/recordings/s1_pole30_v20_1105 build/r1/recordings/s1_pole30_v30_wrap_1131 build/r1/recordings/s1_pole30_v30_wrap_1132 build/r1/recordings/s1_pole30_v30_wrap_1133 build/r1/recordings/s1_pole30_v30_wrap_1134 build/r1/recordings/s1_pole30_v30_wrap_1135 build/r1/recordings/s1_pole40_v40_1121 build/r1/recordings/s1_pole40_v40_1122 build/r1/recordings/s1_pole40_v40_1123 build/r1/recordings/s1_pole40_v40_1124 build/r1/recordings/s1_pole40_v40_1125 build/r1/recordings/s3_box_right_v20_1311 build/r1/recordings/s3_box_right_v20_1312 build/r1/recordings/s3_box_right_v20_1313 build/r1/recordings/s3_box_right_v20_1314 build/r1/recordings/s3_box_right_v20_1315 build/r1/recordings/s3_pole20_right_v40_1321 build/r1/recordings/s3_pole20_right_v40_1322 build/r1/recordings/s3_pole20_right_v40_1323 build/r1/recordings/s3_pole20_right_v40_1324 build/r1/recordings/s3_pole20_right_v40_1325 build/r1/recordings/s3_pole30_left_v30_1301 build/r1/recordings/s3_pole30_left_v30_1302 build/r1/recordings/s3_pole30_left_v30_1303 build/r1/recordings/s3_pole30_left_v30_1304 build/r1/recordings/s3_pole30_left_v30_1305 sim/recordings/s2_box_left_v20_1201 sim/recordings/s2_box_right_v30_1211 sim/recordings/s2_pole40_left_v30_1221 sim/recordings/s4_constant_v20_1411 sim/recordings/s4_sine_pole_aside_v30_1421 sim/recordings/s4_sine_v20_1401 sim/recordings/s5_sine_box_v20_1531 sim/recordings/s5_sine_pole20_v40_1521 sim/recordings/s5_sine_pole30_v20_1501 sim/recordings/s5_sine_pole40_v30_1511 sim/recordings/s6_cluttered_none_v20_1621 sim/recordings/s6_cluttered_pole_v30_1611 sim/recordings/s6_lowcontrast_pole_v20_1601 sim/recordings/s7_camera_stop_v20_1701 sim/recordings/s7_gyro_stop_v30_1711 --summary
+commit: 22d682f87d73c82ac5229f08da234ab6b8efba0d
+date: 2026-12-02T22:35:48Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+s1_pole20_v30_1111           open loop: alarm 5.136 s, lead 1.44 s, true camera TTC 1.52 s, counted 40 events from 12 pixels (most from one pixel 5); pole 40 horizon 0 wall 0 ground 0 sky 0; event tau median 0.20 s; vertical term larger in 2/40
+s1_pole20_v30_1112           open loop: alarm 5.130 s, lead 1.43 s, true camera TTC 1.50 s, counted 40 events from 13 pixels (most from one pixel 6); pole 40 horizon 0 wall 0 ground 0 sky 0; event tau median 0.59 s; vertical term larger in 16/40
+s1_pole20_v30_1113           open loop: alarm 4.286 s, lead 2.27 s, true camera TTC 2.34 s, counted 40 events from 6 pixels (most from one pixel 24); pole 40 horizon 0 wall 0 ground 0 sky 0; event tau median 1.08 s; vertical term larger in 28/40
+s1_pole20_v30_1114           open loop: alarm 5.320 s, lead 1.23 s, true camera TTC 1.30 s, counted 41 events from 6 pixels (most from one pixel 21); pole 41 horizon 0 wall 0 ground 0 sky 0; event tau median 1.33 s; vertical term larger in 41/41
+s1_pole20_v30_1115           open loop: alarm 5.274 s, lead 1.28 s, true camera TTC 1.36 s, counted 45 events from 7 pixels (most from one pixel 29); pole 45 horizon 0 wall 0 ground 0 sky 0; event tau median 1.41 s; vertical term larger in 42/45
+s1_pole30_v20_1101           open loop: alarm 6.364 s, lead 1.70 s, true camera TTC 1.81 s, counted 41 events from 15 pixels (most from one pixel 9); pole 41 horizon 0 wall 0 ground 0 sky 0; event tau median 0.50 s; vertical term larger in 23/41
+s1_pole30_v20_1102           open loop: alarm 6.318 s, lead 1.73 s, true camera TTC 1.84 s, counted 40 events from 21 pixels (most from one pixel 5); pole 40 horizon 0 wall 0 ground 0 sky 0; event tau median 1.07 s; vertical term larger in 20/40
+s1_pole30_v20_1103           open loop: alarm 6.318 s, lead 1.73 s, true camera TTC 1.84 s, counted 41 events from 13 pixels (most from one pixel 12); pole 41 horizon 0 wall 0 ground 0 sky 0; event tau median 0.70 s; vertical term larger in 20/41
+s1_pole30_v20_1104           open loop: alarm 6.228 s, lead 1.79 s, true camera TTC 1.91 s, counted 41 events from 15 pixels (most from one pixel 4); pole 41 horizon 0 wall 0 ground 0 sky 0; event tau median 0.48 s; vertical term larger in 11/41
+s1_pole30_v20_1105           open loop: alarm 4.276 s, lead 3.75 s, true camera TTC 3.86 s, counted 41 events from 2 pixels (most from one pixel 39); pole 41 horizon 0 wall 0 ground 0 sky 0; event tau median 0.12 s; vertical term larger in 2/41
+s1_pole30_v30_wrap_1131      open loop: alarm 4.352 s, lead 1.84 s, true camera TTC 1.92 s, counted 46 events from 6 pixels (most from one pixel 10); pole 46 horizon 0 wall 0 ground 0 sky 0; event tau median 0.44 s; vertical term larger in 1/46
+s1_pole30_v30_wrap_1132      open loop: alarm 4.666 s, lead 1.50 s, true camera TTC 1.58 s, counted 40 events from 5 pixels (most from one pixel 11); pole 40 horizon 0 wall 0 ground 0 sky 0; event tau median 0.26 s; vertical term larger in 7/40
+s1_pole30_v30_wrap_1133      open loop: alarm 4.870 s, lead 1.31 s, true camera TTC 1.39 s, counted 44 events from 13 pixels (most from one pixel 12); pole 44 horizon 0 wall 0 ground 0 sky 0; event tau median 0.60 s; vertical term larger in 31/44
+s1_pole30_v30_wrap_1134      open loop: alarm 4.838 s, lead 1.35 s, true camera TTC 1.42 s, counted 46 events from 17 pixels (most from one pixel 11); pole 46 horizon 0 wall 0 ground 0 sky 0; event tau median 0.80 s; vertical term larger in 23/46
+s1_pole30_v30_wrap_1135      open loop: alarm 4.488 s, lead 1.69 s, true camera TTC 1.76 s, counted 44 events from 10 pixels (most from one pixel 10); pole 44 horizon 0 wall 0 ground 0 sky 0; event tau median 0.54 s; vertical term larger in 16/44
+s1_pole40_v40_1121           open loop: alarm 4.044 s, lead 1.88 s, true camera TTC 1.93 s, counted 44 events from 4 pixels (most from one pixel 33); pole 44 horizon 0 wall 0 ground 0 sky 0; event tau median 0.25 s; vertical term larger in 33/44
+s1_pole40_v40_1122           open loop: alarm 4.592 s, lead 1.33 s, true camera TTC 1.39 s, counted 41 events from 6 pixels (most from one pixel 18); pole 41 horizon 0 wall 0 ground 0 sky 0; event tau median 1.47 s; vertical term larger in 35/41
+s1_pole40_v40_1123           open loop: alarm 4.574 s, lead 1.35 s, true camera TTC 1.41 s, counted 47 events from 9 pixels (most from one pixel 13); pole 47 horizon 0 wall 0 ground 0 sky 0; event tau median 0.75 s; vertical term larger in 5/47
+s1_pole40_v40_1124           open loop: alarm 4.550 s, lead 1.38 s, true camera TTC 1.43 s, counted 65 events from 11 pixels (most from one pixel 39); pole 65 horizon 0 wall 0 ground 0 sky 0; event tau median 0.78 s; vertical term larger in 51/65
+s1_pole40_v40_1125           open loop: alarm 4.582 s, lead 1.34 s, true camera TTC 1.39 s, counted 40 events from 9 pixels (most from one pixel 8); pole 40 horizon 0 wall 0 ground 0 sky 0; event tau median 0.93 s; vertical term larger in 26/40
+s3_box_right_v20_1311        open loop: no alarm
+s3_box_right_v20_1312        open loop: no alarm
+s3_box_right_v20_1313        open loop: no alarm
+s3_box_right_v20_1314        open loop: no alarm
+s3_box_right_v20_1315        open loop: no alarm
+s3_pole20_right_v40_1321     open loop: no alarm
+s3_pole20_right_v40_1322     open loop: no alarm
+s3_pole20_right_v40_1323     open loop: no alarm
+s3_pole20_right_v40_1324     open loop: no alarm
+s3_pole20_right_v40_1325     open loop: no alarm
+s3_pole30_left_v30_1301      open loop: no alarm
+s3_pole30_left_v30_1302      open loop: no alarm
+s3_pole30_left_v30_1303      open loop: no alarm
+s3_pole30_left_v30_1304      open loop: no alarm
+s3_pole30_left_v30_1305      open loop: no alarm
+s2_box_left_v20_1201         open loop: alarm 5.960 s, lead 2.03 s, true camera TTC - s, counted 43 events from 3 pixels (most from one pixel 38); pole 0 horizon 0 wall 1 ground 0 sky 42; event tau median 1.41 s; vertical term larger in 39/43
+s2_box_right_v30_1211        open loop: alarm 3.646 s, lead 2.87 s, true camera TTC - s, counted 54 events from 2 pixels (most from one pixel 27); pole 0 horizon 0 wall 54 ground 0 sky 0; event tau median 0.87 s; vertical term larger in 0/54
+s2_pole40_left_v30_1221      open loop: alarm 4.720 s, lead 1.48 s, true camera TTC 1.53 s, counted 42 events from 6 pixels (most from one pixel 10); pole 42 horizon 0 wall 0 ground 0 sky 0; event tau median 0.57 s; vertical term larger in 5/42
+s4_constant_v20_1411         open loop: no alarm
+s4_sine_pole_aside_v30_1421  open loop: no alarm
+s4_sine_v20_1401             open loop: no alarm
+s5_sine_box_v20_1531         open loop: alarm 7.466 s, lead 0.53 s, true camera TTC - s, counted 71 events from 12 pixels (most from one pixel 22); pole 0 horizon 0 wall 48 ground 0 sky 23; event tau median 0.44 s; vertical term larger in 26/71
+s5_sine_pole20_v40_1521      open loop: no alarm
+s5_sine_pole30_v20_1501      open loop: no alarm
+s5_sine_pole40_v30_1511      open loop: alarm 6.394 s, lead 0.15 s, true camera TTC 0.22 s, counted 65 events from 14 pixels (most from one pixel 21); pole 65 horizon 0 wall 0 ground 0 sky 0; event tau median 0.27 s; vertical term larger in 21/65
+s6_cluttered_none_v20_1621   open loop: no alarm
+s6_cluttered_pole_v30_1611   open loop: alarm 4.476 s, lead 2.08 s, true camera TTC 2.15 s, counted 49 events from 4 pixels (most from one pixel 17); pole 49 horizon 0 wall 0 ground 0 sky 0; event tau median 0.16 s; vertical term larger in 0/49
+s6_lowcontrast_pole_v20_1601 open loop: alarm 5.774 s, lead 2.27 s, true camera TTC 2.38 s, counted 44 events from 6 pixels (most from one pixel 9); pole 44 horizon 0 wall 0 ground 0 sky 0; event tau median 0.40 s; vertical term larger in 0/44
+s7_camera_stop_v20_1701      open loop: no alarm
+s7_gyro_stop_v30_1711        open loop: no alarm
+--- exit status 0

@@ -18,6 +18,8 @@ runs=(
   "ego_comp"
   "region_motion"
   "looming_detect"
+  "control_fsm"
+  "control_fsm TIMEOUT=1000"
   "mantis_top"
 )
 if [[ $# -gt 0 ]]; then

@@ -9,7 +9,9 @@
 //   F <event_t>               an event leaving the noise filter
 //   T <tau> <looming>         an event's time to contact in region_motion
 //   D <decision_t> <latency>  a decision, with cycles since its heartbeat
-//   C <counters_t> <cycles>   the counters when the run ends
+//   M <cmd_t> <latency> <n>   a command change, with cycles since the newest
+//                             heartbeat and the number of decisions before it
+//   C <counters_t> <cycles> <fault_t>  the counters and faults when the run ends
 module mantis_top_tb
   import mantis_pkg::*;
 (
@@ -24,9 +26,11 @@ module mantis_top_tb
   logic      ev_valid, gyro_valid, hb_valid;
   event_t    ev_data;
   gyro_t     gyro_data;
-  logic      dec_valid;
+  logic      dec_valid, cmd_valid;
   decision_t dec_data;
+  cmd_t      cmd_data;
   counters_t counters;
+  fault_t    fault;
 
   mantis_top u_mantis_top (
     .clk, .rst,
@@ -35,7 +39,9 @@ module mantis_top_tb
     .hb_valid,
     .cfg,
     .dec_valid, .dec_data,
-    .counters
+    .cmd_valid, .cmd_data,
+    .counters,
+    .fault
   );
 
   string       dir;
@@ -47,6 +53,8 @@ module mantis_top_tb
   logic [63:0] cycle;
   logic [63:0] hb_cycles [256];
   logic [7:0]  hb_wr, hb_rd;
+  logic [63:0] last_hb_cycle;
+  logic [31:0] n_dec;
 
   // The clock runs inside the simulator: a cocotb clock costs a Python round
   // trip per edge, which made long replays about ten times slower.
@@ -66,6 +74,8 @@ module mantis_top_tb
     cycle = '0;
     hb_wr = '0;
     hb_rd = '0;
+    last_hb_cycle = '0;
+    n_dec = '0;
   end
 
   function automatic logic next_record();
@@ -84,6 +94,7 @@ module mantis_top_tb
       done <= 1'b0;
       hb_wr <= '0;
       hb_rd <= '0;
+      n_dec <= '0;
       if (next_record()) begin
         running <= 1'b1;
         gap <= rec[191:160];
@@ -117,7 +128,7 @@ module mantis_top_tb
 
     if (draining) begin
       if (drain_left == 0) begin
-        $fwrite(fout, "C %h %0d\n", counters, cycle);
+        $fwrite(fout, "C %h %0d %h\n", counters, cycle, fault);
         $fclose(fin);
         $fclose(fout);
         draining <= 1'b0;
@@ -131,6 +142,10 @@ module mantis_top_tb
       if (hb_valid) begin
         hb_cycles[hb_wr] <= cycle;
         hb_wr <= hb_wr + 8'd1;
+        last_hb_cycle <= cycle;
+      end
+      if (cmd_valid) begin
+        $fwrite(fout, "M %h %0d %0d\n", cmd_data, cycle - last_hb_cycle, n_dec);
       end
       if (u_mantis_top.u_noise_filter.out_valid && u_mantis_top.u_noise_filter.out_ready &&
           !u_mantis_top.u_noise_filter.out_data.is_tick) begin
@@ -142,6 +157,7 @@ module mantis_top_tb
       if (dec_valid) begin
         $fwrite(fout, "D %h %0d\n", dec_data, cycle - hb_cycles[hb_rd]);
         hb_rd <= hb_rd + 8'd1;
+        n_dec <= n_dec + 32'd1;
       end
     end
   end

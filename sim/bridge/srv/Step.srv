@@ -1,0 +1,44 @@
+# One lockstep step: the runner has stepped Gazebo to t_ns and asks the bridge
+# to feed mantis_top everything up to t_ns. With reset set, t_ns is the run
+# start: the bridge resets mantis_top, lets its maps clear, and drops all
+# sensor data stamped before t_ns.
+int64 t_ns
+bool reset
+---
+bool ok
+string error
+
+# The command to fly from t_ns until the next step (action_e: 0 CRUISE, 1 BRAKE).
+uint8 action
+# mantis_top's own command; differs from action only with the baseline detector.
+uint8 rtl_action
+bool cmd_changed
+uint32 cmd_t_us
+# Cycles from the newest heartbeat (alarm) or the faulted source's last sample
+# (timeout) to cmd_valid, for a change to BRAKE in this step; -1 otherwise.
+int64 cmd_latency_cycles
+bool cam_timeout
+bool gyro_timeout
+
+# Newest decision taken by this step's end.
+bool decision_seen
+bool alarm
+uint8 side
+bool gate
+uint32 count
+bool baseline_alarm
+
+# mantis_top counters at the step's end.
+uint32 accepted
+uint32 filtered
+uint32 dropped
+uint32 alarms
+uint32 ticks
+
+# What this step offered to mantis_top.
+uint32 plugin_events
+uint32 noise_events
+uint32 gyro_samples
+bool heartbeat
+bool batch_lost
+int64 cycle

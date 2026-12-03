@@ -1,0 +1,61 @@
+command: bash -c python3 -m sim.score_closed_loop sim/runs/baseline/*/
+commit: 490b40dab4a2f0bed51213b14c43f48b2d31cd5f (uncommitted changes)
+date: 2026-12-01T04:33:18Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+lead margin 0.3 s; d_brake(v) from sim/braking.py; footprint 0.356 m; stopped < 0.05 m/s; faded: last 1.0 s has < 0.1 x the event rate of the 1.0 s before the brake and no alarm; stayed stopped: BRAKE held, moved < 0.25 m, >= 2.0 s, faded
+clear m: least footprint-to-surface clearance in the run; stop c m: centre to surface at the stop; stop f m: footprint to surface at the stop
+
+run                            det      brake s  v m/s lead s need s  hit false clear m coll stop s stop c m stop f m faded stayed held s moved m ev/s before ev/s end fault->brake s  R9 cyc lost gyro irr drop retry
+s1_pole20_v30_1111             baseline   6.522   2.76   0.06   1.12   no     0   -0.36  yes   8.54     1.55     1.19   yes     no   0.96   0.016      212516     6116              -       -    2        0 17506     0
+s1_pole20_v30_1112             baseline   6.502   2.76   0.06   1.12   no     0   -0.36  yes   8.52     1.54     1.19   yes     no   0.98   0.016      202347     6380              -       -    5        0 40126     0
+s1_pole20_v30_1113             baseline   6.490   2.76   0.07   1.12   no     0   -0.36  yes   8.51     1.52     1.17   yes     no   0.99   0.016      219994     6614              -       -    2        0 43184     0
+s1_pole20_v30_1114             baseline   6.494   2.76   0.06   1.12   no     0   -0.36  yes   8.52     1.55     1.19   yes     no   0.98   0.016      215904     6367              -       -    3        0 17857     0
+s1_pole20_v30_1115             baseline   6.504   2.76   0.06   1.12   no     0   -0.36  yes   8.53     1.55     1.19   yes     no   0.97   0.016      214855     6325              -       -    1        0 12122     0
+s1_pole30_v20_1101             baseline   7.974   1.84   0.09   0.96   no     0   -0.36  yes   9.66     0.38     0.02   yes     no   0.84   0.013      216727    10282              -       -    3        0 1033     0
+s1_pole30_v20_1102             baseline   7.972   1.84   0.08   0.96   no     0   -0.36  yes   9.66     0.41     0.05   yes     no   0.84   0.013      206937     9462              -       -    0        0    0     0
+s1_pole30_v20_1103             baseline   7.974   1.84   0.08   0.96   no     0   -0.36  yes   9.66     0.41     0.05   yes     no   0.84   0.013      204730     9770              -       -    0        0 4209     1
+s1_pole30_v20_1104             baseline   7.946   1.84   0.08   0.96   no     0   -0.36  yes   9.63     0.40     0.04   yes     no   0.87   0.014      208660     9415              -       -    1        0   85     1
+s1_pole30_v20_1105             baseline   7.948   1.84   0.08   0.96   no     0   -0.36  yes   9.63     0.40     0.04   yes     no   0.87   0.014      197639     9393              -       -    0        0 4133     2
+s1_pole30_v30_wrap_1131        baseline   6.108   2.76   0.09   1.12   no     0   -0.36  yes   8.13     1.36     1.01   yes     no   0.87   0.016      233837     6280              -       -    1        0 33547     0
+s1_pole30_v30_wrap_1132        baseline   6.084   2.76   0.09   1.12   no     0   -0.36  yes   8.11     1.36     1.01   yes     no   0.89   0.016      245063     6288              -       -    2        0    0     1
+s1_pole30_v30_wrap_1133        baseline   6.092   2.76   0.09   1.12   no     0   -0.36  yes   8.12     1.35     1.00   yes     no   0.88   0.016      242453     6180              -       -    2        0 7304     0
+s1_pole30_v30_wrap_1134        baseline   6.108   2.76   0.08   1.12   no     0   -0.36  yes   8.13     1.38     1.02   yes     no   0.87   0.016      236918     6572              -       -    2        0    0     0
+s1_pole30_v30_wrap_1135        baseline   6.080   2.76   0.10   1.12   no     0   -0.36  yes   8.10     1.34     0.98   yes     no   0.90   0.016      253123     6101              -       -    3        0   46     2
+s1_pole40_v40_1121             baseline   5.832   3.68   0.10   1.28   no     0   -0.36  yes   8.25     2.51     2.15    no     no   0.25   0.010      271825   102450              -       -    2        0 24077     0
+s1_pole40_v40_1122             baseline   5.824   3.68   0.10   1.28   no     0   -0.36  yes   8.24     2.49     2.13    no     no   0.26   0.010      268355    99337              -       -    1        0 23377     0
+s1_pole40_v40_1123             baseline   5.822   3.68   0.11   1.28   no     0   -0.36  yes   8.24     2.46     2.10    no     no   0.26   0.010      269958    99616              -       -    1        0    0     0
+s1_pole40_v40_1124             baseline   5.820   3.68   0.11   1.28   no     0   -0.36  yes   8.23     2.47     2.11    no     no   0.27   0.010      269514    98252              -       -    1        0    0     0
+s1_pole40_v40_1125             baseline   5.816   3.68   0.11   1.28   no     0   -0.36  yes   8.23     2.47     2.11    no     no   0.27   0.010      267794    96981              -       -    2        0  290     1
+s3_box_right_v20_1311          baseline       -      -      -      -    -     0    0.75   no      -        -        -     -      -      -       -           -        -              -       -    0        0    0     0
+s3_box_right_v20_1312          baseline       -      -      -      -    -     0    0.77   no      -        -        -     -      -      -       -           -        -              -       -    0        0    0     0
+s3_box_right_v20_1313          baseline       -      -      -      -    -     0    0.73   no      -        -        -     -      -      -       -           -        -              -       -    0        0    0     1
+s3_box_right_v20_1314          baseline       -      -      -      -    -     0    0.80   no      -        -        -     -      -      -       -           -        -              -       -    0        0    0     1
+s3_box_right_v20_1315          baseline       -      -      -      -    -     0    0.71   no      -        -        -     -      -      -       -           -        -              -       -    0        0    0     1
+s3_pole20_right_v40_1321       baseline       -      -      -      -    -     0    0.67   no      -        -        -     -      -      -       -           -        -              -       -    0        0    0     0
+s3_pole20_right_v40_1322       baseline   5.478      -      -      -    -     1    0.63   no   7.89     1.66     1.30   yes     no   0.61   0.015      379775    17739              -       -    0        0    0     0
+s3_pole20_right_v40_1323       baseline       -      -      -      -    -     0    0.67   no      -        -        -     -      -      -       -           -        -              -       -    0        0    0     0
+s3_pole20_right_v40_1324       baseline       -      -      -      -    -     0    0.72   no      -        -        -     -      -      -       -           -        -              -       -    0        0    0     0
+s3_pole20_right_v40_1325       baseline       -      -      -      -    -     0    0.69   no      -        -        -     -      -      -       -           -        -              -       -    0        0    0     2
+s3_pole30_left_v30_1301        baseline       -      -      -      -    -     0    0.75   no      -        -        -     -      -      -       -           -        -              -       -    0        0    0     0
+s3_pole30_left_v30_1302        baseline       -      -      -      -    -     0    0.75   no      -        -        -     -      -      -       -           -        -              -       -    0        0    0     1
+s3_pole30_left_v30_1303        baseline       -      -      -      -    -     0    0.75   no      -        -        -     -      -      -       -           -        -              -       -    0        0    0     1
+s3_pole30_left_v30_1304        baseline       -      -      -      -    -     0    0.75   no      -        -        -     -      -      -       -           -        -              -       -    0        0    0     0
+s3_pole30_left_v30_1305        baseline       -      -      -      -    -     0    0.79   no      -        -        -     -      -      -       -           -        -              -       -    0        0    0     0
+s7_camera_stop_v20_1701        baseline   4.010      -      -      -    -     0     inf   no   5.69        -        -   yes    yes   2.31   0.015       47155        0          0.010  999001    0        0    0     0
+s7_camera_stop_v20_1702        baseline   4.010      -      -      -    -     0     inf   no   5.69        -        -   yes    yes   2.31   0.015       47827        0          0.010  999001    0        0    0     1
+s7_camera_stop_v20_1703        baseline   4.010      -      -      -    -     0     inf   no   5.69        -        -   yes    yes   2.31   0.015       47950        0          0.010  999001    0        0    0     0
+s7_camera_stop_v20_1704        baseline   4.010      -      -      -    -     0     inf   no   5.69        -        -   yes    yes   2.31   0.015       48195        0          0.010  999001    0        0    0     1
+s7_camera_stop_v20_1705        baseline   4.010      -      -      -    -     0     inf   no   5.69        -        -   yes    yes   2.31   0.015       48214        0          0.010  999001    0        0    0     1
+s7_gyro_stop_v30_1711          baseline   4.010      -      -      -    -     0     inf   no   6.02        -        -   yes     no   1.98   0.018      100986      253          0.010  999001    0        0    0     0
+s7_gyro_stop_v30_1712          baseline   4.010      -      -      -    -     0     inf   no   6.02        -        -   yes     no   1.98   0.018      100252      311          0.010  999001    0        0    0     0
+s7_gyro_stop_v30_1713          baseline   4.010      -      -      -    -     0     inf   no   6.02        -        -   yes     no   1.98   0.018       99268      288          0.010  999001    0        0    0     0
+s7_gyro_stop_v30_1714          baseline   4.010      -      -      -    -     0     inf   no   6.02        -        -   yes     no   1.98   0.018      100339      335          0.010  999001    0        0    0     0
+s7_gyro_stop_v30_1715          baseline   4.010      -      -      -    -     0     inf   no   6.02        -        -   yes     no   1.98   0.018      100094      287          0.010  999001    0        0    0     0
+
+== baseline
+S1 (R1): hits 0/20 (0%); collisions 20/20 (100%); lead min 0.06 s; stayed stopped 0/20 (0%); least footprint clearance at the stop 0.02 m
+S3: false actions 1 over 2.28 min of cruising (0.44 per min), runs with a false action 1/15 (7%), collisions 0/15 (0%)
+S7 (R9): BRAKE within 1000000 cycles of the last sample 10/10 (100%), max 999001 cycles; false actions before the fault 0; stayed stopped 5/10 (50%)
+lost event batches 34, steps with irregular gyro samples 0, dropped events 228896, step retries 18, runs 45
+--- exit status 0

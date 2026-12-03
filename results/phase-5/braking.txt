@@ -1,0 +1,49 @@
+command: bash scripts/brake_measure.sh build/braking.jsonl
+commit: 6f65669c0ade74d9abf11f68037666d1efd7a1f3
+date: 2026-12-01T02:26:11Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+{"speed_set_mps": 1.5, "seed": 1, "speed_at_brake_mps": 1.3798, "brake_distance_m": 0.7921, "brake_time_s": 1.528, "settle_drift_m": 0.0}
+{"speed_set_mps": 1.5, "seed": 2, "speed_at_brake_mps": 1.3798, "brake_distance_m": 0.7921, "brake_time_s": 1.528, "settle_drift_m": 0.0}
+{"speed_set_mps": 1.5, "seed": 3, "speed_at_brake_mps": 1.3798, "brake_distance_m": 0.7921, "brake_time_s": 1.528, "settle_drift_m": 0.0}
+{"speed_set_mps": 2.0, "seed": 1, "speed_at_brake_mps": 1.84, "brake_distance_m": 1.2134, "brake_time_s": 1.686, "settle_drift_m": 0.0}
+{"speed_set_mps": 2.0, "seed": 2, "speed_at_brake_mps": 1.84, "brake_distance_m": 1.2134, "brake_time_s": 1.686, "settle_drift_m": 0.0}
+{"speed_set_mps": 2.0, "seed": 3, "speed_at_brake_mps": 1.84, "brake_distance_m": 1.2134, "brake_time_s": 1.686, "settle_drift_m": 0.0}
+{"speed_set_mps": 2.5, "seed": 1, "speed_at_brake_mps": 2.3002, "brake_distance_m": 1.7072, "brake_time_s": 1.836, "settle_drift_m": 0.0}
+{"speed_set_mps": 2.5, "seed": 2, "speed_at_brake_mps": 2.3002, "brake_distance_m": 1.7072, "brake_time_s": 1.836, "settle_drift_m": 0.0}
+{"speed_set_mps": 2.5, "seed": 3, "speed_at_brake_mps": 2.3002, "brake_distance_m": 1.7072, "brake_time_s": 1.836, "settle_drift_m": 0.0}
+{"speed_set_mps": 3.0, "seed": 1, "speed_at_brake_mps": 2.7606, "brake_distance_m": 2.2727, "brake_time_s": 2.006, "settle_drift_m": 0.0}
+{"speed_set_mps": 3.0, "seed": 2, "speed_at_brake_mps": 2.7606, "brake_distance_m": 2.2727, "brake_time_s": 2.006, "settle_drift_m": 0.0}
+{"speed_set_mps": 3.0, "seed": 3, "speed_at_brake_mps": 2.7606, "brake_distance_m": 2.2727, "brake_time_s": 2.006, "settle_drift_m": 0.0}
+{"speed_set_mps": 3.5, "seed": 1, "speed_at_brake_mps": 3.2213, "brake_distance_m": 2.9121, "brake_time_s": 2.198, "settle_drift_m": 0.0}
+{"speed_set_mps": 3.5, "seed": 2, "speed_at_brake_mps": 3.2213, "brake_distance_m": 2.9121, "brake_time_s": 2.198, "settle_drift_m": 0.0}
+{"speed_set_mps": 3.5, "seed": 3, "speed_at_brake_mps": 3.2213, "brake_distance_m": 2.9121, "brake_time_s": 2.198, "settle_drift_m": 0.0}
+{"speed_set_mps": 4.0, "seed": 1, "speed_at_brake_mps": 3.6828, "brake_distance_m": 3.6239, "brake_time_s": 2.394, "settle_drift_m": 0.0}
+{"speed_set_mps": 4.0, "seed": 2, "speed_at_brake_mps": 3.6828, "brake_distance_m": 3.6239, "brake_time_s": 2.394, "settle_drift_m": 0.0}
+{"speed_set_mps": 4.0, "seed": 3, "speed_at_brake_mps": 3.6828, "brake_distance_m": 3.6239, "brake_time_s": 2.394, "settle_drift_m": 0.0}
+ set m/s  seed v at brake d_brake m t_brake s  d/v s
+     1.5     1      1.380     0.792     1.528  0.574
+     1.5     2      1.380     0.792     1.528  0.574
+     1.5     3      1.380     0.792     1.528  0.574
+     1.5   max over 3 runs: d_brake 0.792 m, spread 0.000 m, t_brake 1.528 s
+     2.0     1      1.840     1.213     1.686  0.659
+     2.0     2      1.840     1.213     1.686  0.659
+     2.0     3      1.840     1.213     1.686  0.659
+     2.0   max over 3 runs: d_brake 1.213 m, spread 0.000 m, t_brake 1.686 s
+     2.5     1      2.300     1.707     1.836  0.742
+     2.5     2      2.300     1.707     1.836  0.742
+     2.5     3      2.300     1.707     1.836  0.742
+     2.5   max over 3 runs: d_brake 1.707 m, spread 0.000 m, t_brake 1.836 s
+     3.0     1      2.761     2.273     2.006  0.823
+     3.0     2      2.761     2.273     2.006  0.823
+     3.0     3      2.761     2.273     2.006  0.823
+     3.0   max over 3 runs: d_brake 2.273 m, spread 0.000 m, t_brake 2.006 s
+     3.5     1      3.221     2.912     2.198  0.904
+     3.5     2      3.221     2.912     2.198  0.904
+     3.5     3      3.221     2.912     2.198  0.904
+     3.5   max over 3 runs: d_brake 2.912 m, spread 0.000 m, t_brake 2.198 s
+     4.0     1      3.683     3.624     2.394  0.984
+     4.0     2      3.683     3.624     2.394  0.984
+     4.0     3      3.683     3.624     2.394  0.984
+     4.0   max over 3 runs: d_brake 3.624 m, spread 0.000 m, t_brake 2.394 s
+--- exit status 0

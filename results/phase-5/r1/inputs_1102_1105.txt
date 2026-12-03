@@ -1,0 +1,12 @@
+command: python3 results/phase-5/r1/inputs_check.py build/r1/recordings/s1_pole30_v20_1102 build/r1/recordings/s1_pole30_v20_1105
+commit: 22d682f87d73c82ac5229f08da234ab6b8efba0d
+date: 2026-12-02T22:41:41Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+s1_pole30_v20_1102: gyro bias (rad/s) [-0.0031, 0.0099, -0.0006], noise rate 0.1 Hz/px
+  gated ticks 660, last gated tick 1.440 s
+  max |gyro| any axis after 2 s: 0.029 rad/s (gate 0.100)
+s1_pole30_v20_1105: gyro bias (rad/s) [0.0007, -0.0053, -0.0001], noise rate 0.1 Hz/px
+  gated ticks 675, last gated tick 1.460 s
+  max |gyro| any axis after 2 s: 0.031 rad/s (gate 0.100)
+--- exit status 0

@@ -1,0 +1,47 @@
+command: bash -c python3 results/phase-5/r1/early_peaks.py sim/runs/hold/rtl/s1_*; echo; python3 results/phase-5/r1/early_peaks.py build/r1/fix/rtl/s1_*
+commit: e5b5acbe322a72aed4940db4e421ec80f5a2ebe3
+date: 2026-12-03T00:41:07Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+s1_pole20_v30_1111           first alarm row  5.148 s; highest count before it 37 at 5.146 s
+s1_pole20_v30_1112           first alarm row  5.130 s; highest count before it 36 at 5.126 s
+s1_pole20_v30_1113           first alarm row  4.284 s; highest count before it 39 at 4.230 s
+s1_pole20_v30_1114           first alarm row  5.172 s; highest count before it 33 at 5.170 s
+s1_pole20_v30_1115           first alarm row  5.038 s; highest count before it 34 at 5.016 s
+s1_pole30_v20_1101           first alarm row  6.178 s; highest count before it 37 at 5.644 s
+s1_pole30_v20_1102           first alarm row  3.552 s; highest count before it 30 at 3.544 s
+s1_pole30_v20_1103           first alarm row  5.850 s; highest count before it 39 at 5.842 s
+s1_pole30_v20_1104           first alarm row  6.218 s; highest count before it 39 at 6.216 s
+s1_pole30_v20_1105           first alarm row  4.542 s; highest count before it 39 at 4.534 s
+s1_pole30_v30_wrap_1131      first alarm row  4.842 s; highest count before it 39 at 4.840 s
+s1_pole30_v30_wrap_1132      first alarm row  4.668 s; highest count before it 29 at 4.578 s
+s1_pole30_v30_wrap_1133      first alarm row  4.808 s; highest count before it 34 at 4.702 s
+s1_pole30_v30_wrap_1134      first alarm row  4.768 s; highest count before it 34 at 4.740 s
+s1_pole30_v30_wrap_1135      first alarm row  4.608 s; highest count before it 37 at 4.592 s
+s1_pole40_v40_1121           first alarm row  4.472 s; highest count before it 31 at 4.050 s
+s1_pole40_v40_1122           first alarm row  4.586 s; highest count before it 35 at 4.558 s
+s1_pole40_v40_1123           first alarm row  4.668 s; highest count before it 39 at 4.584 s
+s1_pole40_v40_1124           first alarm row  4.594 s; highest count before it 38 at 4.536 s
+s1_pole40_v40_1125           first alarm row  4.582 s; highest count before it 39 at 4.448 s
+
+s1_pole20_v30_1111           first alarm row  5.324 s; highest count before it 37 at 5.278 s
+s1_pole20_v30_1112           first alarm row  5.130 s; highest count before it 35 at 5.126 s
+s1_pole20_v30_1113           first alarm row  5.258 s; highest count before it 39 at 5.234 s
+s1_pole20_v30_1114           first alarm row  5.208 s; highest count before it 33 at 5.204 s
+s1_pole20_v30_1115           first alarm row  5.038 s; highest count before it 32 at 5.016 s
+s1_pole30_v20_1101           first alarm row  6.178 s; highest count before it 37 at 5.644 s
+s1_pole30_v20_1102           first alarm row  6.268 s; highest count before it 39 at 6.260 s
+s1_pole30_v20_1103           first alarm row  6.142 s; highest count before it 38 at 6.140 s
+s1_pole30_v20_1104           first alarm row  6.218 s; highest count before it 39 at 6.216 s
+s1_pole30_v20_1105           first alarm row  6.386 s; highest count before it 36 at 3.934 s
+s1_pole30_v30_wrap_1131      first alarm row  4.840 s; highest count before it 38 at 4.756 s
+s1_pole30_v30_wrap_1132      first alarm row  4.668 s; highest count before it 29 at 4.578 s
+s1_pole30_v30_wrap_1133      first alarm row  4.808 s; highest count before it 34 at 4.702 s
+s1_pole30_v30_wrap_1134      first alarm row  4.770 s; highest count before it 39 at 4.768 s
+s1_pole30_v30_wrap_1135      first alarm row  4.608 s; highest count before it 35 at 4.592 s
+s1_pole40_v40_1121           first alarm row  4.682 s; highest count before it 38 at 4.680 s
+s1_pole40_v40_1122           first alarm row  4.590 s; highest count before it 36 at 4.586 s
+s1_pole40_v40_1123           first alarm row  4.472 s; highest count before it 34 at 4.424 s
+s1_pole40_v40_1124           first alarm row  4.594 s; highest count before it 38 at 4.536 s
+s1_pole40_v40_1125           first alarm row  4.582 s; highest count before it 32 at 4.578 s
+--- exit status 0

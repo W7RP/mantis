@@ -8,12 +8,9 @@ package mantis_pkg;
   localparam int unsigned SENSOR_PX = 128;
   localparam int unsigned T_US_W = 32;
 
-  // Waived: control_fsm uses this from Phase 5; until then nothing reads it.
-  /* verilator lint_off UNUSEDPARAM */
   // 9.99 ms at 100 MHz: leaves 1,000 cycles of the 10 ms R9 bound for the path to the command.
   // Counted in cycles because the heartbeat has no timestamp.
   localparam int unsigned SRC_TIMEOUT_CYCLES = 999_000;
-  /* verilator lint_on UNUSEDPARAM */
 
   localparam int unsigned EVENT_CNT_W = 32;
   localparam int unsigned ALARM_CNT_W = 16;
@@ -101,6 +98,7 @@ package mantis_pkg;
     logic signed [TTC_W-1:0]  tau_max;
     logic [5:0]               window_ticks;     // 1 to WINDOW_TICKS_MAX; others are clamped
     logic [WINDOW_CNT_W-1:0]  count_threshold;
+    logic [CENTRED_W-2:0]     lever_min;        // half pixels; an axis term counts only where |2c - 127| >= this
   } cfg_t;
 
   // Internal stream word: an event, or a tick marker that closes a tick.

@@ -35,3 +35,11 @@ Renderer d3d12. Sim s includes the 2 s settle before each run; Wall s is how lon
 | `cal_yaw_sine_9001.mp4` | `32e79371979f4b09d9d475d9c1b21a6e78f3005d4defb5aff30ef1fe88590706` | video of `cal_yaw_sine_9001` | | | | | |
 | `s1_pole30_v20_1101.mp4` | `a1ef1f6cc5ea1e0d156aae2090c6182e83b67cf5973c8302ae837c010b740553` | video of `s1_pole30_v20_1101` | | | | | |
 | `s5_sine_pole30_v20_1501.mp4` | `544cb42cb94b4864735a336a3a368afda3ee024a0ccfbc8e926d9eb57590c49b` | video of `s5_sine_pole30_v20_1501` | | | | | |
+
+## Phase 5
+
+Demo video of a closed-loop run, made by the command in `results/phase-5/video.txt` into `results/phase-5/` (kept out of git) and copied to `Z:\Projects\mantis-phase5\`. Closed-loop runs live in `sim/runs/` (outside git); `results/phase-5/run_provenance.txt` lists them, and `results/phase-5/scores_*.txt` score them.
+
+| File | SHA-256 | Scenario config | Seed | Plugin commit | Flown at | Sim s | Wall s |
+|---|---|---|---|---|---|---|---|
+| `phase5_demo_s1_pole30_v20_1101.mp4` | `8ab168dd1472ff2603c57f0e4667533445d5c4e93b0e3aec639a6b53c6ed2df8` | `sim/scenarios/dev/s1_pole30_v20.toml`, closed loop, `--capture --hold-s 5` | 1101 | `2652ef3` | `87604ef` | 17.5 | 631.1 |

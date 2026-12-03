@@ -20,7 +20,8 @@ TAU_W = 26
 def idle(c: FixedConfig) -> dict:
     return {"in_valid": 0, "in_data": 0, "out_ready": 0, "roi_col_min": c.roi_col_min,
             "roi_col_max": c.roi_col_max, "roi_row_max": c.roi_row_max, "age_max": c.age_max,
-            "tau_min": c.tau_min & ((1 << 22) - 1), "tau_max": c.tau_max & ((1 << 22) - 1)}
+            "tau_min": c.tau_min & ((1 << 22) - 1), "tau_max": c.tau_max & ((1 << 22) - 1),
+            "lever_min": c.lever_min}
 
 
 def scene(rng: np.random.Generator, t0_us: int, tau_s: float):

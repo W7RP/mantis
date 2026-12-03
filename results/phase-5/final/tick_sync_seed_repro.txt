@@ -1,0 +1,15 @@
+command: bash -c for s in 1796261647 1 2 3; do COCOTB_RANDOM_SEED=$s make -C tb/tick_sync COCOTB_TESTCASE=test_reset_mid_stream_restarts_ticks_cleanly 2>&1 | grep -E "Seeding|Assertion|TESTS="; done
+commit: 2e1115d19c666d58da8172e56ad5a15b19a8ea9c (uncommitted changes)
+date: 2026-12-03T02:20:29Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796261647
+[1450000] %Error: tick_sync.sv:141: Assertion failed in tick_sync_tb.u_tick_sync.a_marker_not_lost: 'assert' failed.
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                                              1450.00           0.00     399737.55  **
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                                             39035.00           0.07     551870.26  **
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 2
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                                             39035.00           0.07     550968.03  **
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 3
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                                             39035.00           0.07     543195.84  **
+--- exit status 0

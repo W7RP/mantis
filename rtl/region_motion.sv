@@ -21,6 +21,7 @@ module region_motion
   input  wire logic [STAMP_W-1:0]      age_max,
   input  wire logic signed [TTC_W-1:0] tau_min,
   input  wire logic signed [TTC_W-1:0] tau_max,
+  input  wire logic [CENTRED_W-2:0]    lever_min,    // half pixels (decision 41)
 
   input  wire logic                    in_valid,
   output logic                         in_ready,
@@ -69,6 +70,14 @@ module region_motion
     return $signed({c, 1'b0} - 8'd127);
   endfunction
 
+  // An axis term counts only at |centred| >= lever_min half pixels (decision 41).
+  // |2c - 127| is 127 - 2c below the centre and 2c - 127 above it.
+  function automatic logic far_enough(input logic [COORD_W-1:0] c, input logic [CENTRED_W-2:0] limit);
+    logic [CENTRED_W-2:0] offset;
+    offset = c[COORD_W-1] ? {c[COORD_W-2:0], 1'b1} : ~{c[COORD_W-2:0], 1'b0};
+    return offset >= limit;
+  endfunction
+
   // Pipeline: stage 1 gradients and regions, stage 2 products, then tau and counts.
   logic en;
   logic                         v1_q, v2_q;
@@ -108,8 +117,8 @@ module region_motion
       tick1_q  <= map_data.is_tick;
       fast1_q  <= map_data.gyro_fast;
       t1_q     <= map_data.ev.t_us;
-      gx_q     <= gradient(ages[0], ages[1], age_max);
-      gy_q     <= gradient(ages[2], ages[3], age_max);
+      gx_q     <= far_enough(map_data.ev.x, lever_min) ? gradient(ages[0], ages[1], age_max) : '0;
+      gy_q     <= far_enough(map_data.ev.y, lever_min) ? gradient(ages[2], ages[3], age_max) : '0;
       cx_q     <= centred(map_data.ev.x);
       cy_q     <= centred(map_data.ev.y);
       roi1_q   <= upper && map_data.ev.x >= roi_col_min && map_data.ev.x <= roi_col_max;

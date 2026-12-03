@@ -13,3 +13,6 @@ results*.xml
 *.str
 .Xil/
 sim/recordings/
+sim/runs/
+# Demo videos stay out of git (CONVENTIONS); results/manifest.md lists their hashes.
+results/phase-5/*.mp4

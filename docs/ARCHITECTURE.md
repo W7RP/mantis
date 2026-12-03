@@ -24,7 +24,7 @@ Everything in brackets is SystemVerilog. Rotation compensation exists from Phase
 | `ego_comp` | remove image motion predicted from the gyro; a registered pass-through until Phase 6 | 1 cycle; 1 item per cycle |
 | `region_motion` | time surface (`pixel_age_map`, K = 4), per-event time to contact, per-tick counts of looming events | 7 cycles per event; tick counts 3 cycles after the marker leaves the map |
 | `looming_detect` | sums over `window_ticks`, rotation gate hold, alarm and side | 1 cycle per tick |
-| `control_fsm` | CRUISE, BRAKE, DODGE_LEFT, DODGE_RIGHT; source timeouts | Phase 5 |
+| `control_fsm` | command from the decisions: brake until both sources are seen, cruise, latch BRAKE on an alarm; source timeouts (R9). DODGE_LEFT and DODGE_RIGHT join in Phase 7 | command registered at the edge that takes the decision or the timeout: 1 cycle |
 | `mantis_top` | wiring, configuration, counters | |
 
 The detection algorithm was chosen in Phase 3 (decision 27): each event estimates time to contact from the gradient of a time surface, and `looming_detect` alarms when enough events in a corridor ahead of the drone see a short one. `region_motion` holds that time surface and the per-tick counts. Decisions are blocked while the gyro reads above a threshold (decision 28) until `ego_comp` works. The bit-exact reference is `model/fixed_model.py`, with its formats in `model/fixed.py`.
@@ -46,12 +46,18 @@ One 100 MHz clock `clk`, synchronous active-high `rst`. Types are in `rtl/common
 | `cfg` | in | `cfg_t` | configuration; change only while `rst` is high |
 | `dec_valid` | out | `logic` | one cycle per closed tick, when its decision is ready |
 | `dec_data` | out | `decision_t` | the detector's decision for that tick |
-| `cmd_valid` | out | `logic` | one cycle whenever `cmd_data.action` changes (Phase 5, with `control_fsm`) |
-| `cmd_data` | out | `cmd_t` | current command, held between changes (Phase 5) |
+| `cmd_valid` | out | `logic` | one cycle whenever `cmd_data.action` changes |
+| `cmd_data` | out | `cmd_t` | current command, held between changes |
 | `counters` | out | `counters_t` | event, alarm and heartbeat counters |
-| `fault` | out | `fault_t` | which source has timed out (Phase 5) |
+| `fault` | out | `fault_t` | which source has timed out |
 
-Phase 4 builds the path up to the decision (decision 34). `dec_valid` and `dec_data` are what `control_fsm` will read in Phase 5, when `cmd_*` and `fault` join the top level.
+`control_fsm` reads `dec_valid` and `dec_data`; they stay on the top level for logging and tests.
+
+**Control states** (decision 38): START brakes until a heartbeat and a gyro sample have both arrived, then CRUISE. An alarm in START or CRUISE goes to BRAKE, which only reset leaves in Phase 5: a stopped drone sees almost no events, so the alarm fades while the obstacle is still there (SPEC known risks). A timeout in any state goes to FAULT, which brakes and only reset leaves. Phase 7 adds the dodge states and the defined exit from BRAKE.
+
+    START --both sources seen--> CRUISE --alarm--> BRAKE
+      |  \--alarm---------------------------------> BRAKE
+      +--timeout--> FAULT <--timeout-- CRUISE, BRAKE
 
 The three inputs are sensor ports with no `ready`. A real camera or gyro cannot wait, so the design must take every sample in the cycle it is offered. When the ingress FIFO is full, `event_fifo` drops the event and counts it. The bridge reads `counters` after every step and logs drops; it never slows the source down. Inside the design, stages are joined by valid/ready streams.
 
@@ -71,13 +77,15 @@ The three inputs are sensor ports with no `ready`. A real camera or gyro cannot 
 
 **Decision** (`decision_t`): `alarm`, `side` (`side_e`: none, left, right; the side to dodge toward), `gate` (rotation gate active), the window sums `count`, `left` and `right` (21 bits), and `newest_t_us`, the time of the newest filtered event before the tick closed (0 before the first one).
 
-**Command** (`cmd_t`, 35 bits): `action` (`action_e`) in bits 34:32 and `t_us` of the newest event that the decision used in 31:0. R5 latency is timed on decisions that change the action, since only those pulse `cmd_valid`. After reset the action is BRAKE until both a heartbeat and a gyro sample have arrived.
+**Command** (`cmd_t`, 35 bits): `action` (`action_e`) in bits 34:32 and `t_us` of the newest event that the decision used in 31:0 (for a change caused by a timeout or by the sources appearing, the newest event of the last decision before it). R5 latency is timed on decisions that change the action, since only those pulse `cmd_valid`. After reset the action is BRAKE until both a heartbeat and a gyro sample have arrived; reset itself does not pulse `cmd_valid`.
 
 **Counters** (`counters_t`): `accepted`, `filtered`, `dropped` (32 bits each), `alarms` (16 bits) and `ticks` (32 bits). `accepted` counts events taken into the FIFO, `dropped` events lost because it was full, `filtered` events the noise filter removed, `alarms` ticks whose alarm rose from 0 to 1, and `ticks` heartbeats at the input. `ticks` lets Phase 5 judge liveness from the step clock rather than from events, since Phase 2 saw event losses in bursts up to 18 ms. All saturate at their maximum instead of wrapping. At one event per cycle, 32 bits saturate after about 43 s; at the R3 rate of 2.7 million events per second they last about 1,600 s, far longer than any run (results/phase-2/event_rates.txt).
 
-**Fault** (`fault_t`): `cam_timeout` and `gyro_timeout`. Each is set when its source has been silent for `SRC_TIMEOUT_CYCLES` (999,000 cycles, 9.99 ms), and forces BRAKE. That leaves 1,000 cycles of the 10 ms R9 bound for the path from the timer to `cmd_valid`. The timeout counts clock cycles, not `t_us`, because the heartbeat has no timestamp and the clock is the only time the design owns. A fault clears only on reset.
+**Fault** (`fault_t`): `cam_timeout` and `gyro_timeout`. Each is set when its source has been silent for `SRC_TIMEOUT_CYCLES` (999,000 cycles, 9.99 ms), and forces BRAKE. That leaves 1,000 cycles of the 10 ms R9 bound for the path from the timer to `cmd_valid`; the design uses 2 (the timer starts at the edge after the last sample, and the command is registered one edge after it expires), so `cmd_valid` rises 999,002 cycles after the last sample's cycle. The timeout counts clock cycles, not `t_us`, because the heartbeat has no timestamp and the clock is the only time the design owns. A source that has not sent anything since reset times out the same way. A fault clears only on reset.
 
-**Configuration** (`cfg_t`): `ego_comp_en` and the detector thresholds of decision 27, the fields of `FixedConfig` in `model/fixed_model.py` with the same names (decision 35):
+Camera liveness is the heartbeat, never event arrival: a still camera sends no events, and Phase 2 lost event messages in bursts of up to 18 ms, longer than the timeout. In the closed loop the bridge pulses the heartbeat once per lockstep step, whether or not that frame's event message arrived (decision 40), so a lost message costs events, not a brake. It does not check that Gazebo rendered the frame: the only camera loss modelled is the S7 fault, injected at the bridge. On hardware the heartbeat has to come from the camera itself (its frame or packet clock), which is a hardware-port gap.
+
+**Configuration** (`cfg_t`): `ego_comp_en` and the detector thresholds of decisions 27 and 41, the fields of `FixedConfig` in `model/fixed_model.py` with the same names (decision 35):
 
 | Field | Bits | Value for decision 27 | Meaning |
 |---|---|---|---|
@@ -91,6 +99,7 @@ The three inputs are sensor ports with no `ready`. A real camera or gyro cannot 
 | `tau_min`, `tau_max` | 22 signed each | 6250, 93750 | time to contact in 16 µs units, inclusive |
 | `window_ticks` | 6 | 10 | 1 to 32; 0 acts as 1 and larger values as 32 |
 | `count_threshold` | 21 | 40 | alarm when the corridor count reaches this |
+| `lever_min` | 7 | 7 | half pixels; an axis term of an event's time to contact counts only where `\|2c - 127\| >= lever_min` on that axis (decision 41); 0 turns the check off |
 
 ## Simulation side
 | Part | Job | Reads ground truth |
@@ -127,12 +136,22 @@ An `Event` is `x`, `y` (uint32), `t_ns` (int64, sim time) and `polarity` (bool, 
 `sim.recording.sensor_stream` turns a recording into what `mantis_top` receives: events with the 32-bit `t_us` clock (zero at the run start plus the scenario's `t_offset_us`), heartbeats every 2 ms, gyro samples in Q4.12 optical frame with the SPEC noise and bias, and background events, all seeded by the run seed. It also lists batches whose event message was lost. It never contains ground truth or the true gyro bias. `load_run` refuses a recording whose config or world no longer matches the code.
 
 ## Closed-loop timing (lockstep)
-1. Step Gazebo by one camera period (2 ms at 500 Hz).
-2. The bridge sends that batch to the verilated model, releasing each event and gyro sample in the cycle that matches its timestamp, then pulses the heartbeat.
-3. Run the matching number of clock cycles (200,000 at 100 MHz).
-4. Apply the newest command, then step again.
+1. Step Gazebo by one camera period (2 ms at 500 Hz) with `WorldControl.multi_step` while it stays paused; wait for odometry at the new time (`sim/lockstep.py`).
+2. The runner (`sim/closed_loop.py`) calls the bridge's `~/step` service with that time. The bridge waits until the frame's event batch and the IMU samples up to it have arrived (a batch still missing after 2 s of wall time counts as lost; its heartbeat is still sent).
+3. The bridge adds the sensor models, and releases each event and gyro sample in the cycle of its timestamp (cycle 0 is the run start, 100 cycles per µs), one per cycle, then the heartbeat in the last cycle of its microsecond: the "realtime" schedule of the R3 and R5 tests (`sim/bridge/src/release_schedule.cpp`). It runs the model to that heartbeat cycle: 200,000 cycles per step.
+4. The runner applies the command the model holds at that cycle, then steps again.
 
-This keeps the hardware's timing honest while allowing the simulation to run slower than real time. Gazebo renders on the CPU (llvmpipe) in WSL2, which lockstep tolerates.
+Gazebo does not advance while the RTL runs, so the RTL's timing does not depend on PC speed. A decision comes at most 56 cycles after its heartbeat in the dev replays, after the step's last cycle, so it is in force from the next step: the command reaches the drone up to 2 ms later than the hardware would make it, which errs on the slow side. Twist setpoints and step requests travel on different gz-transport channels with no ordering between them, so a setpoint may take effect one physics step (1 ms) late.
+
+| Part | Where | Reads |
+|---|---|---|
+| Bridge | `sim/bridge` (C++, `mantis_bridge` package): verilated `mantis_top`, sensor models, release schedule, fault injection, baseline detector | event batches, IMU; never odometry |
+| Runner and flight adapter | `sim/closed_loop.py`, `sim/lockstep.py`, `sim/flight_driver.py` | odometry (as an autopilot's estimate, decision 17) |
+| Scoring | `sim/score_closed_loop.py` | odometry and scenario geometry |
+
+Sensor models in the bridge: gyro white noise 0.005 rad/s and a per-run bias drawn with 0.005 rad/s from the run seed; background events at the scenario's rate per pixel; both seeded by the run seed. S7 faults are injected at the bridge input: from the fault time a stopped camera sends no events and no heartbeats, a stopped gyro no samples. The baseline detector (`--detector baseline`) runs in the bridge on mantis_top's counters (events accepted minus filtered per step, over 10 ticks, against 1.0 million per second, outside the rotation gate); it latches BRAKE through the same rule as `control_fsm`, whose own detector is then disabled by setting `count_threshold` to its maximum. It is a software stand-in, not RTL, and gets two small advantages: it decides on the counters at the heartbeat cycle, so its brake applies one step (2 ms) sooner than an RTL decision would, and its gate is the previous tick's. Both favour the baseline, so they cannot flatter the RTL in the comparison.
+
+Each run slot has its own ROS domain and each Gazebo its own gz-transport partition, so several runs share the PC.
 
 The drone uses Gazebo's multicopter velocity control, not a full flight stack.
 

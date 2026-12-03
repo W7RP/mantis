@@ -1,0 +1,16 @@
+command: bash scripts/build_bridge.sh
+commit: 2c91347e23a5f7236ad8e15a40579ee8075deaeb
+date: 2026-12-01T05:13:11Z
+tools: Python 3.12.3, NumPy 1.26.4, gz-sim 8.15.0, ROS 2 jazzy, renderer d3d12
+---
+Starting >>> mantis_bridge
+Finished <<< mantis_bridge [0.23s]
+
+Summary: 1 package finished [0.28s]
+Starting >>> mantis_bridge
+Finished <<< mantis_bridge [3.36s]
+
+Summary: 1 package finished [3.44s]
+Summary: 15 tests, 0 errors, 0 failures, 0 skipped
+built mantis_bridge in /home/jdarr/projects/mantis/build/bridge/install
+--- exit status 0
